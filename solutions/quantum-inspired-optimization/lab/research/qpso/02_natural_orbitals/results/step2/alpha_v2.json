@@ -1,0 +1,165 @@
+{
+ "common_alpha": 0.75,
+ "computation": {
+  "cma": {
+   "code": {
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4",
+    "sources": "7b0730510d459d760d2af9f26c6910ba3386406ac1b292c15217937ecda327f6"
+   },
+   "environment": {
+    "cma": "4.6.0",
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  },
+  "qpso": {
+   "code": {
+    "algorithm_sources": "6f5adabc67e73fc77a5190afc8bfa5451d31946d61586c84a1c2fedfc7ff7ae0",
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4"
+   },
+   "environment": {
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  }
+ },
+ "functions": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "grid": [
+  0.5,
+  0.6,
+  0.75,
+  0.9,
+  1.05
+ ],
+ "instances": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "results_digest": "9381c332bb3e035f9c211b0ed99125783b8a011b1670cd475c297bd7e870fb6b",
+ "rule_of_selection": "max total targets (int); ties: max total AUC; then the smaller parameter value",
+ "runs_used": 1200,
+ "selected": {
+  "20": {
+   "alpha": 0.75,
+   "auc": 15.447548369715667,
+   "differs_from_common_alpha": false,
+   "targets": 1732
+  },
+  "5": {
+   "alpha": 0.9,
+   "auc": 23.09225779061246,
+   "differs_from_common_alpha": true,
+   "targets": 2839
+  }
+ },
+ "stage": "alpha check for V2",
+ "table": {
+  "20": [
+   {
+    "auc": 7.4048121901725334,
+    "targets": 574,
+    "value": 0.5
+   },
+   {
+    "auc": 12.792290841335145,
+    "targets": 1341,
+    "value": 0.6
+   },
+   {
+    "auc": 15.447548369715667,
+    "targets": 1732,
+    "value": 0.75
+   },
+   {
+    "auc": 13.084702526495912,
+    "targets": 1551,
+    "value": 0.9
+   },
+   {
+    "auc": 9.963268314445441,
+    "targets": 1499,
+    "value": 1.05
+   }
+  ],
+  "5": [
+   {
+    "auc": 21.69308892244392,
+    "targets": 2076,
+    "value": 0.5
+   },
+   {
+    "auc": 22.657576430928536,
+    "targets": 2285,
+    "value": 0.6
+   },
+   {
+    "auc": 22.785201658870175,
+    "targets": 2480,
+    "value": 0.75
+   },
+   {
+    "auc": 23.09225779061246,
+    "targets": 2839,
+    "value": 0.9
+   },
+   {
+    "auc": 20.673775785673786,
+    "targets": 2679,
+    "value": 1.05
+   }
+  ]
+ },
+ "targets_per_run": 51
+}

@@ -1,0 +1,11 @@
+# Data from the GitHub Release (see data/README.md)
+data/qpso/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+
+# COCO library built by: python -m complexitylab.benchmarks.build_coco
+lab/shared/src/complexitylab/benchmarks/_lib/

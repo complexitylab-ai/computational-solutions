@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complexitylab"
+version = "0.1.0"
+description = "Shared computational infrastructure of Complexity Lab: benchmarks, analysis, plotting"
+requires-python = ">=3.11"
+dependencies = ["numpy", "numba", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+verify = ["coco-experiment==2.8.4"]   # cocoex: reference implementation used to verify the C-library access
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"complexitylab.benchmarks" = ["_lib/*"]

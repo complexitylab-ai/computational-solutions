@@ -1,0 +1,123 @@
+{
+ "alpha": 0.75,
+ "computation": {
+  "cma": {
+   "code": {
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4",
+    "sources": "7b0730510d459d760d2af9f26c6910ba3386406ac1b292c15217937ecda327f6"
+   },
+   "environment": {
+    "cma": "4.6.0",
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  },
+  "qpso": {
+   "code": {
+    "algorithm_sources": "6f5adabc67e73fc77a5190afc8bfa5451d31946d61586c84a1c2fedfc7ff7ae0",
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4"
+   },
+   "environment": {
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  }
+ },
+ "functions": [
+  3,
+  4,
+  7,
+  8,
+  9,
+  10,
+  11,
+  13,
+  15,
+  19,
+  23,
+  24
+ ],
+ "instances": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "passed_addons": [
+  "E2"
+ ],
+ "results_digest": "248c755126c7f3a82d8276e5a49c1e96c38cda3d27906e6ddb8259cd015061a7",
+ "rule_of_selection": "max total targets (int); ties: max total AUC; then the smaller parameter value",
+ "runs_used": 360,
+ "selected": {
+  "E2-control": {
+   "20": 0.3,
+   "5": 0.2
+  }
+ },
+ "stage": "tuning of the classical controls of passed add-ons",
+ "table": {
+  "E2-control": {
+   "20": [
+    {
+     "auc": 4.86463605736147,
+     "targets": 1024,
+     "value": 0.1
+    },
+    {
+     "auc": 5.132252994493569,
+     "targets": 1050,
+     "value": 0.2
+    },
+    {
+     "auc": 5.078820876196216,
+     "targets": 1259,
+     "value": 0.3
+    }
+   ],
+   "5": [
+    {
+     "auc": 11.559738222450806,
+     "targets": 1967,
+     "value": 0.1
+    },
+    {
+     "auc": 11.648942248729803,
+     "targets": 2014,
+     "value": 0.2
+    },
+    {
+     "auc": 10.75624727853275,
+     "targets": 1998,
+     "value": 0.3
+    }
+   ]
+  }
+ },
+ "targets_per_run": 51
+}

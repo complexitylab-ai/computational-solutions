@@ -8,7 +8,7 @@ Each solution in [`solutions/`](solutions/) is a compact demonstration of a comp
 
 ## Solutions
 
-*The first solution is in preparation.*
+[Quantum-Inspired Optimization](solutions/quantum-inspired-optimization/) — From advanced mathematics to validated computational solutions: a case study in algorithm design and experimental verification.
 
 ## About Complexity Lab
 

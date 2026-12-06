@@ -1,0 +1,128 @@
+{
+ "computation": {
+  "cma": {
+   "code": {
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4",
+    "sources": "7b0730510d459d760d2af9f26c6910ba3386406ac1b292c15217937ecda327f6"
+   },
+   "environment": {
+    "cma": "4.6.0",
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  },
+  "qpso": {
+   "code": {
+    "algorithm_sources": "ae23b83f21b0855405514470390fa4249f8f359afee64464ef3be2f65690dd74",
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4"
+   },
+   "environment": {
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  }
+ },
+ "content_sha256": "dd438043309e39f69456348c0a1c8cf8e50c12bec4b66606205b9e4a946c7b84",
+ "context": {
+  "runs_on_historical_instances": 0,
+  "runs_on_holdout_instances": 0,
+  "store_runs": 30240,
+  "store_scientific_digest": "851d9cebde3ea4485f70b0cab73613463479bee63457d58c5240e3f3efbb481f",
+  "tuning_grid": [
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.75,
+   0.9,
+   1.05,
+   1.2,
+   1.35
+  ],
+  "tuning_results_digest": "851d9cebde3ea4485f70b0cab73613463479bee63457d58c5240e3f3efbb481f",
+  "tuning_runs": 30240
+ },
+ "created_utc": "2026-12-04T21:45:44+00:00",
+ "files": {
+  "requirements-lock.txt": "c06e1dd1028ab84c09bb8446b89e8df52b38dfc08b7dbe40a006f5f1d0fc0e29",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/analysis_lib.py": "b5309fcb293fcaabcd8ce75d1516305edfd2c7c5c36a1fd67e144cb2246aa9be",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/analyze.py": "a9f0f6c2f8df92a24ebffa0c1ec793682fea53cd54d6190c4277f0a405a1222f",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/config.py": "ebab6d3aac023378b67a0cb66c6f1ed40b3c180bbdb043f4e97706366d8734c8",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/freeze_guard.py": "8b4d9b3a5c30a52848cd0e57890209f35cf83b5cf54d2e3fdce285db830f68c0",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/make_freeze.py": "eaf2bf236c1ff3c15df04a32539040b3e55800387564f69c583f1039abe2ad26",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/run_block.py": "10359f33043c6748a14090e11845797208e5b8d8f01ae9bab3c9a52f0d4341a1",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/tasks.py": "853a16849b456c860c728b15c7301e3702680da096bfc04442675ddbc036b2b4",
+  "research/qpso/01_quantum_inspired/experiments/step1_2/tune.py": "3fe47f0624003dbfac46af49f5615220d5a23306206d54a44d79c5548c60a29f",
+  "research/qpso/01_quantum_inspired/protocol.md": "93345edbe26d96be7ec8ef108ef064cba6cd5aeeba6f255585e1b3feac77c108",
+  "research/qpso/01_quantum_inspired/results/step1_2/tuned_alpha.json": "bbc1daed6ae2c78e3ae098c367e6671132a3c09a8833a4c6a8b83bfe74b61a42",
+  "research/qpso/01_quantum_inspired/src/qiopt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qpso/01_quantum_inspired/src/qiopt/experiment.py": "b9fba59366a244f158d353d5bed3da15be354c655f373474ae3ce808bf0a231b",
+  "research/qpso/01_quantum_inspired/src/qiopt/kernels.py": "d8e7557377b084c8b257ea699993f7076f4122e4fb26338321302117294b839a",
+  "research/qpso/01_quantum_inspired/src/qiopt/qpso_family.py": "ef471eb5df4233c2beb8003f9ed8315ac7b6c51b1d6e35a0a23a72a964115e82",
+  "research/qpso/01_quantum_inspired/tests/test_kernels.py": "c81162e1ac3a5ee0b37dfc2c88d42dd62a2128e7495d98bfe8566796604efbd1",
+  "research/qpso/01_quantum_inspired/tests/test_noqpso_vs_previous.py": "af19ead3d0bb35d4a45a03dd87b2bce142d49b6075f0e55abbaa696f40ccf1c3",
+  "research/qpso/01_quantum_inspired/tests/test_qpso_family.py": "9b2f908f04c3bc21067f0b12329290ad7d15a57729206ab087432933a0dc320e",
+  "research/qpso/01_quantum_inspired/tests/test_resume_qpso.py": "6842360a83c4d88ceced6cb35e48f2fbe267142948c9cdbb707def094585f38d",
+  "research/qpso/01_quantum_inspired/tests/test_step0_equivalence.py": "1563b50991785f4d8e8dbd5eca35d17cc54fd97d6b36784e90d979f2f1fe51c1",
+  "research/qpso/01_quantum_inspired/tests/test_step1_2_analysis.py": "4cdb4c5d2afa70056a43cfe8422d6b56075c32560856a18fc68a98122e99d0db",
+  "shared/pyproject.toml": "22789eed3e7c09b1f6c2522c412ce5a0eda9dc5e1b2980d59dc6c633b6b19606",
+  "shared/src/complexitylab/__init__.py": "92a8b405efa51bab4ba7f9a0daec98b18e89954d66a9784a761ecf891c780d02",
+  "shared/src/complexitylab/analysis/__init__.py": "f5390e1059c1949ea15a143f4406af30da4f73b4257a4761748076e182d6d9d7",
+  "shared/src/complexitylab/analysis/measures.py": "6667ac355d2fa53c4d2dd5c462fdef58b66a4d131ebe16664942d6cd6dd459f4",
+  "shared/src/complexitylab/analysis/stats.py": "05aa815fefd2bf7aa7976f8c4801459bb9a72f22ee11e0da67bbc46c7a107eb7",
+  "shared/src/complexitylab/benchmarks/__init__.py": "c689c7d2a55030c6504db8074c670a3ebcbc043823dcedccd47273aedfc6e043",
+  "shared/src/complexitylab/benchmarks/bbob.py": "d3ee13fd00d23aeba6697be397f0f9157c985ad3d7ebd0f10cec5a38b69f7115",
+  "shared/src/complexitylab/benchmarks/build_coco.py": "b9d78c138be1078b4eb7c4883bb883428c5c54d4a0c9fa27279c333cb74e65c8",
+  "shared/src/complexitylab/freeze.py": "5f4c9c178b916230551ce75d5a498dc34aaee4ae27d1d72a0f72de42d73ca39c",
+  "shared/src/complexitylab/plotting/__init__.py": "651768698a0a484644036d649cd0f1c4e09e9f258a4e7a54b0f5227e804d5618",
+  "shared/src/complexitylab/plotting/ecdf.py": "5571a16445cfcc83db6b855d3ed8962049c7cc56a5d9869c6de4e154b2467c18",
+  "shared/src/complexitylab/runner.py": "4d8b07dc7045b7471da6a7769d5a221ec8dfaa56d11374bcd4155b5fdce60027",
+  "shared/src/complexitylab/snapshots.py": "943d21baa71f718db45734e608195d1d653cebc58d1361bc268796f5b98167ef",
+  "shared/tests/_runner_work.py": "4ee891f0f1b2973397a3ea1434a6b4074df00e4c9df9f60b8c15229cd6c09a28",
+  "shared/tests/test_freeze.py": "120a2381b5dba60a70d5f5b95639f9eb5767cce599e7a84eee52e880f705255f",
+  "shared/tests/test_runner.py": "2ef0d81c02d63375d787f83a2af51ac9ae87927d9b105ad274f636d409813570",
+  "shared/tests/test_shared.py": "e431302189e954573bca16591f3e6f26e540906da1997aaecd485e0682cd7ffc"
+ },
+ "format": "complexitylab-freeze/2",
+ "scope": {
+  "exclude": [
+   "*/__pycache__/*"
+  ],
+  "patterns": [
+   "requirements-lock.txt",
+   "shared/pyproject.toml",
+   "shared/src/complexitylab/**/*.py",
+   "shared/tests/*.py",
+   "research/qpso/01_quantum_inspired/src/qiopt/*.py",
+   "research/qpso/01_quantum_inspired/experiments/step1_2/*.py",
+   "research/qpso/01_quantum_inspired/tests/*.py",
+   "research/qpso/01_quantum_inspired/results/step1_2/tuned_alpha.json",
+   "research/qpso/01_quantum_inspired/protocol.md"
+  ]
+ },
+ "study": "qpso-step1.2 (Quantum-Inspired Optimization, series A and B, holdout 81-95)"
+}

@@ -1,0 +1,278 @@
+{
+ "computation": {
+  "cma": {
+   "code": {
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4",
+    "sources": "7b0730510d459d760d2af9f26c6910ba3386406ac1b292c15217937ecda327f6"
+   },
+   "environment": {
+    "cma": "4.6.0",
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  },
+  "qpso": {
+   "code": {
+    "algorithm_sources": "6f5adabc67e73fc77a5190afc8bfa5451d31946d61586c84a1c2fedfc7ff7ae0",
+    "benchmark_library": {
+     "binary": "cde0a56631ef77fd7e93f6dd0dc540b5287ed76b1a1b930b415aca608b6dce86",
+     "source": "b2d5c3e9ca5eedc8bfbdce2d6437aee118cb520aad4b58bb30541abd39901d33",
+     "version": "coco-experiment 2.8.4"
+    },
+    "shared_computation_modules": "18b65394819114ed967e50c0cf5b9f33c43c0ecfd5e4f0e77a57c356670840c4"
+   },
+   "environment": {
+    "implementation": "CPython",
+    "libc": "glibc 2.39",
+    "llvmlite": "0.50.0",
+    "machine": "x86_64",
+    "numba": "0.68.1",
+    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "system": "Linux"
+   }
+  }
+ },
+ "content_sha256": "17968d802251b18c67607b2c2d6e1cf7767df6bcb135d27b5b3cb124a911c814",
+ "context": {
+  "alpha_v2": {
+   "20": 0.75,
+   "5": 0.9
+  },
+  "confirmatory_design": {
+   "20": {
+    "IPOP-CMA-ES": [
+     "cma"
+    ],
+    "V1": [
+     "qpso",
+     "V1",
+     0.75,
+     {}
+    ],
+    "V2": [
+     "qpso",
+     "V2",
+     0.75,
+     {}
+    ],
+    "V3": [
+     "qpso",
+     "V3",
+     0.75,
+     {}
+    ],
+    "V4": [
+     "qpso",
+     "V4",
+     0.75,
+     {}
+    ],
+    "final": [
+     "qpso",
+     "V4",
+     0.75,
+     {
+      "E2": 0.1
+     }
+    ],
+    "final-E2-as-E2-control": [
+     "qpso",
+     "V4",
+     0.75,
+     {
+      "E2-control": 0.3
+     }
+    ],
+    "final-without-E2": [
+     "qpso",
+     "V4",
+     0.75,
+     {}
+    ],
+    "historical": [
+     "qpso",
+     "historical",
+     0.75,
+     {}
+    ]
+   },
+   "5": {
+    "IPOP-CMA-ES": [
+     "cma"
+    ],
+    "V1": [
+     "qpso",
+     "V1",
+     0.75,
+     {}
+    ],
+    "V2": [
+     "qpso",
+     "V2",
+     0.75,
+     {}
+    ],
+    "V2-alpha-tuned": [
+     "qpso",
+     "V2",
+     0.9,
+     {}
+    ],
+    "V3": [
+     "qpso",
+     "V3",
+     0.75,
+     {}
+    ],
+    "V4": [
+     "qpso",
+     "V4",
+     0.75,
+     {}
+    ],
+    "final": [
+     "qpso",
+     "V4",
+     0.75,
+     {
+      "E2": 0.2
+     }
+    ],
+    "final-E2-as-E2-control": [
+     "qpso",
+     "V4",
+     0.75,
+     {
+      "E2-control": 0.2
+     }
+    ],
+    "final-without-E2": [
+     "qpso",
+     "V4",
+     0.75,
+     {}
+    ],
+    "historical": [
+     "qpso",
+     "historical",
+     0.75,
+     {}
+    ]
+   }
+  },
+  "controls_selected": {
+   "E2-control": {
+    "20": 0.3,
+    "5": 0.2
+   }
+  },
+  "gate_passed": [
+   "E2"
+  ],
+  "linkage": "528/528 bit for bit",
+  "runs_on_confirmatory_instances": 0,
+  "runs_on_validation_instances": 1440,
+  "screening_selected": {
+   "E1": {
+    "20": 0.05,
+    "5": 0.2
+   },
+   "E2": {
+    "20": 0.1,
+    "5": 0.2
+   },
+   "E3": {
+    "20": 1.0,
+    "5": 1.0
+   }
+  },
+  "selection_digests": {
+   "alpha": "9381c332bb3e035f9c211b0ed99125783b8a011b1670cd475c297bd7e870fb6b",
+   "controls": "248c755126c7f3a82d8276e5a49c1e96c38cda3d27906e6ddb8259cd015061a7",
+   "gate": "0709f14d622d2e082760628148ea4c718d28e555fff707ac616c61825f66944b",
+   "screening": "48718cd57edd40b5437ad86725268164d6bea18aef6fd8cdae1d21b89d66d565"
+  },
+  "store_runs": 4608,
+  "store_scientific_digest": "cbc980d5608805b5d6ca5d8c488b4a6c3b02caca2a9dd2b4255bd3f03dc2dbdc"
+ },
+ "created_utc": "2026-12-05T05:23:19+00:00",
+ "files": {
+  "requirements-lock.txt": "c06e1dd1028ab84c09bb8446b89e8df52b38dfc08b7dbe40a006f5f1d0fc0e29",
+  "research/qpso/01_quantum_inspired/src/qiopt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qpso/01_quantum_inspired/src/qiopt/experiment.py": "b9fba59366a244f158d353d5bed3da15be354c655f373474ae3ce808bf0a231b",
+  "research/qpso/01_quantum_inspired/src/qiopt/kernels.py": "d8e7557377b084c8b257ea699993f7076f4122e4fb26338321302117294b839a",
+  "research/qpso/01_quantum_inspired/src/qiopt/qpso_family.py": "ef471eb5df4233c2beb8003f9ed8315ac7b6c51b1d6e35a0a23a72a964115e82",
+  "research/qpso/02_natural_orbitals/experiments/step2/analysis_lib.py": "92afb7c01d0c785aa047e57eb5896d1c12945d1e980c5d2492d34987aaacfcdd",
+  "research/qpso/02_natural_orbitals/experiments/step2/analyze.py": "3b8378bba749db961577faacf9dbd3b1b1f3a1efd1446efc099325deed3c3d57",
+  "research/qpso/02_natural_orbitals/experiments/step2/config.py": "3af403a9b60034551049b5d562b50f2d73de0cb46cd71f0697c5771bcffc9f59",
+  "research/qpso/02_natural_orbitals/experiments/step2/freeze_guard.py": "e4573f4f1b3733ff9e066b3fc5139321d3d0cc8fdf4b0f0331c6df1029646a21",
+  "research/qpso/02_natural_orbitals/experiments/step2/linkage.py": "f63d8e875b0509a9e9f0da186252804b1cf1147678f1a08a0d6eab608a82bdf8",
+  "research/qpso/02_natural_orbitals/experiments/step2/make_freeze.py": "56a7cf1a5f6af99bc046bee92924c10a34a899e5ee7a4e0f6bfb0f0ed223c46f",
+  "research/qpso/02_natural_orbitals/experiments/step2/report_selection.py": "6d0f7b95d8bf006df32e91da6e9b82a326cf39e6606a8057e91bbdef7d2111a5",
+  "research/qpso/02_natural_orbitals/experiments/step2/run_block.py": "928223b1b8abf3f2748c8ba99b1104bb4c96061a6989f67e988d054444ca3fc7",
+  "research/qpso/02_natural_orbitals/experiments/step2/selection.py": "062edc1e56dff71197412863cdf76b5f30246ee4594ef012df53c72a039e97f8",
+  "research/qpso/02_natural_orbitals/experiments/step2/tasks.py": "91db47b83c65df134211d4d2d3971595023428effba3c0ca22135fbb8d6cdcf0",
+  "research/qpso/02_natural_orbitals/experiments/step2/workers.py": "4f2cda6f1a53550a2a65d29f2284972278a992f4505b97ad52d23c66463b4cc6",
+  "research/qpso/02_natural_orbitals/protocol.md": "6c6309f6e194bb35ce079ef8ddf174f1683c4782e7abd4a1c72795580277e0f6",
+  "research/qpso/02_natural_orbitals/results/step2/alpha_v2.json": "6fe9b0f0e46177ff903ce8efecd085a232e6f42565563a7457eb31d08b87ff1f",
+  "research/qpso/02_natural_orbitals/results/step2/controls.json": "8d816869f5cc95b5930cb66b3738a09f99b56bb2cbcaf6145d1e939355795530",
+  "research/qpso/02_natural_orbitals/results/step2/gate.json": "08019af4b0cec2afac57cd69bfdb761aa4f3b6fa0ba2c3102debfcc3325dfafe",
+  "research/qpso/02_natural_orbitals/results/step2/linkage.json": "6a5d880b050c8bc4722569f4b27b95f6eef103d77f73e400f43d5ab29e87a84e",
+  "research/qpso/02_natural_orbitals/results/step2/screening.json": "e9e71175ef8f55047890936b3b61ae67d771843ddc7ac6e77d0ba674786863eb",
+  "research/qpso/02_natural_orbitals/src/natorb/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qpso/02_natural_orbitals/src/natorb/experiment.py": "4021f4993ec4d5487817fdf71999b040f805e5771380a5d66a823ddcb5b95da5",
+  "research/qpso/02_natural_orbitals/src/natorb/qpso_no.py": "12aff57992c4c25e1b7f6577e5119ccb5837b91ce7ac229a19df1940c324787c",
+  "research/qpso/02_natural_orbitals/tests/test_natorb.py": "b2ff9e116ec24f5113dc54f0b6335d1500a2966c788b4f6d53270e0890b176d3",
+  "research/qpso/02_natural_orbitals/tests/test_step2_analysis.py": "0e0c26b21cb2d192c393e041c5319fec7cc6ad3f82a239f91609a2620de4fac4",
+  "shared/pyproject.toml": "22789eed3e7c09b1f6c2522c412ce5a0eda9dc5e1b2980d59dc6c633b6b19606",
+  "shared/src/complexitylab/__init__.py": "92a8b405efa51bab4ba7f9a0daec98b18e89954d66a9784a761ecf891c780d02",
+  "shared/src/complexitylab/analysis/__init__.py": "f5390e1059c1949ea15a143f4406af30da4f73b4257a4761748076e182d6d9d7",
+  "shared/src/complexitylab/analysis/measures.py": "6667ac355d2fa53c4d2dd5c462fdef58b66a4d131ebe16664942d6cd6dd459f4",
+  "shared/src/complexitylab/analysis/stats.py": "05aa815fefd2bf7aa7976f8c4801459bb9a72f22ee11e0da67bbc46c7a107eb7",
+  "shared/src/complexitylab/benchmarks/__init__.py": "c689c7d2a55030c6504db8074c670a3ebcbc043823dcedccd47273aedfc6e043",
+  "shared/src/complexitylab/benchmarks/bbob.py": "d3ee13fd00d23aeba6697be397f0f9157c985ad3d7ebd0f10cec5a38b69f7115",
+  "shared/src/complexitylab/benchmarks/build_coco.py": "b9d78c138be1078b4eb7c4883bb883428c5c54d4a0c9fa27279c333cb74e65c8",
+  "shared/src/complexitylab/freeze.py": "5f4c9c178b916230551ce75d5a498dc34aaee4ae27d1d72a0f72de42d73ca39c",
+  "shared/src/complexitylab/plotting/__init__.py": "651768698a0a484644036d649cd0f1c4e09e9f258a4e7a54b0f5227e804d5618",
+  "shared/src/complexitylab/plotting/ecdf.py": "5571a16445cfcc83db6b855d3ed8962049c7cc56a5d9869c6de4e154b2467c18",
+  "shared/src/complexitylab/runner.py": "4d8b07dc7045b7471da6a7769d5a221ec8dfaa56d11374bcd4155b5fdce60027",
+  "shared/src/complexitylab/snapshots.py": "943d21baa71f718db45734e608195d1d653cebc58d1361bc268796f5b98167ef",
+  "shared/tests/_runner_work.py": "4ee891f0f1b2973397a3ea1434a6b4074df00e4c9df9f60b8c15229cd6c09a28",
+  "shared/tests/test_freeze.py": "120a2381b5dba60a70d5f5b95639f9eb5767cce599e7a84eee52e880f705255f",
+  "shared/tests/test_runner.py": "2ef0d81c02d63375d787f83a2af51ac9ae87927d9b105ad274f636d409813570",
+  "shared/tests/test_shared.py": "e431302189e954573bca16591f3e6f26e540906da1997aaecd485e0682cd7ffc"
+ },
+ "format": "complexitylab-freeze/2",
+ "scope": {
+  "exclude": [
+   "*/__pycache__/*"
+  ],
+  "patterns": [
+   "requirements-lock.txt",
+   "shared/pyproject.toml",
+   "shared/src/complexitylab/**/*.py",
+   "shared/tests/*.py",
+   "research/qpso/01_quantum_inspired/src/qiopt/*.py",
+   "research/qpso/02_natural_orbitals/src/natorb/*.py",
+   "research/qpso/02_natural_orbitals/experiments/step2/*.py",
+   "research/qpso/02_natural_orbitals/tests/*.py",
+   "research/qpso/02_natural_orbitals/results/step2/*.json",
+   "research/qpso/02_natural_orbitals/protocol.md"
+  ]
+ },
+ "study": "qpso-step2 (natural orbitals; protocol revision 3; confirmatory instances 111-125)"
+}

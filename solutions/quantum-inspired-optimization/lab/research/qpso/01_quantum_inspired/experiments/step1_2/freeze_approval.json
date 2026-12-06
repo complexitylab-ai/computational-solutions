@@ -1,0 +1,10 @@
+{
+ "approved_by": "Complexity Lab team: Mikhail Gorelkin; independent verification and review by GPT",
+ "approved_utc": "2026-12-04T22:03:17+00:00",
+ "content_sha256": "dd438043309e39f69456348c0a1c8cf8e50c12bec4b66606205b9e4a946c7b84",
+ "decision": "2026-12-04: Step 1.2c independently verified and accepted; freeze_proposed.json and Amendment 3 approved; Step 1.2d (holdout 81-95 and the other computations of the protocol) authorized",
+ "format": "complexitylab-freeze-approval/1",
+ "freeze_file": "freeze.json",
+ "freeze_sha256": "41e5a86569e74443e805f36334c185d08ca917d8944ffc979b9649f1f738da6a",
+ "study": "qpso-step1.2 (Quantum-Inspired Optimization, series A and B, holdout 81-95)"
+}

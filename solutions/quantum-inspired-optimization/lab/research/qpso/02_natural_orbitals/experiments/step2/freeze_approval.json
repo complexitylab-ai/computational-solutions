@@ -1,0 +1,10 @@
+{
+ "approved_by": "Complexity Lab team (Mikhail Gorelkin; reviewer GPT)",
+ "approved_utc": "2026-12-05T05:28:00+00:00",
+ "content_sha256": "17968d802251b18c67607b2c2d6e1cf7767df6bcb135d27b5b3cb124a911c814",
+ "decision": "Freeze approved 2026-12-04: confirmatory experiment on 111-125, 6120 runs; E1 and E3 closed; E2 kept with its classical control; no further research cycles.",
+ "format": "complexitylab-freeze-approval/1",
+ "freeze_file": "freeze.json",
+ "freeze_sha256": "5b9535db6a58eb1758c4fd99a86f1e8cf4f67331740d8c1dd2171fe96a313b99",
+ "study": "qpso-step2 (natural orbitals; protocol revision 3; confirmatory instances 111-125)"
+}
