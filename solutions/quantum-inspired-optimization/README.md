@@ -28,6 +28,23 @@ Classical optimization using the mathematical formalism of quantum mechanics. No
 - Tested on the BBOB benchmark (24 functions, dimensions 5 and 20) on held-out instances, under a protocol and code fixed in advance.
 - IPOP-CMA-ES remains ahead in our benchmarks. Principal-component-based search rotations have been proposed before; we claim no priority for the mechanism.
 
+## Algorithm structures
+
+*An experimental visualization of how optimization algorithms organize information and feedback.*
+
+![Four algorithms drawn as knots. QPSO is a trefoil with one loop, QPSO in natural orbitals has two loops, NO-QPSO has three. IPOP-CMA-ES is a five-crossing knot with three loops and a linked ring.](docs/algorithm_structures.svg)
+
+How to read the diagrams:
+
+- **Closed line** — one iteration: state → new point → value of *f* → state.
+- **Knot** — feedback: the next point depends on what the search has found so far.
+- **Loop** — a statistic that the algorithm computes from its own accumulated data and feeds back into the search.
+- **Ring** — control from outside the iteration, such as restarts.
+
+The first three diagrams correspond to variants V2, V3, and V4 of the [ablation study](lab/research/qpso/02_natural_orbitals/protocol.md#2-mechanisms). IPOP-CMA-ES, the external reference, is shown in simplified form.
+
+This notation is experimental. It shows how an algorithm is assembled, not how well it performs, and it does not capture every design choice. We do not claim a formal topological classification of algorithms.
+
 ## Contents
 
 - [Original QPSO](lab/research/qpso/00_original/) — the baseline algorithm and its animation
