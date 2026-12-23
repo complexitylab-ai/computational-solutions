@@ -32,7 +32,11 @@ Classical optimization using the mathematical formalism of quantum mechanics. No
 
 *An experimental visualization of how optimization algorithms organize information and feedback.*
 
-![Four algorithms drawn as knots. QPSO is a trefoil with one loop, QPSO in natural orbitals has two loops, NO-QPSO has three. IPOP-CMA-ES is a five-crossing knot with three loops and a linked ring.](docs/algorithm_structures.svg)
+<p align="center">
+  <img src="docs/algorithm_structures.svg"
+       width="700"
+       alt="Experimental visualization of four optimization algorithms as knots">
+</p>
 
 How to read the diagrams:
 
