@@ -67,7 +67,3 @@ python analyze.py
 **3. Bit-for-bit recomputation of runs** — only in the recorded computational environment: Linux x86_64, CPython 3.13.18, NumPy 2.5.3, Numba 0.68.1, glibc 2.39, COCO 2.8.4 built with gcc. `python make_freeze.py --verify` checks this environment; the runner refuses to compute in any other. In this environment, `python linkage.py` compares the runs of this study with those of the kernel study bit for bit. To recompute the confirmatory runs, start from an empty run database and use `run_block.py` (usage in its header); the runner checks the approved freeze and the environment before computing.
 
 These procedures were verified on Linux x86_64. Other platforms have not been tested.
-
-## Article
-
-*Link to be added on publication.*

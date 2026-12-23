@@ -33,4 +33,3 @@ Classical optimization using the mathematical formalism of quantum mechanics. No
 - [Original QPSO](lab/research/qpso/00_original/) — the baseline algorithm and its animation
 - [Natural-orbital QPSO](lab/research/qpso/02_natural_orbitals/) — the new algorithm, results, and evidence
 - [Data](data/) — run databases and how to verify them
-- Article: *link to be added on publication*
