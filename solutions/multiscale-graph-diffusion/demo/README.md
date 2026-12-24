@@ -1,5 +1,7 @@
 # Complexity Lab | Multiscale Graph Diffusion
 
+[**Launch interactive demo**](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/) · [View the algorithm](reference/benchmark_q_restart_v3.py#L120-L240)
+
 The web component replays recorded Python runs of Q-Multi-Restart and IPOP-CMA-ES on the same 100 synthetic two-dimensional landscapes. The third series in the aggregate chart shows Q without restarts. No search runs in the browser.
 
 ## View or embed
@@ -16,7 +18,7 @@ Open http://127.0.0.1:8000/. For an iframe, set the source to the hosted index, 
 
 ## What to check
 
-With the local server running, open [Collapse & Restart (30001)](http://127.0.0.1:8000/?seed=30001). Q restarts at evaluation 1,000 and first satisfies f ≤ 0.001 at 1,367. For an example where only IPOP-CMA-ES succeeds, open [CMA-ES Wins (30012)](http://127.0.0.1:8000/?seed=30012). The four shortcuts are illustrative selections. Every aggregate includes the entire test set.
+Open [Collapse & Restart (30001)](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/?seed=30001). Q restarts at evaluation 1,000 and first satisfies f ≤ 0.001 at 1,367. For an example where only IPOP-CMA-ES succeeds, open [CMA-ES Wins (30012)](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/?seed=30012). The four shortcuts are illustrative selections. Every aggregate includes the entire test set.
 
 The two methods share a budget of 2,000 objective evaluations. The cursor shows the logged order of evaluations within batches. The algorithms do not receive partial batch updates. Faint Q points are from the previous batch. Green crosshairs locate the true minimum, which is hidden from the solvers. The white ring indicates the best evaluated point to date. The two contours are one and two Gaussian standard deviations before boundary handling. Wall time in the expert panel includes trajectory recording. ERT divides the sum of first-hit counts plus 2,000 for each unsuccessful run by the number of successes.
 

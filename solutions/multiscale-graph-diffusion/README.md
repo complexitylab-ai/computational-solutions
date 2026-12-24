@@ -4,15 +4,15 @@
 
 At [Complexity Lab](https://complexitylab.ai/), we designed Multiscale Graph Diffusion (Q) for landscapes with many competing minima. With 2,000 evaluations per landscape, it reached the target on **80 of 100 held-out problems**, compared with **52 for IPOP-CMA-ES**.
 
-[**Q algorithm in Python**](demo/reference/benchmark_q_restart_v3.py#L120-L240) · [IPOP-CMA-ES baseline](demo/reference/benchmark_q_restart_v3.py#L247-L291) · [Quick start](METHOD.md#quick-start)
+[**Launch interactive demo**](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/) · [Q algorithm in Python](demo/reference/benchmark_q_restart_v3.py#L120-L240) · [IPOP-CMA-ES baseline](demo/reference/benchmark_q_restart_v3.py#L247-L291) · [Quick start](METHOD.md#quick-start)
 
 ## How the algorithm searches
 
-![Q restarts at evaluation 1,000 and reaches the target at 1,367. IPOP-CMA-ES explores the same landscape with an expanding population across restarts.](docs/search-replay.gif)
+[![Q restarts at evaluation 1,000 and reaches the target at 1,367. IPOP-CMA-ES explores the same landscape with an expanding population across restarts.](docs/search-replay.gif)](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/?seed=30001)
 
 *Seed 30001. Particle colors show the five step sizes available to Q. The ellipses show where IPOP-CMA-ES samples. At evaluation 1,000, Q restarts after concentrating in a local basin. It reaches the target at 1,367.*
 
-[Replay all 100 cases locally](demo/README.md#view-or-embed) · [Inspect an IPOP-CMA-ES win (seed 30012)](demo/README.md#what-to-check)
+[Replay this search](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/?seed=30001) · [Watch IPOP-CMA-ES win](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/?seed=30012) · [Run locally](demo/README.md#view-or-embed)
 
 ## What we achieved
 

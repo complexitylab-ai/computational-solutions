@@ -10,7 +10,7 @@ Each solution in [`solutions/`](solutions/) is a compact demonstration of a comp
 
 [Quantum-Inspired Optimization](solutions/quantum-inspired-optimization/) — From advanced mathematics to validated computational solutions: a case study in algorithm design and experimental verification.
 
-[Multiscale Graph Diffusion for Global Optimization](solutions/multiscale-graph-diffusion/) — A custom-designed, quantum-inspired optimizer tested against IPOP-CMA-ES on 100 held-out multimodal landscapes. Explore the recorded searches and reproduce the benchmark.
+[Multiscale Graph Diffusion for Global Optimization](solutions/multiscale-graph-diffusion/) — A custom-designed, quantum-inspired optimizer tested against IPOP-CMA-ES on 100 held-out multimodal landscapes. [**Launch interactive demo**](https://complexitylab-ai.github.io/computational-solutions/multiscale-graph-diffusion/)
 
 ## About Complexity Lab
 
