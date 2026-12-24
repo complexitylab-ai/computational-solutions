@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Complexity Lab — Multiscale Graph Diffusion (Q) vs. IPOP-CMA-ES</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080c12;
+    --surface: #0f151f;
+    --surface-2: #151d2b;
+    --surface-3: #1b2536;
+    --border: #1f2a3a;
+    --border-bright: #33445c;
+    --text: #eaf0f7;
+    --text-muted: #9eb0c7;
+    --text-dim: #8fa3bc;
+    --cyan: #22d3ee;
+    --sky: #38bdf8;
+    --violet: #a78bfa;
+    --orange: #fb923c;
+    --amber: #f59e0b;
+    --coral: #fb7185;
+    --green: #34d399;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(34, 211, 238, 0.045), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 18px 20px 44px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-block { min-width: 0; flex: 1 1 460px; }
+
+  .brand-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .brand-title {
+    font-size: clamp(20px, 2.2vw, 25px);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .brand-sub code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #c8d7e8;
+    background: rgba(148, 163, 184, 0.09);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .hero-pill {
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    min-width: 162px;
+  }
+
+  .hero-pill .val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .hero-pill .val .hi { color: var(--cyan); }
+  .hero-pill .val .lo { color: var(--coral); }
+
+  .hero-pill .lbl {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  /* Controls Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    margin-bottom: 10px;
+  }
+
+  .scenario-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--border-bright);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .btn.active {
+    background: rgba(34, 211, 238, 0.13);
+    border-color: rgba(34, 211, 238, 0.62);
+    color: var(--cyan);
+  }
+
+  .btn.primary {
+    background: var(--cyan);
+    color: #05111a;
+    border-color: var(--cyan);
+    font-weight: 600;
+    min-width: 72px;
+  }
+
+  .btn.primary:hover {
+    background: #47def4;
+    border-color: #47def4;
+  }
+
+  .btn:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+
+  .selector-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  select.ctrl-select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    max-width: 100%;
+  }
+
+  select.ctrl-select:hover, select.ctrl-select:focus {
+    border-color: var(--border-bright);
+  }
+
+  .toggle-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 5px;
+  }
+
+  .toggle-lbl:hover { color: var(--text); }
+  .toggle-lbl input { accent-color: var(--cyan); cursor: pointer; }
+
+  /* Transport Row */
+  .transport-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+
+  .play-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .speed-group {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-left: 2px;
+  }
+
+  .speed-btn {
+    background: var(--bg);
+    color: var(--text-muted);
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 5px 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  .speed-btn:last-child { border-right: none; }
+  .speed-btn:hover { color: var(--text); background: var(--surface-2); }
+  .speed-btn.active { background: rgba(34, 211, 238, 0.16); color: var(--cyan); font-weight: 600; }
+
+  #position {
+    flex: 1 1 140px;
+    min-width: 90px;
+    height: 4px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .eval-counter {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .eval-counter span { color: var(--text-dim); font-weight: 400; }
+
+  /* Main Side-by-Side Arenas */
+  .arenas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: clamp(880px, calc(200vh - 510px), 1208px);
+    margin: 0 auto;
+  }
+
+  .arena-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .arena-card.hit-q {
+    border-color: rgba(34, 211, 238, 0.68);
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.2), 0 8px 28px rgba(34, 211, 238, 0.08);
+  }
+
+  .arena-card.hit-cma {
+    border-color: rgba(251, 113, 133, 0.68);
+    box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.2), 0 8px 28px rgba(251, 113, 133, 0.08);
+  }
+
+  .arena-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(27, 37, 54, 0.72), rgba(15, 21, 31, 0.72));
+  }
+
+  .arena-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .arena-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .arena-name {
+    font-size: 14.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .arena-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-badge.reached {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.58);
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #070b10;
+    overflow: hidden;
+  }
+
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .arena-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 13px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: rgba(15, 21, 31, 0.96);
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .scale-grad {
+    width: 44px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--orange), var(--violet), var(--sky), var(--cyan));
+    display: inline-block;
+  }
+
+  .meta-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Live Telemetry Strip (visible by default for professional scrutiny) */
+  .telemetry-strip {
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 7px 13px;
+    border-top: 1px solid var(--border);
+    background: #0b1018;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body.telemetry-on .telemetry-strip { display: grid; }
+
+  .ex-kv .k { color: var(--text-dim); display: block; font-size: 9.8px; letter-spacing: 0.02em; }
+  .ex-kv .v { color: var(--text); font-weight: 500; }
+
+  /* Convergence Timeline Card */
+  .convergence-card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px 10px;
+  }
+
+  .conv-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 7px;
+  }
+
+  .scenario-caption {
+    font-size: 12.8px;
+    color: #cbd8e8;
+    flex: 1 1 420px;
+  }
+
+  .chart-key {
+    font-size: 11.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    align-items: center;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .conv-canvas-wrap {
+    width: 100%;
+    height: 162px;
+    position: relative;
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .conv-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Aggregate Out-of-Sample Section */
+  .section-divider {
+    margin-top: 28px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .section-sub {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+    min-width: 0;
+  }
+
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .panel-desc {
+    font-size: 12.3px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .ecdf-wrap {
+    width: 100%;
+    height: 220px;
+  }
+
+  .ecdf-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Stacked Outcome Bar */
+  .stacked-bar {
+    display: flex;
+    height: 18px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .stacked-seg {
+    height: 100%;
+    transition: opacity 0.15s;
+    cursor: pointer;
+  }
+
+  .stacked-seg:hover { opacity: 0.82; }
+
+  .outcome-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .outcome-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: none;
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--font-sans);
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .outcome-row:hover {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  .outcome-row .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .outcome-row .count {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .outcome-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Expert Verification & Mathematical Spec */
+  details.expert-details {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  details.expert-details summary {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  details.expert-details summary::-webkit-details-marker { display: none; }
+  details.expert-details summary:hover { color: var(--text); }
+  details.expert-details[open] summary {
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(21, 29, 43, 0.55);
+  }
+
+  .expert-body {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 18px;
+    font-size: 12.2px;
+  }
+
+  .expert-body > div { min-width: 0; }
+
+  .table-scroll { overflow-x: auto; }
+
+  table.stat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.stat-table th, table.stat-table td {
+    padding: 6px 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.stat-table th:first-child, table.stat-table td:first-child {
+    text-align: left;
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+  }
+
+  table.stat-table th {
+    color: var(--text-dim);
+    font-weight: 500;
+    font-size: 11px;
+  }
+
+  .math-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #d6e4f3;
+    line-height: 1.65;
+    margin-bottom: 10px;
+    overflow-x: auto;
+  }
+
+  .code-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--cyan);
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  .error-banner {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(251, 113, 133, 0.5);
+    background: rgba(251, 113, 133, 0.08);
+    color: #fecdd3;
+    font-size: 13px;
+  }
+
+  @media (max-width: 1060px) {
+    .arena-sub { display: none; }
+    .arena-footer .legend-item:nth-child(2) { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .summary-grid, .expert-body { grid-template-columns: minmax(0, 1fr); }
+    .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 780px) {
+    .arenas-grid { grid-template-columns: 1fr; }
+    .topbar { align-items: flex-start; }
+    .container { padding: 12px 12px 28px; }
+    .arena-sub { display: inline; }
+  }
+
+  @media (max-width: 560px) {
+    .scenario-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .hero-pill { flex: 1 1 135px; min-width: 0; padding: 7px 10px; }
+    .hero-pill .val { font-size: 15.5px; }
+    .arena-sub { display: none; }
+  }
+  body {font-variant-numeric: tabular-nums}
+  .toolbar .btn {padding:6px 8px}
+  .toolbar select {padding:6px; font-size:11.5px}
+  .toolbar .selector-group {gap:6px}
+  .hero-pills, .selector-group, .scenario-group, .arena-card {min-width:0;max-width:100%}
+  .arena-card {container-type:inline-size}
+  .arena-footer {min-height:32px}
+  #trigger {color:#ffc457;font-family:var(--font-mono);font-size:11.5px}
+  .arena-footer:has(#trigger:not([hidden])) .legend-row {display:none}
+  .scenario-caption {min-width:0}
+  .conv-canvas-wrap {touch-action:pan-y}
+  .math-box,.code-box {overflow-wrap:anywhere}
+  .expert-details[open] summary span:last-child {display:none}
+  @media(min-width:781px) {
+    .arenas-grid {max-width:clamp(810px,calc(200vh - 670px),1208px)}
+    .container {padding-top:12px}
+    .topbar {padding-bottom:10px}
+    .toolbar {margin:10px 0 8px}
+    .transport-bar {margin-bottom:10px}
+    .arena-header {padding:7px 10px}
+    .arena-footer {padding:6px 10px}
+    .telemetry-strip {padding:6px 10px}
+    .legend-row {gap:8px}
+    .arena-footer .legend-item:nth-child(2){display:inline-flex}
+  }
+  @media(min-width:781px) and (max-width:1180px) {
+    .arenas-grid {max-width:clamp(770px,calc(200vh - 780px),1120px)}
+  }
+  @container(max-width:510px) {
+    .arena-header {padding:8px 9px}
+    .arena-title-wrap {gap:5px}
+    .arena-sub {font-size:10px}
+    .status-badge {font-size:10.5px;padding:3px 6px}
+    .arena-footer {font-size:10.5px;padding:6px 9px;gap:4px}
+    .legend-row {gap:6px}
+    .arena-footer .legend-item:nth-child(2) {display:none}
+    .telemetry-strip {gap:5px;padding:7px 9px}
+    .ex-kv .k {font-size:9.5px;letter-spacing:0}
+    .ex-kv .v {font-size:10.5px}
+    #trigger {font-size:10.5px}
+  }
+  @container(max-width:405px) {
+    .arena-sub {display:none}
+    .telemetry-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .legend-row {min-width:0}
+    .arena-name {font-size:13px}
+    .status-badge {font-size:10px}
+  }
+  @container(min-width:406px) and (max-width:475px) {
+    .arena-sub {font-size:9px;letter-spacing:-0.1px}
+    .arena-name {font-size:13px}
+    .status-badge {font-size:10px}
+    .telemetry-strip {grid-template-columns:0.9fr 0.9fr 1.24fr 1fr}
+  }
+  @container(max-width:335px) {
+    .arena-header,.arena-footer {flex-wrap:wrap;gap:4px}
+    .arena-header {min-height:59px}
+    .arena-title-wrap {width:100%}
+    .arena-footer {min-height:48px}
+  }
+  @media(max-width:560px) {
+    .hero-pills {width:100%; gap:6px}
+    .hero-pill {padding:6px}
+    .hero-pill .lbl {font-size:10px}
+    .toolbar .btn {font-size:11.5px;padding:7px 4px}
+    .selector-group {display:grid;grid-template-columns:auto auto auto auto;width:100%}
+    .selector-group select {grid-column:span 2;min-width:0;width:100%}
+    .toggle-lbl {font-size:11.5px}
+    .transport-bar {gap:9px;padding:8px}
+    .play-controls {width:100%;justify-content:space-between;gap:3px}
+    .play-controls .btn {padding:6px 7px;min-width:48px}
+    .speed-btn {font-size:10px;padding:5px 6px}
+    #position {flex-basis:64px;min-width:50px}
+    .eval-counter {font-size:11px}
+    .expert-details summary {gap:8px}
+    .section-sub {overflow-wrap:anywhere}
+    .arena-sub {display:none}
+  }
+</style>
+</head>
+<body class="telemetry-on">
+<div class="container">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-eyebrow">Complexity Lab · Computational Optimization</div>
+      <h1 class="brand-title">Multiscale Graph Diffusion (Q) vs. IPOP-CMA-ES</h1>
+      <p class="brand-sub">
+        Imaginary-time diffusion on <code>ℤ₅₁₂² × {0..4}</code> vs. covariance matrix adaptation · 2,000 evaluations each
+      </p>
+    </div>
+    <div class="hero-pills">
+      <div class="hero-pill">
+        <div class="val"><span class="hi" id="hero-q-rate">80%</span> vs <span class="lo" id="hero-cma-rate">52%</span></div>
+        <div class="lbl">f ≤ 10⁻³ on 100 test cases</div>
+      </div>
+      <div class="hero-pill">
+        <div class="val"><span class="hi" id="hero-ert-red">−48.4%</span> ERT</div>
+        <div class="lbl" id="hero-ert-sub">1,251 vs 2,422 evals</div>
+      </div>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner"></div>
+
+  <!-- Scenario & Instance Explorer Rail -->
+  <div class="toolbar">
+    <div class="scenario-group" id="scenario-buttons"></div>
+    <div class="selector-group">
+      <select id="outcome-filter" class="ctrl-select" aria-label="Filter 100 out-of-sample instances">
+        <option value="all">All outcomes (100)</option>
+        <option value="only_q">Only Q (33)</option>
+        <option value="both_q_faster">Both · Q faster (19)</option>
+        <option value="both_cma_faster">Both · CMA faster (28)</option>
+        <option value="only_cma">Only CMA (5)</option>
+        <option value="neither">Neither (15)</option>
+      </select>
+      <select id="seed-select" class="ctrl-select" aria-label="Select validation instance seed"></select>
+      <button id="btn-random" class="btn" title="Load a random instance from current filter">Random</button>
+      <button id="btn-copy" class="btn" title="Copy direct link to this instance">Copy link</button>
+      <label class="toggle-lbl"><input type="checkbox" id="chk-target" checked />Target x*</label>
+      <label class="toggle-lbl"><input type="checkbox" id="chk-telemetry" checked />Telemetry</label>
+    </div>
+  </div>
+
+  <!-- Synchronized Evaluation Transport -->
+  <div class="transport-bar">
+    <div class="play-controls">
+      <button id="btn-play" class="btn primary">Pause</button>
+      <button id="btn-reset" class="btn">Reset</button>
+      <div class="speed-group" id="speed-group" role="group" aria-label="Playback speed">
+        <button class="speed-btn" data-speed="0.25">0.25×</button>
+        <button class="speed-btn" data-speed="0.5">0.5×</button>
+        <button class="speed-btn active" data-speed="1">1×</button>
+        <button class="speed-btn" data-speed="2">2×</button>
+        <button class="speed-btn" data-speed="4">4×</button>
+      </div>
+    </div>
+    <input type="range" min="0" max="2000" step="1" value="0" id="position" aria-label="Function evaluation budget" />
+    <div class="eval-counter">
+      Evaluations: <strong id="eval-now">0000</strong> <span>/ 2000</span>
+    </div>
+  </div>
+
+  <!-- Synchronized 2D Arenas -->
+  <section class="arenas-grid">
+    <!-- Left: Q-Multi-Restart -->
+    <div class="arena-card" id="card-q">
+      <div class="arena-header">
+        <div class="arena-title-wrap">
+          <span class="arena-dot" style="background: var(--cyan)"></span>
+          <span class="arena-name">Q-Multi-Restart</span>
+          <span class="arena-sub">ℤ₅₁₂² × {0..4} · N=100</span>
+        </div>
+        <span class="status-badge" id="badge-q">0 / 2000</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas-q" aria-label="Recorded multiscale diffusion search trajectory on 2D landscape"></canvas>
+      </div>
+      <div class="arena-footer">
+        <div class="legend-row">
+          <span class="legend-item"><span class="scale-grad"></span> Scale: Coarse (r=128) → Fine (r=1)</span>
+          <span class="legend-item"><span class="swatch" style="background: transparent; border: 1.5px dashed #fbbf24;"></span> Collapse restart</span>
+        </div>
+        <span id="trigger" hidden></span>
+        <span id="meta-q" class="meta-mono">Restarts: 0</span>
+      </div>
+      <div class="telemetry-strip">
+        <div class="ex-kv"><span class="k">Best f(x)</span><span class="v" id="ex-q-f">—</span></div>
+        <div class="ex-kv"><span class="k">‖x − x*‖₂</span><span class="v" id="ex-q-d">—</span></div>
+        <div class="ex-kv"><span class="k">Batch IQR (x / y)</span><span class="v" id="ex-q-iqr">—</span></div>
+        <div class="ex-kv"><span class="k">Fine layer r=1</span><span class="v" id="ex-q-fine">—</span></div>
+      </div>
+    </div>
+
+    <!-- Right: IPOP-CMA-ES -->
+    <div class="arena-card" id="card-cma">
+      <div class="arena-header">
+        <div class="arena-title-wrap">
+          <span class="arena-dot" style="background: var(--coral)"></span>
+          <span class="arena-name">IPOP-CMA-ES</span>
+          <span class="arena-sub">pycma · pop 6→48</span>
+        </div>
+        <span class="status-badge" id="badge-cma">0 / 2000</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas-cma" aria-label="Recorded IPOP-CMA-ES trajectory with covariance ellipses"></canvas>
+      </div>
+      <div class="arena-footer">
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch" style="background: transparent; border: 1.5px solid var(--coral);"></span> 1σ / 2σ Covariance</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--coral);"></span> Mean &amp; samples</span>
+        </div>
+        <span id="meta-cma" class="meta-mono">pop: 6 · R0</span>
+      </div>
+      <div class="telemetry-strip">
+        <div class="ex-kv"><span class="k">Best f(x)</span><span class="v" id="ex-cma-f">—</span></div>
+        <div class="ex-kv"><span class="k">‖x − x*‖₂</span><span class="v" id="ex-cma-d">—</span></div>
+        <div class="ex-kv"><span class="k">Step size σ</span><span class="v" id="ex-cma-s">—</span></div>
+        <div class="ex-kv"><span class="k">cond(C)</span><span class="v" id="ex-cma-cond">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Convergence Timeline -->
+  <section class="convergence-card">
+    <div class="conv-header">
+      <div class="scenario-caption" id="scenario-caption">Loading verified Python trajectories…</div>
+      <div class="chart-key">
+        <span style="color:var(--cyan)">● Q-Multi-Restart</span>
+        <span style="color:var(--coral)">● IPOP-CMA-ES</span>
+        <span style="color:var(--green)">– – Target 10⁻³</span>
+        <span>▲ Restart</span>
+      </div>
+    </div>
+    <div class="conv-canvas-wrap" id="conv-wrap" title="Click or drag to scrub evaluations (Space: Play/Pause, ←/→: ±25, Shift+←/→: ±1)">
+      <canvas id="canvas-conv" aria-label="Log-scale convergence curve by function evaluations"></canvas>
+    </div>
+  </section>
+
+  <!-- Aggregate Out-of-Sample Evidence -->
+  <div class="section-divider">
+    <div class="section-title">Out-of-Sample Benchmark Summary (N = 100 Unseen Landscapes)</div>
+    <div class="section-sub">Seeds 30000–30099 · 2,000 evaluations each · 300 results checked against v3</div>
+  </div>
+
+  <section class="summary-grid">
+    <div class="panel-card">
+      <div class="panel-title">First-hit distribution (ECDF, f ≤ 10⁻³)</div>
+      <div class="panel-desc">Fraction of 100 out-of-sample instances solved vs. evaluation budget, including the no-restart ablation.</div>
+      <div class="ecdf-wrap">
+        <canvas id="canvas-ecdf" aria-label="Empirical convergence distribution across 100 unseen test instances"></canvas>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">Paired Outcome Breakdown (N = 100)</div>
+      <div class="panel-desc">Click any outcome category to inspect and replay its instances above.</div>
+      <div class="stacked-bar" id="stacked-bar"></div>
+      <div class="outcome-list" id="outcome-list"></div>
+      <div class="outcome-note" id="outcome-note"></div>
+    </div>
+  </section>
+
+  <!-- Mathematical Specification, Statistical Verification & Reproducibility -->
+  <details class="expert-details" id="expert-details">
+    <summary>
+      <span>Mathematical Formulation, Exact McNemar Tests &amp; Reproducibility</span>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim);">Expand specification</span>
+    </summary>
+    <div class="expert-body">
+      <div>
+        <div class="panel-title">Exact Two-Sided McNemar Tests (f ≤ 10⁻³, N = 100)</div>
+        <div class="table-scroll">
+          <table class="stat-table" id="mcnemar-table">
+            <thead>
+              <tr>
+                <th>Paired Comparison</th>
+                <th>500</th>
+                <th>1000</th>
+                <th>1500</th>
+                <th>2000</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel-desc" style="margin:8px 0">+ and − count cases solved only by the first and second method, respectively. Each column uses a paired, unadjusted two-sided test at the stated budget.</div>
+        <div class="panel-title" style="margin-top:14px;">Expected Running Time (ERT) &amp; Wall Time</div>
+        <div class="panel-desc" style="margin-bottom:6px;">
+          Each success contributes the evaluation count at the first hit. Each failure contributes 2,000. Dividing their sum by the number of successes gives <code>ERT(Q) = 1,251</code> and <code>ERT(IPOP-CMA-ES) = 2,422</code> evaluations (−48.4%).
+        </div>
+        <div class="panel-desc" id="runtime-desc" style="margin-bottom:0;"></div>
+      </div>
+
+      <div>
+        <div class="panel-title">Hamiltonian Mechanism &amp; Benchmark Objective</div>
+        <div class="math-box">
+          H = −tA + diag(ε), &nbsp;&nbsp; ψ(τ) = exp(−τH) ψ(0)<br/>
+          f(x) = [1 + ρ(2 − cos(ωx₁ + φ₁) − cos(ωx₂ + φ₂))] · ∏<sub>j=0..11</sub> (1 − d<sub>j</sub> exp(−‖x − c<sub>j</sub>‖² / 2σ<sub>j</sub>²))
+        </div>
+        <div class="panel-desc" style="margin-bottom:8px;">
+          <strong>Q-Multi-Restart.</strong> A is the adjacency matrix of the five-layer grid, including self-loops for blocked steps. The strides are 1, 4, 16, 64 and 128. Each of four spatial directions has multiplicity 3, each of two layer directions has multiplicity 1. The finite-particle approximation uses N = 100, weights wᵢ = exp[−Δτ(εᵢ − ε<sub>min</sub>)] with εᵢ = f(xᵢ) and Δτ = 8 / IQR₀ per restart, systematic resampling, then Poisson(12) jumps without intermediate evaluations. After two generations with improvement below 2×10⁻⁴, a restart occurs if max(IQRₓ, IQRᵧ) &lt; 0.05 <em>after resampling</em>.<br/><br/>
+          <strong>IPOP-CMA-ES.</strong> pycma 4.6.0 starts at a random point in [−0.8, 0.8]² with σ₀ = 0.5 and a population of 6, doubled per restart. Bounds are [−1, 1]², tolfun = 10⁻⁵ and tolx = 10⁻⁴. Ellipses show the 1σ and 2σ sampling contours before boundary handling.<br/><br/>
+          <strong>Test family.</strong> Each synthetic landscape has 12 wells, with ρ = 0.30, ω = 16π and random phase. Widths follow U(0.09, 0.19). Only d₀ = 1, so x* = c₀ has f(x*) = 0. Both methods see only evaluations of f. The green crosshair marks x* for the viewer. A hit means f ≤ 10⁻³.<br/><br/>
+          <strong>Replay.</strong> White rings mark the best observations. Samples appear in evaluation order within each batch. Faded Q points show the preceding batch. Scale counts and batch IQR refer to the last completed batch. The amber restart readout shows the separate IQR of the selected population. Coordinates are rounded to four decimals, so displayed distances are approximate. All 300 first-hit and checkpoint records were checked against the v3 CSV before display rounding.
+        </div>
+        <div class="code-box">python export_trajectories.py --out data &amp;&amp; python -m http.server 8000</div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Scale layer colors: s=0 (fine r=1) -> s=4 (coarse r=128)
+  const SCALE_COLORS = ["#22d3ee", "#38bdf8", "#a78bfa", "#fb923c", "#f59e0b"];
+  const OUTCOME_META = [
+    { key: "only_q",          label: "Only Q reached target",        color: "#22d3ee" },
+    { key: "both_q_faster",   label: "Both reached · Q faster",      color: "#0ea5e9" },
+    { key: "both_cma_faster", label: "Both reached · CMA-ES faster", color: "#f472b6" },
+    { key: "only_cma",        label: "Only CMA-ES reached target",   color: "#fb7185" },
+    { key: "neither",         label: "Neither reached target",       color: "#475569" },
+  ];
+
+  const DURATION_1X_SEC = 15.0;
+  const BUDGET = 2000;
+  const TARGET_F = 1e-3;
+
+  const state = {
+    summary: null,
+    runCache: new Map(),
+    activeRun: null,
+    activeBestQ: [],
+    activeBestCma: [],
+    activeScenarioId: null,
+    topoCanvas: null,
+    playing: true,
+    speed: 1.0,
+    evalPos: 0,
+    lastTs: null,
+    showTarget: true,
+    showTelemetry: true,
+    scrubbing: false,
+    displayScales: [0,0,0,0,0],
+  };
+
+  const el = {
+    err: document.getElementById("error-banner"),
+    scenarioBtns: document.getElementById("scenario-buttons"),
+    outcomeFilter: document.getElementById("outcome-filter"),
+    seedSelect: document.getElementById("seed-select"),
+    btnRandom: document.getElementById("btn-random"),
+    btnCopy: document.getElementById("btn-copy"),
+    chkTarget: document.getElementById("chk-target"),
+    chkTelemetry: document.getElementById("chk-telemetry"),
+    cardQ: document.getElementById("card-q"),
+    cardCma: document.getElementById("card-cma"),
+    badgeQ: document.getElementById("badge-q"),
+    badgeCma: document.getElementById("badge-cma"),
+    metaQ: document.getElementById("meta-q"),
+    metaCma: document.getElementById("meta-cma"),
+    canvasQ: document.getElementById("canvas-q"),
+    canvasCma: document.getElementById("canvas-cma"),
+    canvasConv: document.getElementById("canvas-conv"),
+    canvasEcdf: document.getElementById("canvas-ecdf"),
+    convWrap: document.getElementById("conv-wrap"),
+    btnPlay: document.getElementById("btn-play"),
+    btnReset: document.getElementById("btn-reset"),
+    speedGroup: document.getElementById("speed-group"),
+    position: document.getElementById("position"),
+    evalNow: document.getElementById("eval-now"),
+    caption: document.getElementById("scenario-caption"),
+    exQF: document.getElementById("ex-q-f"),
+    exQD: document.getElementById("ex-q-d"),
+    exQIqr: document.getElementById("ex-q-iqr"),
+    exQFine: document.getElementById("ex-q-fine"),
+    exCmaF: document.getElementById("ex-cma-f"),
+    exCmaD: document.getElementById("ex-cma-d"),
+    exCmaS: document.getElementById("ex-cma-s"),
+    exCmaCond: document.getElementById("ex-cma-cond"),
+  };
+
+  function showError(msg) {
+    el.err.style.display = "block";
+    el.err.innerHTML = msg;
+  }
+
+  function setupHiDPI(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(10, Math.round(rect.width));
+    const h = Math.max(10, Math.round(rect.height));
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // Exact analytic evaluation of the 2D objective for topography rendering
+  function evalObjective(inst, x, y) {
+    const ripple = 1.0 + inst.rho * (
+      2.0 - Math.cos(inst.omega * x + inst.phase[0]) - Math.cos(inst.omega * y + inst.phase[1])
+    );
+    let prod = 1.0;
+    const centers = inst.centers;
+    const sigmas = inst.sigmas;
+    const depths = inst.depths;
+    for (let k = 0; k < centers.length; k++) {
+      const dx = x - centers[k][0];
+      const dy = y - centers[k][1];
+      const s = sigmas[k];
+      prod *= 1.0 - depths[k] * Math.exp(-(dx * dx + dy * dy) / (2.0 * s * s));
+    }
+    return ripple * prod;
+  }
+
+  // Offscreen high-contrast scientific topographic map
+  function buildTopographyCanvas(inst) {
+    const N = 224;
+    const grid = new Float32Array(N * N);
+    const off = document.createElement("canvas");
+    off.width = N;
+    off.height = N;
+    const octx = off.getContext("2d");
+    const img = octx.createImageData(N, N);
+    const data = img.data;
+
+    const logMin = Math.log10(0.002);
+    const logMax = Math.log10(2.15);
+    const invSpan = 1.0 / (logMax - logMin);
+
+    for (let py = 0; py < N; py++) {
+      const y = 1.0 - (2.0 * py) / (N - 1);
+      for (let px = 0; px < N; px++) {
+        const x = -1.0 + (2.0 * px) / (N - 1);
+        const f = evalObjective(inst, x, y);
+        grid[py * N + px] = f;
+
+        let t = (Math.log10(f + 0.002) - logMin) * invSpan;
+        if (t < 0) t = 0;
+        if (t > 1) t = 1;
+
+        // Deep abyssal teal in lowest wells -> dark scientific slate on plateaus
+        let r, g, b;
+        if (t < 0.28) {
+          const u = t / 0.28;
+          r = 6 + u * (11 - 6);
+          g = 44 + u * (31 - 44);
+          b = 64 + u * (48 - 64);
+        } else if (t < 0.68) {
+          const u = (t - 0.28) / 0.40;
+          r = 11 + u * (21 - 11);
+          g = 31 + u * (31 - 31);
+          b = 48 + u * (47 - 48);
+        } else {
+          const u = (t - 0.68) / 0.32;
+          r = 21 + u * (38 - 21);
+          g = 31 + u * (49 - 31);
+          b = 47 + u * (68 - 47);
+        }
+
+        const idx = (py * N + px) * 4;
+        data[idx] = r | 0;
+        data[idx + 1] = g | 0;
+        data[idx + 2] = b | 0;
+        data[idx + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+
+    const S = 640;
+    const hi = document.createElement("canvas");
+    hi.width = S;
+    hi.height = S;
+    const ctx = hi.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, S, S);
+
+    // Marching squares topographic contours
+    const levels = [0.004, 0.018, 0.055, 0.13, 0.24, 0.38, 0.56, 0.78, 1.04, 1.34, 1.68];
+    const scale = S / (N - 1);
+
+    for (let li = 0; li < levels.length; li++) {
+      const lv = levels[li];
+      ctx.beginPath();
+      if (li <= 1) {
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.34)";
+        ctx.lineWidth = 1.25;
+      } else if (li <= 3) {
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.17)";
+        ctx.lineWidth = 0.95;
+      } else {
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.15)";
+        ctx.lineWidth = 0.85;
+      }
+
+      for (let py = 0; py < N - 1; py++) {
+        const row0 = py * N;
+        const row1 = (py + 1) * N;
+        for (let px = 0; px < N - 1; px++) {
+          const v0 = grid[row0 + px];
+          const v1 = grid[row0 + px + 1];
+          const v2 = grid[row1 + px + 1];
+          const v3 = grid[row1 + px];
+
+          const c = (v0 >= lv ? 8 : 0) | (v1 >= lv ? 4 : 0) | (v2 >= lv ? 2 : 0) | (v3 >= lv ? 1 : 0);
+          if (c === 0 || c === 15) continue;
+
+          const pts = [];
+          if ((v0 >= lv) !== (v1 >= lv)) pts.push([(px + (lv - v0) / (v1 - v0)) * scale, py * scale]);
+          if ((v1 >= lv) !== (v2 >= lv)) pts.push([(px + 1) * scale, (py + (lv - v1) / (v2 - v1)) * scale]);
+          if ((v2 >= lv) !== (v3 >= lv)) pts.push([(px + (lv - v3) / (v2 - v3)) * scale, (py + 1) * scale]);
+          if ((v3 >= lv) !== (v0 >= lv)) pts.push([px * scale, (py + (lv - v0) / (v3 - v0)) * scale]);
+
+          if (pts.length >= 2) {
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            ctx.lineTo(pts[1][0], pts[1][1]);
+            if (pts.length === 4) {
+              ctx.moveTo(pts[2][0], pts[2][1]);
+              ctx.lineTo(pts[3][0], pts[3][1]);
+            }
+          }
+        }
+      }
+      ctx.stroke();
+    }
+
+    // Subtle domain coordinate reference gridlines at x=0, y=0
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.moveTo(S * 0.5, 0); ctx.lineTo(S * 0.5, S);
+    ctx.moveTo(0, S * 0.5); ctx.lineTo(S, S * 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    return hi;
+  }
+
+  function toPx(x, y, w, h) {
+    return [((x + 1) * 0.5) * w, (1 - (y + 1) * 0.5) * h];
+  }
+
+  // Exact mapping from single evaluation index -> (x, y) in recorded frames
+  function getPointAtEval(frames, evalIdx) {
+    if (!frames || frames.length === 0 || evalIdx <= 0) return null;
+    let lo = 0, hi = frames.length - 1, idx = frames.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (frames[mid].evals >= evalIdx) {
+        idx = mid;
+        hi = mid - 1;
+      } else {
+        lo = mid + 1;
+      }
+    }
+    const fr = frames[idx];
+    const prevEvals = idx === 0 ? 0 : frames[idx - 1].evals;
+    const offset = Math.max(0, Math.min(fr.x.length - 1, evalIdx - prevEvals - 1));
+    return [fr.x[offset], fr.y[offset]];
+  }
+
+  function buildBestHistory(frames, bestCurve) {
+    const out = [];
+    let prevF = Infinity;
+    let prevPt = null;
+    for (let k = 0; k < bestCurve.length; k++) {
+      const ev = bestCurve[k][0];
+      const f = bestCurve[k][1];
+      const isTrailingAnchor = (k === bestCurve.length - 1 && k > 0 && f === prevF && ev === BUDGET);
+      const pt = isTrailingAnchor ? prevPt : (getPointAtEval(frames, ev) || prevPt);
+      out.push({ evals: ev, f, x: pt });
+      prevF = f;
+      prevPt = pt;
+    }
+    return out;
+  }
+
+  function getBestAtEval(bestHist, evInt) {
+    if (!bestHist || bestHist.length === 0 || evInt <= 0) return null;
+    let lo = 0, hi = bestHist.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (bestHist[mid].evals <= evInt) {
+        ans = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return ans >= 0 ? bestHist[ans] : null;
+  }
+
+  function findFrameState(frames, evalPos) {
+    const evInt = Math.floor(evalPos);
+    if (!frames || frames.length === 0 || evInt <= 0) {
+      return { idx: -1, active: null, prevSameRestart: null, lastComplete: null, revealed: 0, isComplete: false };
+    }
+    let lo = 0, hi = frames.length - 1, idx = frames.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (frames[mid].evals >= evInt) {
+        idx = mid;
+        hi = mid - 1;
+      } else {
+        lo = mid + 1;
+      }
+    }
+    const active = frames[idx];
+    const prevEvals = idx === 0 ? 0 : frames[idx - 1].evals;
+    const revealed = Math.max(0, Math.min(active.x.length, evInt - prevEvals));
+    const isComplete = evInt >= active.evals;
+    const lastComplete = isComplete ? active : (idx > 0 ? frames[idx - 1] : null);
+    const prevSameRestart = (idx > 0 && frames[idx - 1].restart === active.restart) ? frames[idx - 1] : null;
+    return { idx, active, prevSameRestart, lastComplete, revealed, isComplete };
+  }
+
+  function drawCoordinateTicks(ctx, w, h) {
+    ctx.save();
+    ctx.fillStyle = "rgba(158, 176, 199, 0.52)";
+    ctx.font = "500 9.5px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("−1", 6, h - 5);
+    ctx.fillText("0", w * 0.5 - 3, h - 5);
+    ctx.fillText("+1", w - 18, h - 5);
+    ctx.fillText("+1", 6, 12);
+    ctx.restore();
+  }
+
+  function drawTargetCrosshair(ctx, xStar, w, h) {
+    const [tx, ty] = toPx(xStar[0], xStar[1], w, h);
+    ctx.save();
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.92)";
+    ctx.lineWidth = 1.45;
+    ctx.beginPath();
+    ctx.arc(tx, ty, 9.5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(tx - 15, ty); ctx.lineTo(tx - 5, ty);
+    ctx.moveTo(tx + 5, ty);  ctx.lineTo(tx + 15, ty);
+    ctx.moveTo(tx, ty - 15); ctx.lineTo(tx, ty - 5);
+    ctx.moveTo(tx, ty + 5);  ctx.lineTo(tx, ty + 15);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHitPulse(ctx, pt, evalPos, hitEval, w, h) {
+    if (!pt || hitEval === null || evalPos < hitEval) return;
+    const age = evalPos - hitEval;
+    if (age > 170) return;
+    const u = age / 170;
+    const [hx, hy] = toPx(pt[0], pt[1], w, h);
+    ctx.save();
+    ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - u) * 0.9})`;
+    ctx.lineWidth = 2.0 * (1 - u * 0.5);
+    ctx.beginPath();
+    ctx.arc(hx, hy, 8 + u * 26, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBestMarker(ctx, bestX, color, w, h) {
+    if (!bestX) return;
+    const [bx, by] = toPx(bestX[0], bestX[1], w, h);
+    ctx.save();
+    ctx.strokeStyle = "#ffffff";
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.75;
+    ctx.beginPath();
+    ctx.arc(bx, by, 4.7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Render Q-Multi-Restart Arena
+  function renderQArena(snapHud = false) {
+    const { ctx, w, h } = setupHiDPI(el.canvasQ);
+    ctx.clearRect(0, 0, w, h);
+    if (!state.activeRun || !state.topoCanvas) return;
+
+    ctx.drawImage(state.topoCanvas, 0, 0, w, h);
+    drawCoordinateTicks(ctx, w, h);
+
+    const run = state.activeRun;
+    const xStar = run.instance.centers[0];
+    if (state.showTarget) drawTargetCrosshair(ctx, xStar, w, h);
+
+    const q = run.q;
+    const evalPos = Math.floor(state.evalPos);
+    const evInt = Math.floor(evalPos);
+    const fs = findFrameState(q.frames, evalPos);
+    const bestNow = getBestAtEval(state.activeBestQ, evInt);
+
+    // Past collapse-restart markers + active amber shockwave ring
+    for (const ev of q.restart_events) {
+      if (ev.evals <= evalPos) {
+        const [cx, cy] = toPx(ev.center[0], ev.center[1], w, h);
+        const age = evalPos - ev.evals;
+        const isFresh = age < 150;
+        ctx.save();
+        if (isFresh) {
+          const u = age / 150;
+          ctx.strokeStyle = `rgba(245, 158, 11, ${(1 - u) * 0.85})`;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10 + u * 26, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = isFresh ? "rgba(251, 191, 36, 0.95)" : "rgba(251, 191, 36, 0.44)";
+        ctx.lineWidth = isFresh ? 1.8 : 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 11.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = isFresh ? "rgba(251, 191, 36, 0.98)" : "rgba(251, 191, 36, 0.62)";
+        ctx.font = "600 10px ui-monospace, monospace";
+        ctx.fillText(`R${ev.restart_num}`, cx + 13, cy - 8);
+        ctx.restore();
+      }
+    }
+
+    // Faded previous batch from the same restart while new batch is progressively revealed
+    if (fs.active && !fs.isComplete && fs.prevSameRestart) {
+      const prev = fs.prevSameRestart;
+      for (let i = 0; i < prev.x.length; i++) {
+        const [px, py] = toPx(prev.x[i], prev.y[i], w, h);
+        ctx.fillStyle = SCALE_COLORS[prev.s[i]];
+        ctx.globalAlpha = 0.2;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1.0;
+    }
+
+    const targetScales = fs.lastComplete?.scales || [0,0,0,0,0];
+    const restartsSoFar = q.restart_events.filter(r=>r.evals<=evInt).length;
+    const restart = q.restart_events[restartsSoFar - 1];
+    const trigger = document.getElementById("trigger");
+    trigger.hidden = !restart || evInt - restart.evals >= 100;
+    if (!trigger.hidden) trigger.textContent = 'Selected IQR ' + restart.iqr.map(v=>v.toFixed(4)).join(' / ') + ' < 0.05';
+
+    if (fs.active) {
+      const fr = fs.active;
+
+      const xs = fr.x, ys = fr.y, ss = fr.s;
+      const count = fs.revealed;
+
+      // Draw particles coarse (s=4) -> fine (s=0) so fine condensation sits cleanly on top
+      for (let layer = 4; layer >= 0; layer--) {
+        const color = SCALE_COLORS[layer];
+        const radius = layer >= 3 ? 3.4 : (layer === 2 ? 3.1 : (layer === 1 ? 2.9 : 2.8));
+        ctx.save();
+        if (layer === 0) {
+          ctx.shadowColor = "rgba(34, 211, 238, 0.75)";
+          ctx.shadowBlur = 7;
+        }
+        ctx.fillStyle = color;
+        ctx.globalAlpha = layer >= 3 ? 0.68 : (layer === 2 ? 0.84 : (layer === 1 ? 0.92 : 0.98));
+        for (let i = 0; i < count; i++) {
+          if (ss[i] !== layer) continue;
+          const [px, py] = toPx(xs[i], ys[i], w, h);
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    if (bestNow) {
+      drawHitPulse(ctx, q.hit_eval && getPointAtEval(q.frames,q.hit_eval), evalPos, q.hit_eval, w, h);
+      drawBestMarker(ctx, bestNow.x, "#22d3ee", w, h);
+    }
+
+    // Update scale HUD values (damped during playback, snapped during scrub/pause)
+    for (let k = 0; k < 5; k++) {
+      if (snapHud || !state.playing || state.scrubbing || !fs.lastComplete) {
+        state.displayScales[k] = targetScales[k];
+      } else {
+        state.displayScales[k] += (targetScales[k] - state.displayScales[k]) * 0.24;
+      }
+    }
+
+    // Top-right HUD (leaves top-left +1 tick completely clean)
+    const hudW = 128, hudH = 56;
+    const hudX = xStar[0] > 0 && xStar[1] > 0 ? 12 : w - hudW - 10, hudY = 15;
+    ctx.save();
+    ctx.fillStyle = "rgba(8, 12, 18, 0.82)";
+    ctx.strokeStyle = "rgba(51, 68, 92, 0.72)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(hudX, hudY, hudW, hudH, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#9eb0c7";
+    ctx.font = "600 9px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("STRIDE r · LAST 100", hudX + 8, hudY + 13);
+
+    const barBaseY = hudY + 42;
+    const maxBarH = 22;
+    const barW = 17;
+    const labels = ["128", "64", "16", "4", "1"];
+    for (let k = 0; k < 5; k++) {
+      const layer = 4 - k;
+      const frac = Math.max(0, Math.min(1, state.displayScales[layer] / 100));
+      const bh = frac * maxBarH;
+      const bx = hudX + 9 + k * 23;
+      ctx.fillStyle = "rgba(148, 163, 184, 0.13)";
+      ctx.fillRect(bx, barBaseY - maxBarH, barW, maxBarH);
+      ctx.fillStyle = SCALE_COLORS[layer];
+      ctx.fillRect(bx, barBaseY - bh, barW, bh);
+      ctx.fillStyle = "#7c91ab";
+      ctx.font = "500 8.5px ui-monospace, monospace";
+      ctx.fillText(labels[k], bx + (k === 0 ? 0 : (k <= 2 ? 3 : 5)), hudY + 51);
+    }
+    ctx.restore();
+
+    // Exact synchronized badges & live telemetry
+    const hit = q.hit_eval !== null && evInt >= q.hit_eval;
+    el.cardQ.classList.toggle("hit-q", hit);
+    el.badgeQ.classList.toggle("reached", hit);
+    el.badgeQ.textContent = hit
+      ? `Target reached · ${q.hit_eval} evals`
+      : (bestNow ? `best f = ${bestNow.f.toExponential(1)}` : "0 / 2000");
+    el.metaQ.textContent = `Restarts: ${restartsSoFar}`;
+
+    if (bestNow) {
+      const dx = bestNow.x[0] - xStar[0], dy = bestNow.x[1] - xStar[1];
+      el.exQF.textContent = bestNow.f.toExponential(2);
+      el.exQD.textContent = Math.hypot(dx, dy) < 0.0001 ? "<0.0001" : Math.hypot(dx, dy).toFixed(4);
+    } else {
+      el.exQF.textContent = el.exQD.textContent = "—";
+    }
+    if (fs.lastComplete) {
+      el.exQIqr.textContent = [fs.lastComplete.iqr_x,fs.lastComplete.iqr_y].map(v=>v.toFixed(4)).join(" / ");
+      el.exQFine.textContent = `${fs.lastComplete.scales[0]}%`;
+    } else {
+      el.exQIqr.textContent = el.exQFine.textContent = "—";
+    }
+  }
+
+  // Render IPOP-CMA-ES Arena
+  function renderCmaArena() {
+    const { ctx, w, h } = setupHiDPI(el.canvasCma);
+    ctx.clearRect(0, 0, w, h);
+    if (!state.activeRun || !state.topoCanvas) return;
+
+    ctx.drawImage(state.topoCanvas, 0, 0, w, h);
+    drawCoordinateTicks(ctx, w, h);
+
+    const run = state.activeRun;
+    const xStar = run.instance.centers[0];
+    if (state.showTarget) drawTargetCrosshair(ctx, xStar, w, h);
+
+    const cma = run.cma;
+    const evalPos = Math.floor(state.evalPos);
+    const evInt = Math.floor(evalPos);
+    const fs = findFrameState(cma.frames, evalPos);
+    const bestNow = getBestAtEval(state.activeBestCma, evInt);
+
+    const labelPositions = [];
+    // Ghost markers for completed restarts
+    for (const ev of cma.restart_events) {
+      if (ev.evals <= evalPos) {
+        const [gx, gy] = toPx(ev.end_mean[0], ev.end_mean[1], w, h);
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.58)";
+        ctx.lineWidth = 1.45;
+        ctx.beginPath();
+        ctx.moveTo(gx - 5, gy - 5); ctx.lineTo(gx + 5, gy + 5);
+        ctx.moveTo(gx + 5, gy - 5); ctx.lineTo(gx - 5, gy + 5);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(158, 176, 199, 0.72)";
+        ctx.font = "600 9.5px ui-monospace, monospace";
+        let ty = gy - 6;
+        while(labelPositions.some(([x,y])=>Math.abs(gx-x)<22 && Math.abs(ty-y)<12)) ty+=13;
+        labelPositions.push([gx,ty]);
+        ctx.fillText("R"+ev.restart_num, gx + 7, ty);
+        ctx.restore();
+      }
+    }
+
+    if (fs.active) {
+      const fr = fs.active;
+      const curRestart = fr.restart;
+
+      // Active restart mean trajectory
+      ctx.save();
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= fs.idx; i++) {
+        const fItem = cma.frames[i];
+        if (fItem.restart !== curRestart) continue;
+        const [mx, my] = toPx(fItem.m[0], fItem.m[1], w, h);
+        if (!started) { ctx.moveTo(mx, my); started = true; }
+        else { ctx.lineTo(mx, my); }
+      }
+      ctx.strokeStyle = "rgba(251, 113, 133, 0.62)";
+      ctx.lineWidth = 1.65;
+      ctx.stroke();
+      ctx.restore();
+
+      // Exact pre-update 1-sigma and 2-sigma covariance ellipses
+      const [mx, my] = toPx(fr.m[0], fr.m[1], w, h);
+      const rx = Math.max(0, fr.a * w * 0.5);
+      const ry = Math.max(0, fr.b * h * 0.5);
+      const rot = -fr.ang;
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(251, 113, 133, 0.42)";
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx * 2, ry * 2, rot, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(251, 113, 133, 0.12)";
+      ctx.strokeStyle = "rgba(251, 113, 133, 0.94)";
+      ctx.lineWidth = 1.85;
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx, ry, rot, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Revealed samples in exact batch order
+      ctx.fillStyle = "#fda4af";
+      for (let i = 0; i < fs.revealed; i++) {
+        const [px, py] = toPx(fr.x[i], fr.y[i], w, h);
+        ctx.beginPath();
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Distribution mean
+      ctx.fillStyle = "#fb7185";
+      ctx.beginPath();
+      ctx.arc(mx, my, 4.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Top-right HUD (matches Q HUD placement)
+      const hudW = 128, hudH = 48;
+      const hudX = xStar[0] > 0 && xStar[1] > 0 ? 12 : w - hudW - 10, hudY = 15;
+      ctx.save();
+      ctx.fillStyle = "rgba(8, 12, 18, 0.82)";
+      ctx.strokeStyle = "rgba(51, 68, 92, 0.72)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(hudX, hudY, hudW, hudH, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#9eb0c7";
+      ctx.font = "600 9.5px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillText(`POPSIZE: ${fr.pop} (R${fr.restart})`, hudX + 9, hudY + 18);
+      ctx.fillStyle = "#fda4af";
+      ctx.fillText(`σ = ${fr.s < 0.001 ? fr.s.toExponential(1) : fr.s.toFixed(3)}`, hudX + 9, hudY + 36);
+      ctx.restore();
+    }
+
+    if (bestNow) {
+      drawHitPulse(ctx, cma.hit_eval && getPointAtEval(cma.frames,cma.hit_eval), evalPos, cma.hit_eval, w, h);
+      drawBestMarker(ctx, bestNow.x, "#fb7185", w, h);
+    }
+
+    const hit = cma.hit_eval !== null && evInt >= cma.hit_eval;
+    el.cardCma.classList.toggle("hit-cma", hit);
+    el.badgeCma.classList.toggle("reached", hit);
+    el.badgeCma.textContent = hit
+      ? `Target reached · ${cma.hit_eval} evals`
+      : (bestNow ? `best f = ${bestNow.f.toExponential(1)}` : "0 / 2000");
+    el.metaCma.textContent = fs.active ? `pop: ${fs.active.pop} · R${fs.active.restart}` : "pop: 6 · R0";
+
+    if (bestNow) {
+      const dx = bestNow.x[0] - xStar[0], dy = bestNow.x[1] - xStar[1];
+      el.exCmaF.textContent = bestNow.f.toExponential(2);
+      el.exCmaD.textContent = Math.hypot(dx, dy) < 0.0001 ? "<0.0001" : Math.hypot(dx, dy).toFixed(4);
+    } else {
+      el.exCmaF.textContent = el.exCmaD.textContent = "—";
+    }
+    if (fs.active) {
+      el.exCmaS.textContent = fs.active.s < 0.001 ? fs.active.s.toExponential(1) : fs.active.s.toFixed(4);
+      el.exCmaCond.textContent = fs.active.cond < 1000 ? fs.active.cond.toFixed(1) : fs.active.cond.toExponential(1);
+    } else {
+      el.exCmaS.textContent = el.exCmaCond.textContent = "—";
+    }
+  }
+
+  // Render Convergence Timeline
+  function renderConvergence() {
+    const { ctx, w, h } = setupHiDPI(el.canvasConv);
+    ctx.clearRect(0, 0, w, h);
+    if (!state.activeRun) return;
+
+    const pad = { l: 50, r: 18, t: 16, b: 25 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const minLog = -10;
+    const maxLog = 0.40;
+    const xMap = (e) => pad.l + (e / BUDGET) * pw;
+    const yMap = (f) => {
+      const lf = Math.max(minLog, Math.min(maxLog, Math.log10(Math.max(f, 1e-10))));
+      return pad.t + ((maxLog - lf) / (maxLog - minLog)) * ph;
+    };
+
+    // Grid
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#7c91ab";
+    ctx.font = "500 10px ui-monospace, SFMono-Regular, monospace";
+    for (const p of [0, -2, -3, -4, -6, -8, -10]) {
+      const y = yMap(Math.pow(10, p));
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = p === -3 ? "#34d399" : "#8fa3bc"; ctx.fillText("10"+String(p).split("").map(d=>d==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]).join(""), 9, y + 3.5);
+    }
+    for (const e of [0, 500, 1000, 1500, 2000]) {
+      const x = xMap(e);
+      ctx.beginPath();
+      ctx.moveTo(x, pad.t);
+      ctx.lineTo(x, h - pad.b);
+      ctx.stroke();
+      ctx.fillText(`${e}`, x - (e === 0 ? 3 : 13), h - 7);
+    }
+
+    // Target threshold line
+    const yT = yMap(TARGET_F);
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.72)";
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, yT);
+    ctx.lineTo(w - pad.r, yT);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(52, 211, 153, 0.92)";
+    
+    ctx.restore();
+
+    function drawStepCurve(curve, color, alpha, upToEval) {
+      if (!curve || curve.length === 0 || upToEval <= 0) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = alpha > 0.5 ? 2.2 : 1.15;
+      ctx.beginPath();
+      let started = false;
+      let lastY = null;
+      for (let i = 0; i < curve.length; i++) {
+        const [ev, fv] = curve[i];
+        if (ev > upToEval) break;
+        const x = xMap(ev);
+        const y = yMap(fv);
+        if (!started) {
+          ctx.moveTo(x, y);
+          started = true;
+        } else {
+          ctx.lineTo(x, lastY);
+          ctx.lineTo(x, y);
+        }
+        lastY = y;
+      }
+      if (started && lastY !== null) {
+        ctx.lineTo(xMap(upToEval), lastY);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const { q, cma } = state.activeRun;
+    const evInt = Math.floor(state.evalPos);
+
+    // Active curves
+    drawStepCurve(cma.best_curve, "#fb7185", 0.95, evInt);
+    drawStepCurve(q.best_curve, "#22d3ee", 0.98, evInt);
+
+    // Restart markers: Q on top rail (amber), CMA on bottom rail (coral)
+    for (const ev of q.restart_events) {
+      if (ev.evals > evInt) continue;
+      const x = xMap(ev.evals);
+      ctx.fillStyle = ev.evals <= evInt ? "#f59e0b" : "rgba(245, 158, 11, 0.28)";
+      ctx.beginPath();
+      ctx.moveTo(x, pad.t + 6.5);
+      ctx.lineTo(x - 4, pad.t);
+      ctx.lineTo(x + 4, pad.t);
+      ctx.closePath();
+      ctx.fill();
+    }
+    for (const ev of cma.restart_events) {
+      if (ev.evals > evInt) continue;
+      const x = xMap(ev.evals);
+      ctx.fillStyle = ev.evals <= evInt ? "#fb7185" : "rgba(251, 113, 133, 0.28)";
+      ctx.beginPath();
+      ctx.moveTo(x, h - pad.b - 6.5);
+      ctx.lineTo(x - 3.8, h - pad.b);
+      ctx.lineTo(x + 3.8, h - pad.b);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Target-crossing dots + callout tags
+    function drawHitTag(hitEval, color, label, dy) {
+      if (hitEval === null || evInt < hitEval) return;
+      const hx = xMap(hitEval);
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.strokeStyle = "#080c12";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(hx, yT, 4.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "600 10px ui-monospace, monospace";
+      const tx = Math.min(w - pad.r - 58, Math.max(pad.l + 4, hx + 6));
+      ctx.strokeStyle = "#0f151f";ctx.lineWidth = 3;ctx.strokeText(label + " " + hitEval,tx,yT+dy);ctx.fillText(label + " " + hitEval,tx,yT+dy);
+      ctx.restore();
+    }
+
+    drawHitTag(q.hit_eval, "#22d3ee", "Q", -6);
+    drawHitTag(cma.hit_eval, "#fb7185", "CMA", 13);
+
+    // Playhead
+    const px = xMap(evInt);
+    ctx.strokeStyle = "rgba(234, 240, 247, 0.88)";
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(px, pad.t);
+    ctx.lineTo(px, h - pad.b);
+    ctx.stroke();
+  }
+
+  // Render Aggregate ECDF Chart
+  function renderEcdf() {
+    if (!state.summary) return;
+    const { ctx, w, h } = setupHiDPI(el.canvasEcdf);
+    ctx.clearRect(0, 0, w, h);
+
+    // Exact first-hit counts from reference/runs_v3.csv, sorted per method.
+    const ecdf = {"q_restart":[126,218,220,228,237,260,310,310,315,315,322,325,326,327,330,340,341,343,345,357,358,369,379,381,403,405,415,427,427,434,460,518,529,537,546,567,579,586,590,609,613,626,640,657,672,672,672,727,781,827,835,849,856,900,930,937,952,967,1009,1042,1115,1136,1157,1167,1209,1212,1228,1308,1356,1367,1399,1470,1524,1586,1625,1696,1710,1724,1747,1750],"q_no_restart":[126,218,220,228,237,260,310,310,315,315,322,325,326,327,330,340,341,343,345,357,358,369,379,381,403,405,415,427,427,434,460,518,529,537,546,567,579,586,590,609,613,626,640,657,672,672,672,714,727,781,827,835,849,900,970,1115,1212,1363],"ipop_cma":[73,75,89,104,104,111,112,119,134,136,139,140,141,160,160,160,167,174,187,233,264,271,302,367,426,429,491,494,499,536,572,573,590,606,626,627,697,938,954,1001,1017,1089,1136,1138,1160,1204,1259,1274,1408,1483,1812,1993]};
+    const pad = { l: 42, r: 16, t: 14, b: 28 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const xMap = (e) => pad.l + (e / BUDGET) * pw;
+    const yMap = (pct) => pad.t + ((100 - pct) / 100) * ph;
+
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#7c91ab";
+    ctx.font = "500 10px ui-monospace, monospace";
+    for (const p of [0, 20, 40, 60, 80, 100]) {
+      const y = yMap(p);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(`${p}%`, 5, y + 3.5);
+    }
+    for (const e of [0, 500, 1000, 1500, 2000]) {
+      const x = xMap(e);
+      ctx.beginPath();
+      ctx.moveTo(x, pad.t);
+      ctx.lineTo(x, h - pad.b);
+      ctx.stroke();
+      ctx.fillText(`${e}`, x - (e === 0 ? 3 : 12), h - 8);
+    }
+
+    function drawLine(arr, color, dashed, width) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xMap(0),yMap(0));
+      for (let i=0; i<arr.length; i++) {
+        ctx.lineTo(xMap(arr[i]), yMap(i));
+        ctx.lineTo(xMap(arr[i]), yMap(i+1));
+      }
+      ctx.lineTo(xMap(BUDGET),yMap(arr.length));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    drawLine(ecdf.q_no_restart, "#6f829c", true, 1.7);
+    drawLine(ecdf.ipop_cma, "#fb7185", false, 2.2);
+    drawLine(ecdf.q_restart, "#22d3ee", false, 2.7);
+
+    // Legend box top-left
+    const m = state.summary.metrics;
+    ctx.font = "600 11px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#22d3ee";
+    ctx.fillText(`— Q-Multi-Restart (${m.q_restart.rates["2000"]}%)`, pad.l + 9, pad.t + 14);
+    ctx.fillStyle = "#9eb0c7";
+    ctx.fillText(`-- Q-Multi no restart (${m.q_no_restart.rates["2000"]}%)`, pad.l + 9, pad.t + 30);
+    ctx.fillStyle = "#fb7185";
+    ctx.fillText(`— IPOP-CMA-ES (${m.ipop_cma.rates["2000"]}%)`, pad.l + 9, pad.t + 46);
+  }
+
+  function renderAll(snapHud = false) {
+    const evInt = Math.floor(state.evalPos);
+    el.evalNow.textContent = String(evInt).padStart(4, "0");
+    el.position.value = String(evInt);
+    renderQArena(snapHud);
+    renderCmaArena();
+    renderConvergence();
+  }
+
+  function tick(ts) {
+    if (state.playing && state.activeRun && !state.scrubbing) {
+      if (state.lastTs !== null) {
+        const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+        const evalsPerSec = (BUDGET / DURATION_1X_SEC) * state.speed;
+        state.evalPos = Math.min(BUDGET, state.evalPos + evalsPerSec * dt);
+        renderAll(state.evalPos >= BUDGET);
+        if (state.evalPos >= BUDGET) {
+          state.playing = false;
+          el.btnPlay.textContent = "Replay";
+        }
+      }
+      state.lastTs = ts;
+    } else {
+      state.lastTs = null;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function populateSeedSelect(selectedSeed) {
+    const filter = el.outcomeFilter.value;
+    const list = state.summary.catalog.filter((c) => filter === "all" || c.outcome === filter);
+    el.seedSelect.innerHTML = "";
+    const tagMap = {
+      only_q: "Only Q",
+      both_q_faster: "Both·Q",
+      both_cma_faster: "Both·CMA",
+      only_cma: "Only CMA",
+      neither: "Neither",
+    };
+    for (const item of list) {
+      const opt = document.createElement("option");
+      opt.value = String(item.seed);
+      opt.textContent = `#${item.seed} · ${tagMap[item.outcome]}`;
+      el.seedSelect.appendChild(opt);
+    }
+    if (selectedSeed && list.some((c) => c.seed === selectedSeed)) {
+      el.seedSelect.value = String(selectedSeed);
+    }
+  }
+
+  function updateScenarioButtons() {
+    for (const btn of el.scenarioBtns.querySelectorAll("button")) {
+      btn.classList.toggle("active", btn.dataset.scenarioId === state.activeScenarioId);
+    }
+  }
+
+  async function fetchRunData(seed) {
+    const packedEl = document.getElementById(`packed-${seed}`);
+    if (packedEl) return JSON.parse(packedEl.textContent);
+    const resp = await fetch(`data/runs/seed_${seed}.json`);
+    if (!resp.ok) throw new Error(`Failed to load data/runs/seed_${seed}.json (HTTP ${resp.status})`);
+    return resp.json();
+  }
+
+  async function fetchSummaryData() {
+    const packedSummary = document.getElementById("packed-summary");
+    if (packedSummary) return JSON.parse(packedSummary.textContent);
+    const resp = await fetch("data/summary.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
+  }
+
+  let requestedRun = 0;
+  async function loadSeed(seed, scenarioObj = null) {
+    const request = ++requestedRun;
+    state.playing = false;
+    el.err.style.display = "none";
+    if (!scenarioObj && state.summary) {
+      scenarioObj = state.summary.scenarios.find((s) => s.seed === seed) || null;
+    }
+    state.activeScenarioId = scenarioObj ? scenarioObj.id : null;
+    updateScenarioButtons();
+
+    let run = state.runCache.get(seed);
+    if (!run) {
+      el.caption.textContent = `Loading verified trajectory for Seed #${seed}…`;
+      try { run = await fetchRunData(seed); }
+      catch (error) { if (request !== requestedRun) return; throw error; }
+      if (request !== requestedRun) return;
+      if (run.seed !== seed) throw new Error("Wrong seed in the run file.");
+      state.runCache.set(seed, run);
+    }
+
+    state.activeRun = run;
+    state.activeBestQ = buildBestHistory(run.q.frames, run.q.best_curve);
+    state.activeBestCma = buildBestHistory(run.cma.frames, run.cma.best_curve);
+    state.topoCanvas = buildTopographyCanvas(run.instance);
+    state.displayScales = [0,0,0,0,0];
+    state.evalPos = 0;
+    state.playing = true;
+    state.lastTs = null;
+    el.btnPlay.textContent = "Pause";
+
+    const notes = {
+      30001: "Watch the selected population at the first restart. Compare its IQR with the full batch below the map.",
+      30067: "Both methods reach the target. Compare their first crossings of the dashed line.",
+      30035: "Follow the five step sizes as Q explores several basins at once.",
+      30012: "Only IPOP-CMA-ES reaches the target on this landscape, one of five such cases."
+    };
+    el.caption.textContent = "Seed #" + seed + " · " + (notes[seed] || ("Run seed " + run.run_seed + " · Best observed f by evaluation. Drag the graph to inspect a step."));
+    if (Array.from(el.seedSelect.options).some((o) => Number(o.value) === seed)) {
+      el.seedSelect.value = String(seed);
+    }
+
+    // Update URL cleanly without reloading
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("seed", String(seed));
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
+
+    renderAll(true);
+  }
+
+  function renderSummaryPanels(summary) {
+    const m = summary.metrics;
+    document.getElementById("hero-q-rate").textContent = `${m.q_restart.rates["2000"]}%`;
+    document.getElementById("hero-cma-rate").textContent = `${m.ipop_cma.rates["2000"]}%`;
+    document.getElementById("hero-ert-red").textContent = `−${m.ert_reduction_pct}%`;
+    document.getElementById("hero-ert-sub").textContent =
+      `${Math.round(m.q_restart.ert).toLocaleString()} vs ${Math.round(m.ipop_cma.ert).toLocaleString()} evals`;
+
+    // Scenario buttons
+    el.scenarioBtns.innerHTML = "";
+    for (const sc of summary.scenarios) {
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.dataset.scenarioId = sc.id;
+      b.textContent = sc.label;
+      b.addEventListener("click", () => {
+        el.outcomeFilter.value = "all";
+        populateSeedSelect(sc.seed);
+        loadSeed(sc.seed, sc).catch((e) => showError(e.message));
+      });
+      el.scenarioBtns.appendChild(b);
+    }
+
+    // Stacked bar & interactive outcome rows
+    const bar = document.getElementById("stacked-bar");
+    const list = document.getElementById("outcome-list");
+    bar.innerHTML = "";
+    list.innerHTML = "";
+
+    for (const meta of OUTCOME_META) {
+      const cnt = summary.outcomes[meta.key];
+      const seg = document.createElement("div");
+      seg.className = "stacked-seg";
+      seg.style.width = `${cnt}%`;
+      seg.style.background = meta.color;
+      seg.title = `${meta.label}: ${cnt}/100`;
+      seg.addEventListener("click", () => selectOutcomeCategory(meta.key));
+      bar.appendChild(seg);
+
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "outcome-row";
+      row.innerHTML = `<span class="left"><span class="swatch" style="background:${meta.color}"></span>${meta.label}</span><span class="count">${cnt} / 100</span>`;
+      row.addEventListener("click", () => selectOutcomeCategory(meta.key));
+      list.appendChild(row);
+    }
+
+    const o = summary.outcomes;
+    document.getElementById("outcome-note").textContent =
+      `On ${o.both_q_faster + o.both_cma_faster} of 100 landscapes both methods crossed f ≤ 10⁻³ ` +
+      `(Q first on ${o.both_q_faster}, IPOP-CMA-ES first on ${o.both_cma_faster}). ` +
+      `Together with solo solves (${o.only_q} vs. ${o.only_cma}), Q achieved ${m.q_restart.rates["2000"]}% vs. ${m.ipop_cma.rates["2000"]}% overall success ` +
+      `and reduced ERT by ${m.ert_reduction_pct}%.`;
+
+    // McNemar exact table
+    const tbody = document.querySelector("#mcnemar-table tbody");
+    tbody.innerHTML = "";
+    const rows = [
+      ["Q-Multi-Restart vs. IPOP-CMA-ES", summary.mcnemar.vs_ipop_cma],
+      ["Q-Multi-Restart vs. Q (no restart)", summary.mcnemar.vs_q_no_restart],
+    ];
+    for (const [label, obj] of rows) {
+      const tr = document.createElement("tr");
+      let html = `<td>${label}</td>`;
+      for (const cp of ["500", "1000", "1500", "2000"]) {
+        const d = obj[cp];
+        const pStr = d.p < 0.001 ? d.p.toExponential(2) : d.p.toFixed(4);
+        html += `<td>+${d.only_q}/−${d.only_other}<br/><span style="color:var(--text-dim)">p=${pStr}</span></td>`;
+      }
+      tr.innerHTML = html;
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById("runtime-desc").textContent =
+      `Across 100 recorded Python runs, ` +
+      `Q-Multi-Restart took ${m.q_restart.runtime_sec} s and IPOP-CMA-ES took ${m.ipop_cma.runtime_sec} s (${m.runtime_speedup}× observed ratio). Timing depends on implementation and hardware.`;
+
+    renderEcdf();
+  }
+
+  function selectOutcomeCategory(key) {
+    el.outcomeFilter.value = key;
+    populateSeedSelect();
+    if (el.seedSelect.options.length > 0) {
+      const firstSeed = Number(el.seedSelect.options[0].value);
+      loadSeed(firstSeed).catch((e) => showError(e.message));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  // Scrubbing on convergence chart
+  function scrubFromClientX(clientX) {
+    const rect = el.canvasConv.getBoundingClientRect();
+    const padL = 50, padR = 18;
+    const frac = Math.max(0, Math.min(1, (clientX - rect.left - padL) / (rect.width - padL - padR)));
+    state.evalPos = Math.round(frac * BUDGET);
+    renderAll(true);
+  }
+
+  el.convWrap.addEventListener("pointerdown", (e) => {
+    state.playing = false;
+    el.btnPlay.textContent = "Play";
+    state.scrubbing = true;
+    el.convWrap.setPointerCapture(e.pointerId);
+    scrubFromClientX(e.clientX);
+  });
+  el.convWrap.addEventListener("pointermove", (e) => {
+    if (state.scrubbing) scrubFromClientX(e.clientX);
+  });
+  el.convWrap.addEventListener("pointerup", () => { state.scrubbing = false; });
+
+  el.convWrap.addEventListener("lostpointercapture",()=>{state.scrubbing=false;});
+  // Range slider transport
+  el.position.addEventListener("input", () => {
+    state.playing = false;
+    el.btnPlay.textContent = "Play";
+    state.evalPos = Number(el.position.value);
+    renderAll(true);
+  });
+
+  // Playback buttons
+  el.btnPlay.addEventListener("click", () => {
+    if (state.evalPos >= BUDGET) {
+      state.evalPos = 0;
+      state.playing = true;
+      el.btnPlay.textContent = "Pause";
+    } else {
+      state.playing = !state.playing;
+      if (!state.playing) renderAll(true);
+      el.btnPlay.textContent = state.playing ? "Pause" : "Play";
+    }
+  });
+
+  el.btnReset.addEventListener("click", () => {
+    state.evalPos = 0;
+    state.playing = true;
+    el.btnPlay.textContent = "Pause";
+    renderAll(true);
+  });
+
+  el.speedGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-speed]");
+    if (!btn) return;
+    state.speed = parseFloat(btn.dataset.speed);
+    for (const b of el.speedGroup.querySelectorAll("button")) {
+      b.classList.toggle("active", b === btn);
+    }
+  });
+
+  el.outcomeFilter.addEventListener("change", () => {
+    populateSeedSelect();
+    if (el.seedSelect.options.length > 0) {
+      loadSeed(Number(el.seedSelect.options[0].value)).catch((e) => showError(e.message));
+    }
+  });
+
+  el.seedSelect.addEventListener("change", () => {
+    loadSeed(Number(el.seedSelect.value)).catch((e) => showError(e.message));
+  });
+
+  el.btnRandom.addEventListener("click", () => {
+    const opts = el.seedSelect.options;
+    if (opts.length === 0) return;
+    const pick = opts[Math.floor(Math.random() * opts.length)];
+    el.seedSelect.value = pick.value;
+    loadSeed(Number(pick.value)).catch((e) => showError(e.message));
+  });
+
+  const localFile = window.location.protocol === "file:";
+  const copyLabel = localFile ? "Copy seed" : "Copy link";
+  el.btnCopy.textContent = copyLabel;
+  if (localFile) el.btnCopy.title = "Copy the instance seed";
+  let copyTimer;
+  el.btnCopy.addEventListener("click", async () => {
+    if (!state.activeRun) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("seed", String(state.activeRun.seed));
+    const value = localFile ? String(state.activeRun.seed) : url.toString();
+    try {
+      await navigator.clipboard.writeText(value);
+      clearTimeout(copyTimer);
+      el.btnCopy.textContent = "Copied";
+      copyTimer = setTimeout(() => el.btnCopy.textContent = copyLabel, 1400);
+    } catch (_) { window.prompt(copyLabel, value); }
+  });
+
+  el.chkTarget.addEventListener("change", () => {
+    state.showTarget = el.chkTarget.checked;
+    renderAll(true);
+  });
+
+  el.chkTelemetry.addEventListener("change", () => {
+    state.showTelemetry = el.chkTelemetry.checked;
+    document.body.classList.toggle("telemetry-on", state.showTelemetry);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.tagName === "SELECT") return;
+    if (e.target.tagName === "INPUT" && e.target !== el.position) return;
+    if (e.code === "Space" && ["BUTTON","SUMMARY"].includes(e.target.tagName)) return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      el.btnPlay.click();
+    } else if (e.key === "r" || e.key === "R") {
+      el.btnReset.click();
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const step = e.shiftKey ? 1 : 25;
+      state.playing = false;
+      el.btnPlay.textContent = "Play";
+      state.evalPos = Math.max(0, Math.min(BUDGET, Math.floor(state.evalPos) + (e.key === "ArrowRight" ? step : -step)));
+      renderAll(true);
+    }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      renderAll(true);
+      renderEcdf();
+    }, 60);
+  });
+
+  async function init() {
+    try {
+      state.summary = await fetchSummaryData();
+      renderSummaryPanels(state.summary);
+
+      // Check URL ?seed= parameter first, otherwise launch on Collapse & Restart (#30001)
+      const params = new URLSearchParams(window.location.search);
+      const urlSeed = Number(params.get("seed"));
+      let startSeed = null;
+      let startScenario = null;
+
+      if (Number.isInteger(urlSeed) && state.summary.catalog.some((c) => c.seed === urlSeed)) {
+        startSeed = urlSeed;
+        startScenario = state.summary.scenarios.find((s) => s.seed === urlSeed) || null;
+      } else {
+        startScenario =
+          state.summary.scenarios.find((s) => s.id === "collapse_restart") ||
+          state.summary.scenarios[0];
+        startSeed = startScenario.seed;
+      }
+
+      populateSeedSelect(startSeed);
+      await loadSeed(startSeed, startScenario);
+      requestAnimationFrame(tick);
+    } catch (err) {
+      showError(
+        `<strong>Could not load <code>data/summary.json</code>.</strong><br/>` +
+        `1. Run <code>python export_trajectories.py --out data</code> first.<br/>` +
+        `2. Serve this folder over HTTP (browsers block <code>fetch()</code> over <code>file://</code>): ` +
+        `<code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.<br/>` +
+        `<span style="opacity:0.75">Details: ${err.message}</span>`
+      );
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
