@@ -4,6 +4,8 @@
 
 At [Complexity Lab](https://complexitylab.ai/), we designed Multiscale Graph Diffusion (Q) for landscapes with many competing minima. With 2,000 evaluations per landscape, it reached the target on **80 of 100 held-out problems**, compared with **52 for IPOP-CMA-ES**.
 
+[**Q algorithm in Python**](demo/reference/benchmark_q_restart_v3.py#L120-L240) · [IPOP-CMA-ES baseline](demo/reference/benchmark_q_restart_v3.py#L247-L291) · [Quick start](METHOD.md#quick-start)
+
 ## How the algorithm searches
 
 ![Q restarts at evaluation 1,000 and reaches the target at 1,367. IPOP-CMA-ES explores the same landscape with an expanding population across restarts.](docs/search-replay.gif)
@@ -44,5 +46,6 @@ Q draws on a **tight-binding Hamiltonian**, **imaginary-time evolution**, **oper
 
 - [Method and experiment](METHOD.md) — objective function, graph, restart rule and baseline settings
 - [Interactive replay and reproduction guide](demo/README.md) — 100 recorded comparisons and local setup
-- [Python benchmark](demo/reference/benchmark_q_restart_v3.py) · [300 validation runs](demo/reference/runs_v3.csv) · [Verification record](demo/verification.txt)
+- [Benchmark setup](demo/reference/benchmark_q_restart_v3.py#L315-L329) — Q-Multi-Restart calls `run_q_multiscale` with `use_restart=True`. The control uses the same function with restarts disabled.
+- [Full Python source](demo/reference/benchmark_q_restart_v3.py) · [300 validation runs](demo/reference/runs_v3.csv) · [Verification record](demo/verification.txt)
 - [Quantum-Inspired Optimization](../quantum-inspired-optimization/) — our earlier study of natural-orbital QPSO on the BBOB benchmark
