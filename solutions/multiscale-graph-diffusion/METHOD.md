@@ -20,7 +20,7 @@ The first well has depth $d_0=1$. Wells 1–3 have depths drawn uniformly from $
 
 ## Quantum-inspired search
 
-A particle occupies a state $(i,j,s)$ with $i,j\in\{0,\ldots,511\}$ and $s\in\{0,\ldots,4\}$. Its position is $(-1+2i/511,-1+2j/511)$. The five layers assign spatial strides of 1, 4, 16, 64 and 128 grid intervals, respectively. A layer transition changes the stride at a fixed position. The objective depends only on position.
+A particle occupies a state $(i,j,s)$ with $i,j\in\lbrace 0,\ldots,511\rbrace$ and $s\in\lbrace 0,\ldots,4\rbrace$. Its position is $(-1+2i/511,-1+2j/511)$. The five layers assign spatial strides of 1, 4, 16, 64 and 128 grid intervals, respectively. A layer transition changes the stride at a fixed position. The objective depends only on position.
 
 Each initial population consists of 100 particles sampled uniformly over grid indices and layers. The algorithm evaluates them, selects ancestors by systematic resampling, checks for collapse and then either restarts or diffuses. During diffusion, only the endpoints of the random walks consume evaluations. Every evaluated point counts, including duplicates and fresh populations.
 
@@ -55,11 +55,11 @@ For a Poisson-distributed jump count $K\sim\operatorname{Poisson}(\lambda)$ with
 
 $$
 D_\lambda=\mathbb E[P^K]
-=\exp\!\big[\lambda(P-I)\big]
-=e^{-\lambda}\exp\!\left(\frac{\lambda}{d}A\right).
+=\exp\big[\lambda(P-I)\big]
+=e^{-\lambda}\exp\left(\frac{\lambda}{d}A\right).
 $$
 
-Up to normalization, diffusion therefore implements the kinetic factor of the split imaginary-time propagator with effective hopping coefficient $t=\lambda/(d\,\Delta\tau)$. On iterations without a restart, the diffusion and objective-weighted selection stages correspond in the infinite-population limit to the normalized product $e^{\Delta\tau t A}e^{-\Delta\tau V}$, where $V=\operatorname{diag}(\varepsilon)$. This is a first-order operator splitting. The actual implementation uses a finite population and systematic resampling.
+Up to normalization, diffusion therefore implements the kinetic factor of the split imaginary-time propagator with effective hopping coefficient $t=\frac{\lambda}{d\Delta\tau}$. On iterations without a restart, the diffusion and objective-weighted selection stages correspond in the infinite-population limit to the normalized product $e^{\Delta\tau t A}e^{-\Delta\tau V}$, where $V=\operatorname{diag}(\varepsilon)$. This is a first-order operator splitting. The actual implementation uses a finite population and systematic resampling.
 
 ### Collapse-triggered restart
 
