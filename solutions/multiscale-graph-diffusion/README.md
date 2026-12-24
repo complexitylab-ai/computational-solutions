@@ -18,7 +18,7 @@ At [Complexity Lab](https://complexitylab.ai/), we designed Multiscale Graph Dif
 
 ![Q reached the target on 80% of landscapes, Q without restarts on 58%, and IPOP-CMA-ES on 52%. Evaluations per success were 1,251, 1,970 and 2,422 respectively.](docs/performance.svg)
 
-*Each two-dimensional test landscape contains 12 Gaussian wells and periodic ripples. Success means finding a point with $f(x) \leq 10^{-3}$. The evaluation cost includes unsuccessful runs.*
+*Each two-dimensional test landscape contains 12 Gaussian wells and periodic ripples. Success means finding a point with f(x) ≤ 10⁻³. The evaluation cost includes unsuccessful runs.*
 
 ## Where it helps
 
