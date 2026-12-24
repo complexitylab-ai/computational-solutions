@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="395" viewBox="0 0 1000 395" role="img" aria-labelledby="title desc"><title id="title">Fraction reaching the target by evaluation budget</title><desc id="desc">Exact first-hit counts across all 100 landscapes. At 250 evaluations IPOP-CMA-ES leads 20 to 5. At 2,000 evaluations Q with restarts leads 80 to 52.</desc><rect width="1000" height="395" fill="#f8fafc"/><g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<text x="26" y="37" font-weight="700" fill="#122438" font-size="20" text-anchor="start" >Target reached</text>
+<path d="M267 31L305 31" stroke="#007a8b" stroke-width="4" fill="none" />
+<text x="316" y="37" font-weight="600" fill="#122438" font-size="17" text-anchor="start" >Q-Multi-Restart</text>
+<path d="M498 31L536 31" stroke="#62738b" stroke-width="4" fill="none" stroke-dasharray="7 4"/>
+<text x="547" y="37" font-weight="600" fill="#122438" font-size="17" text-anchor="start" >Q without restart</text>
+<path d="M749 31L787 31" stroke="#bc365b" stroke-width="4" fill="none" />
+<text x="798" y="37" font-weight="600" fill="#122438" font-size="17" text-anchor="start" >IPOP-CMA-ES</text>
+<path d="M83 326L938 326" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="70" y="332" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >0%</text>
+<path d="M83 272.8L938 272.8" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="70" y="278.8" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >20%</text>
+<path d="M83 219.6L938 219.6" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="70" y="225.6" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >40%</text>
+<path d="M83 166.4L938 166.4" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="70" y="172.4" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >60%</text>
+<path d="M83 113.2L938 113.2" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="70" y="119.2" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >80%</text>
+<path d="M83 60L938 60" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="70" y="66" font-weight="400" fill="#496079" font-size="15" text-anchor="end" >100%</text>
+<path d="M83 326L83 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="83" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >0</text>
+<path d="M189.88 326L189.88 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="189.88" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >250</text>
+<path d="M296.75 326L296.75 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="296.75" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >500</text>
+<path d="M403.63 326L403.63 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="403.63" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >750</text>
+<path d="M510.5 326L510.5 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="510.5" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >1,000</text>
+<path d="M617.38 326L617.38 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="617.38" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >1,250</text>
+<path d="M724.25 326L724.25 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="724.25" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >1,500</text>
+<path d="M831.13 326L831.13 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="831.13" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >1,750</text>
+<path d="M938 326L938 332" stroke="#a4b6c9" stroke-width="1" fill="none" />
+<text x="938" y="352" font-weight="400" fill="#496079" font-size="15" text-anchor="middle" >2,000</text>
+<text x="510.5" y="382" font-weight="600" fill="#122438" font-size="17" text-anchor="middle" >Objective evaluations</text>
+<path d="M83 326H114.21V323.34H115.06V320.68H121.05V318.02H127.46V315.36H127.46V312.7H130.45V310.04H130.88V307.38H133.87V304.72H140.28V302.06H141.14V299.4H142.42V296.74H142.85V294.08H143.28V291.42H151.4V288.76H151.4V286.1H151.4V283.44H154.39V280.78H157.38V278.12H162.94V275.46H182.61V272.8H195.86V270.14H198.85V267.48H212.1V264.82H239.89V262.16H265.12V259.5H266.4V256.84H292.9V254.18H294.19V251.52H296.32V248.86H312.14V246.2H327.53V243.54H327.96V240.88H335.23V238.22H342.06V235.56H350.62V232.9H351.04V230.24H380.97V227.58H484V224.92H490.83V222.26H510.93V219.6H517.77V216.94H548.55V214.28H568.64V211.62H569.5V208.96H578.9V206.3H597.71V203.64H621.22V200.98H627.63V198.32H684.92V195.66H716.98V193H857.63V190.34H935.01V187.68H938" stroke="#bc365b" stroke-width="3.2" fill="none" stroke-linejoin="round" />
+<circle cx="938" cy="187.68" r="4" fill="#bc365b" />
+<text x="985" y="193.18" font-weight="700" fill="#bc365b" font-size="16" text-anchor="end" >52%</text>
+<path d="M83 326H136.87V323.34H176.19V320.68H177.05V318.02H180.47V315.36H184.32V312.7H194.15V310.04H215.53V307.38H215.53V304.72H217.66V302.06H217.66V299.4H220.66V296.74H221.94V294.08H222.37V291.42H222.79V288.76H224.07V286.1H228.35V283.44H228.78V280.78H229.63V278.12H230.49V275.46H235.62V272.8H236.04V270.14H240.75V267.48H245.02V264.82H245.88V262.16H255.28V259.5H256.14V256.84H260.41V254.18H265.54V251.52H265.54V248.86H268.53V246.2H279.65V243.54H304.44V240.88H309.15V238.22H312.57V235.56H316.41V232.9H325.39V230.24H330.52V227.58H333.51V224.92H335.23V222.26H343.35V219.6H345.06V216.94H350.62V214.28H356.6V211.62H363.87V208.96H370.28V206.3H370.28V203.64H370.28V200.98H393.79V198.32H416.88V195.66H436.54V193H439.96V190.34H445.95V187.68H448.94V185.02H467.75V182.36H480.57V179.7H483.57V177.04H489.98V174.38H496.39V171.72H514.35V169.06H528.45V166.4H559.66V163.74H568.64V161.08H577.62V158.42H581.89V155.76H599.85V153.1H601.13V150.44H607.97V147.78H642.17V145.12H662.69V142.46H667.39V139.8H681.07V137.14H711.42V134.48H734.51V131.82H761.01V129.16H777.69V126.5H808.04V123.84H814.02V121.18H820.01V118.52H829.84V115.86H831.13V113.2H938" stroke="#007a8b" stroke-width="3.2" fill="none" stroke-linejoin="round" />
+<circle cx="938" cy="113.2" r="4" fill="#007a8b" />
+<text x="985" y="118.7" font-weight="700" fill="#007a8b" font-size="16" text-anchor="end" >80%</text>
+<path d="M83 326H136.87V323.34H176.19V320.68H177.05V318.02H180.47V315.36H184.32V312.7H194.15V310.04H215.53V307.38H215.53V304.72H217.66V302.06H217.66V299.4H220.66V296.74H221.94V294.08H222.37V291.42H222.79V288.76H224.07V286.1H228.35V283.44H228.78V280.78H229.63V278.12H230.49V275.46H235.62V272.8H236.04V270.14H240.75V267.48H245.02V264.82H245.88V262.16H255.28V259.5H256.14V256.84H260.41V254.18H265.54V251.52H265.54V248.86H268.53V246.2H279.65V243.54H304.44V240.88H309.15V238.22H312.57V235.56H316.41V232.9H325.39V230.24H330.52V227.58H333.51V224.92H335.23V222.26H343.35V219.6H345.06V216.94H350.62V214.28H356.6V211.62H363.87V208.96H370.28V206.3H370.28V203.64H370.28V200.98H388.24V198.32H393.79V195.66H416.88V193H436.54V190.34H439.96V187.68H445.95V185.02H467.75V182.36H497.68V179.7H559.66V177.04H601.13V174.38H665.68V171.72H938" stroke="#62738b" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="938" cy="171.72" r="4" fill="#62738b" />
+<text x="985" y="177.22" font-weight="700" fill="#62738b" font-size="16" text-anchor="end" >58%</text>
+</g></svg>

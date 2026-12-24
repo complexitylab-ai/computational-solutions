@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="266" viewBox="0 0 1000 266" role="img" aria-labelledby="title desc"><title id="title">Success and expected running time at 2,000 evaluations</title><desc id="desc">On 100 test landscapes Q with restarts reaches 80%, Q without restarts 58%, IPOP-CMA-ES 52%. Expected running times are 1,251, 1,970 and 2,422 evaluations.</desc><rect width="1000" height="266" fill="#f8fafc"/><g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<text x="26" y="43" font-weight="700" fill="#122438" font-size="19" text-anchor="start" >Method</text>
+<text x="264" y="43" font-weight="700" fill="#122438" font-size="19" text-anchor="start" >Target reached</text>
+<text x="636" y="43" font-weight="700" fill="#122438" font-size="19" text-anchor="start" >Evaluations per success</text>
+<text x="26" y="66" font-weight="400" fill="#496079" font-size="15" text-anchor="start" >100 test landscapes</text>
+<text x="264" y="66" font-weight="400" fill="#496079" font-size="15" text-anchor="start" >At 2,000 evaluations</text>
+<text x="636" y="66" font-weight="400" fill="#496079" font-size="15" text-anchor="start" >ERT, including failed runs</text>
+<path d="M26 85L974 85" stroke="#d9e1eb" stroke-width="1" fill="none" />
+<text x="26" y="125" font-weight="700" fill="#122438" font-size="19" text-anchor="start" >Q-Multi-Restart</text>
+<rect x="264" y="108" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="264" y="108" width="208" height="22" rx="3" fill="#007a8b" />
+<text x="590" y="126" font-weight="700" fill="#007a8b" font-size="20" text-anchor="end" >80%</text>
+<rect x="636" y="108" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="636" y="108" width="130.1" height="22" rx="3" fill="#007a8b" />
+<text x="973" y="126" font-weight="700" fill="#007a8b" font-size="20" text-anchor="end" >1,251</text>
+<text x="26" y="179" font-weight="500" fill="#122438" font-size="19" text-anchor="start" >Q without restart</text>
+<rect x="264" y="162" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="264" y="162" width="150.8" height="22" rx="3" fill="#62738b" />
+<text x="590" y="180" font-weight="700" fill="#62738b" font-size="20" text-anchor="end" >58%</text>
+<rect x="636" y="162" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="636" y="162" width="204.88" height="22" rx="3" fill="#62738b" />
+<text x="973" y="180" font-weight="700" fill="#62738b" font-size="20" text-anchor="end" >1,970</text>
+<text x="26" y="233" font-weight="500" fill="#122438" font-size="19" text-anchor="start" >IPOP-CMA-ES</text>
+<rect x="264" y="216" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="264" y="216" width="135.2" height="22" rx="3" fill="#bc365b" />
+<text x="590" y="234" font-weight="700" fill="#bc365b" font-size="20" text-anchor="end" >52%</text>
+<rect x="636" y="216" width="260" height="22" rx="3" fill="#e6ecf2" />
+<rect x="636" y="216" width="251.89" height="22" rx="3" fill="#bc365b" />
+<text x="973" y="234" font-weight="700" fill="#bc365b" font-size="20" text-anchor="end" >2,422</text>
+</g></svg>
