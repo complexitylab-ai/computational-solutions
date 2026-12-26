@@ -1,0 +1,16 @@
+# Same computational environment as the first case (../../quantum-inspired-optimization/lab/), whose shared packages this study uses.
+# Computational environment of the Complexity Lab cloud runs (Linux x86_64), recorded 2026-12-04.
+# Python 3.13.18
+numpy==2.5.3
+numba==0.68.1
+llvmlite==0.50.0
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0.post1
+mpmath==1.4.1
+cma==4.6.0
+coco-experiment==2.8.4
+cocopp==2.9.4
+# COCO C library: built from the coco-experiment 2.8.4 sdist by
+#   python -m complexitylab.benchmarks.build_coco      (gcc -O2 -fPIC -shared; Windows build not yet tested)
+# Local Windows environment used for Step 0 verification: Python 3.14.4, NumPy 2.5.5 (AMD64).
