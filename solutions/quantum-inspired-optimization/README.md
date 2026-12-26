@@ -27,6 +27,7 @@ Classical optimization using the mathematical formalism of quantum mechanics. No
 - Five constructs from quantum mechanics were turned into search mechanisms; one — natural orbitals — gave a confirmed improvement.
 - Tested on the BBOB benchmark (24 functions, dimensions 5 and 20) on held-out instances, under a protocol and code fixed in advance.
 - IPOP-CMA-ES remains ahead in our benchmarks. Principal-component-based search rotations have been proposed before; we claim no priority for the mechanism.
+- [Next case — Quantum Wave-Packet Optimization](../quantum-wavepacket-optimization/): a new optimizer built from quantum dynamics that overtakes IPOP-CMA-ES at the full budget.
 
 ## Algorithm structures
 

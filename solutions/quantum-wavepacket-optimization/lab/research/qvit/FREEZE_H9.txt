@@ -1,0 +1,7 @@
+Frozen 2026-12-25T23:53:33Z (QVIT-H9 blind, Amendment 16)
+70b84ae399ab68c519d182942cc286dd612074412225ee89e4fa106756136876  qcore_h9.py
+997e147aa54a022024271e78ec6841b4119bcb253c1b52307e1b93ffc7b1210e  qcore_h2.py
+48100bb7f8eca735117ce75a6d122b48a776adfe8f350403dd5e4beff2720068  qcore_h.py
+7892ac7e8be1c1193f8b4430fdbf319eeeeec6841cdabe869318203072080136  qcore.py
+51b0f00b4e93cc6150fb625f3b98fad04c5e3692455c693668adc111d14a2ee4  run_blind9.py
+b9fba59366a244f158d353d5bed3da15be354c655f373474ae3ce808bf0a231b  /home/claude/ext/computational-solutions/solutions/quantum-inspired-optimization/lab/research/qpso/01_quantum_inspired/src/qiopt/experiment.py

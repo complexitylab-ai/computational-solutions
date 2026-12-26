@@ -10,6 +10,8 @@ Each solution in [`solutions/`](solutions/) is a compact demonstration of a comp
 
 [Quantum-Inspired Optimization](solutions/quantum-inspired-optimization/) — From advanced mathematics to validated computational solutions: a case study in algorithm design and experimental verification.
 
+[Quantum Wave-Packet Optimization](solutions/quantum-wavepacket-optimization/) — An optimizer built from quantum dynamics outperformed IPOP-CMA-ES on average across 24 BBOB functions in a blind test at the full evaluation budget.
+
 ## About Complexity Lab
 
 Complexity Lab designs computational solutions for complex problems, drawing on advanced computing, artificial intelligence, complexity science, and cognitive augmentation. Founded by Mikhail Gorelkin.
