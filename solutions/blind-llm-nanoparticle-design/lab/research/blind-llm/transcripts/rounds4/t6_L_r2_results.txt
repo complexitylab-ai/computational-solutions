@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+sub_M4_deep_M3: obj 2.1986 | M0 fraction 0.541 | surface M0 1.00 | strain -2.29% | feasible False | tested pairs 27, failed 12 | min dE -0.070 | weakest {'11-12': -0.070, '17-12': -0.043, '11-5': -0.040}
+sub_M2_deep_M3_topM0: obj 1.4772 | M0 fraction 0.642 | surface M0 1.00 | strain -1.12% | feasible False | tested pairs 17, failed 4 | min dE +0.002 | weakest {'17-18': 0.002, '21-16': 0.016, '26-23': 0.033}
+sub_M2_deep_M3_botM0: obj 2.0776 | M0 fraction 0.635 | surface M0 1.00 | strain -1.11% | feasible False | tested pairs 18, failed 10 | min dE -0.058 | weakest {'8-9': -0.058, '14-9': -0.055, '8-5': -0.051}
+subtop_M3_rest_M2_deep_M3: obj 3.7722 | M0 fraction 0.541 | surface M0 1.00 | strain -0.82% | feasible False | tested pairs 27, failed 16 | min dE -0.209 | weakest {'8-9': -0.209, '0-1': -0.202, '4-1': -0.198}
+subtop_M3_rest_M4_deep_M3: obj 4.1274 | M0 fraction 0.541 | surface M0 1.00 | strain -1.16% | feasible False | tested pairs 27, failed 11 | min dE -0.263 | weakest {'8-9': -0.263, '0-1': -0.185, '17-9': -0.184}
+subtop_M4_rest_M2_deep_M3: obj 2.2083 | M0 fraction 0.541 | surface M0 1.00 | strain -1.98% | feasible False | tested pairs 27, failed 17 | min dE -0.071 | weakest {'17-18': -0.071, '11-12': -0.061, '24-18': -0.056}
+sub_M2_deep_M3_surf0_8_M1: obj 2.4707 | M0 fraction 0.503 | surface M0 0.93 | strain -1.89% | feasible False | tested pairs 24, failed 14 | min dE -0.097 | weakest {'14-9': -0.097, '4-5': -0.088, '17-12': -0.056}
+sub_M4_deep_M3_surf0_11_M1: obj 2.2416 | M0 fraction 0.503 | surface M0 0.93 | strain -2.34% | feasible False | tested pairs 24, failed 10 | min dE -0.074 | weakest {'17-12': -0.074, '8-5': -0.063, '4-5': -0.035}
+deep_M4_only: obj 0.8631 | M0 fraction 0.846 | surface M0 1.00 | strain -1.14% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+sub_M4_deep_M3_topM0: obj 1.4871 | M0 fraction 0.642 | surface M0 1.00 | strain -1.45% | feasible False | tested pairs 17, failed 1 | min dE +0.001 | weakest {'21-16': 0.001, '17-18': 0.123, '21-23': 0.213}
+
+Next: round 3 of 5. Propose 10 designs.

@@ -1,0 +1,10 @@
+R3_A_s11_0M3_u12M0_u16M0: obj 1.6884 | M0 fraction 0.550 | surface M0 0.93 | strain -2.13% | feasible False | tested pairs 22, failed 1 | min dE -0.019 | weakest {'21-15': -0.019, '17-18': 0.056, '22-18': 0.097}
+R3_B_A_plus_u5M0: obj 1.6426 | M0 fraction 0.582 | surface M0 0.93 | strain -1.91% | feasible False | tested pairs 20, failed 1 | min dE -0.014 | weakest {'21-15': -0.014, '17-18': 0.124, '22-18': 0.136}
+R3_C_u16M2: obj 1.7713 | M0 fraction 0.535 | surface M0 0.93 | strain -2.05% | feasible False | tested pairs 23, failed 3 | min dE -0.027 | weakest {'21-16': -0.027, '21-15': -0.017, '17-18': 0.048}
+R3_D_u16M4: obj 1.3776 | M0 fraction 0.535 | surface M0 0.93 | strain -2.14% | feasible False | tested pairs 23, failed 2 | min dE +0.012 | weakest {'21-16': 0.012, '21-15': 0.025, '17-18': 0.056}
+R3_E_u16M1: obj 1.6957 | M0 fraction 0.535 | surface M0 0.93 | strain -2.24% | feasible False | tested pairs 23, failed 1 | min dE -0.020 | weakest {'21-16': -0.020, '17-18': 0.069, '24-18': 0.109}
+R3_F_s21_0M3_u12_5M0: obj 0.5734 | M0 fraction 0.566 | surface M0 0.93 | strain -1.63% | feasible True | tested pairs 18, failed 0 | min dE +0.085 | weakest {'17-18': 0.085, '17-9': 0.108, '8-9': 0.117}
+R3_G_s8_0M3_u12_5_16M0: obj 1.7025 | M0 fraction 0.582 | surface M0 0.93 | strain -1.87% | feasible False | tested pairs 19, failed 1 | min dE -0.020 | weakest {'21-15': -0.020, '17-9': 0.103, '17-18': 0.106}
+R3_H_fullsurf_u12_5_16M0: obj 1.5798 | M0 fraction 0.619 | surface M0 1.00 | strain -1.68% | feasible False | tested pairs 21, failed 2 | min dE -0.008 | weakest {'21-15': -0.008, '17-18': 0.026, '17-9': 0.072}
+R3_I_A_plus_u9M0: obj 0.5845 | M0 fraction 0.582 | surface M0 0.93 | strain -1.86% | feasible True | tested pairs 19, failed 0 | min dE +0.058 | weakest {'21-15': 0.058, '8-5': 0.097, '21-23': 0.119}
+R3_J_A_deepM1: obj 4.7532 | M0 fraction 0.550 | surface M0 0.93 | strain -3.30% | feasible False | tested pairs 22, failed 16 | min dE -0.295 | weakest {'17-18': -0.295, '24-18': -0.269, '22-18': -0.229}

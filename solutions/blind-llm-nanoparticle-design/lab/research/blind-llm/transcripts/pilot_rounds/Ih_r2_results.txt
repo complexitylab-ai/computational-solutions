@@ -1,0 +1,10 @@
+d3_v3: obj 0.7833 | M0 fraction 0.783 | surface M0 0.93 | strain -2.01% | feasible True | dE per pair (surface-subsurface orbit): {}
+d1_v1: obj 0.7908 | M0 fraction 0.783 | surface M0 0.93 | strain -1.62% | feasible True | dE per pair (surface-subsurface orbit): {}
+d3_v1: obj 0.7838 | M0 fraction 0.783 | surface M0 0.93 | strain -2.03% | feasible True | dE per pair (surface-subsurface orbit): {}
+d1_v3: obj 0.7910 | M0 fraction 0.783 | surface M0 0.93 | strain -1.61% | feasible True | dE per pair (surface-subsurface orbit): {}
+d3_v4: obj 0.7835 | M0 fraction 0.783 | surface M0 0.93 | strain -2.02% | feasible True | dE per pair (surface-subsurface orbit): {}
+d3_v3_o6M4: obj 2.6306 | M0 fraction 0.718 | surface M0 0.93 | strain -2.14% | feasible False | dE per pair (surface-subsurface orbit): {'10-6': -0.113}
+d3_v3_o6M1: obj 0.7307 | M0 fraction 0.718 | surface M0 0.93 | strain -2.61% | feasible True | dE per pair (surface-subsurface orbit): {'10-6': 0.107}
+d3_v3_o4M4: obj 2.3601 | M0 fraction 0.744 | surface M0 0.93 | strain -2.13% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.086}
+d3_v3_o6M3: obj 0.7331 | M0 fraction 0.718 | surface M0 0.93 | strain -2.73% | feasible True | dE per pair (surface-subsurface orbit): {'10-6': 0.3}
+d3mix1_v3: obj 0.7874 | M0 fraction 0.783 | surface M0 0.93 | strain -1.79% | feasible True | dE per pair (surface-subsurface orbit): {}

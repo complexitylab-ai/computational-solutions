@@ -1,0 +1,31 @@
+Reasoning note (round 3)
+
+What round 2 shows:
+- deep_M4_only is feasible with obj 0.863. This is the fallback.
+- sub_M4_deep_M3_topM0 (top subsurface 1,5,9,12 = M0; 15,16,18,23,25 = M4; deep = M3) is close to feasible. Only one of its 17 pairs fails: 21-16 at +0.001. The next weakest are 17-18 at +0.123 and 21-23 at +0.213, and strain is -1.45 %.
+- So with deep M3, M4 is stable in the middle and bottom subsurface except at orbit 16. The top subsurface is the problem region.
+- In sub_M4_deep_M3 and in the version with M1 on surface 0 and 11, the weakest top pairs always involve orbits 12 and 5 (11-12, 17-12, 11-5, 8-5, 4-5). Orbits 1 and 9 rarely appear, so they may tolerate M4.
+- M2 is worse than M4 in every comparison. M3 in the top subsurface is very bad. M1 in the top subsurface over deep M3 has not been tested.
+
+Plan for this round:
+(1) Base B: sub_M4_deep_M3_topM0 with orbit 16 set to M0, which removes the only failing pair. Expected to be feasible with obj about 0.657 + 2*0.006, roughly 0.67.
+(2-5) Add M4 to one top subsurface orbit at a time (1, 9, 5 or 12) to find which top orbits tolerate M4. Each 10-atom orbit lowers the M0 fraction by 0.031 and pushes strain toward -2 %.
+(6) Add M4 to both 1 and 9, the likeliest safe pair.
+(7, 8) Keep orbit 16 as M4 and instead put surface orbit 21 (10 atoms, within the 17-atom allowance) to M1 or M4. That removes the 21-16, 21-15 and 21-23 pairs from testing and lowers the M0 fraction to about 0.610.
+(9) B plus surface orbit 0 = M1 and subsurface orbit 1 = M4, so the 0-1 pair is not tested.
+(10) B with the whole top subsurface as M1 over deep M3, to test whether M1 can fill the top region.
+
+```json
+{"designs": [
+{"name": "B_M4sub_M3deep_top0_16M0", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_plus1M4", "orbits": {"0": "M0", "1": "M4", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_plus9M4", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M4", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_plus5M4", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M4", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_plus12M4", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M4", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_plus1_9M4", "orbits": {"0": "M0", "1": "M4", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M4", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "top0_16M4_surf21M1", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M1", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "top0_16M4_surf21M4", "orbits": {"0": "M0", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M4", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_surf0M1_sub1M4", "orbits": {"0": "M1", "1": "M4", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+{"name": "B_topM1", "orbits": {"0": "M0", "1": "M1", "2": "M3", "3": "M3", "4": "M0", "5": "M1", "6": "M3", "7": "M3", "8": "M0", "9": "M1", "10": "M3", "11": "M0", "12": "M1", "13": "M3", "14": "M0", "15": "M4", "16": "M0", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+]}
+```

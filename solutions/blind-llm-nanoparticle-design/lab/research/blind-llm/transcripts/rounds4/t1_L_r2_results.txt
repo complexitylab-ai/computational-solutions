@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+A_deepM3_s21_0_16_M3: obj 0.8061 | M0 fraction 0.792 | surface M0 0.93 | strain -1.32% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+B_A_surfM1: obj 0.8066 | M0 fraction 0.792 | surface M0 0.93 | strain -1.29% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+C_A_1M3: obj 0.7983 | M0 fraction 0.786 | surface M0 0.93 | strain -1.39% | feasible True | tested pairs 1, failed 0 | min dE +0.583 | weakest {'4-1': 0.583}
+D_A_5M3: obj 0.7672 | M0 fraction 0.761 | surface M0 0.93 | strain -1.69% | feasible True | tested pairs 3, failed 0 | min dE +0.230 | weakest {'11-5': 0.230, '8-5': 0.260, '4-5': 0.315}
+E_A_9M3: obj 0.7681 | M0 fraction 0.761 | surface M0 0.93 | strain -1.65% | feasible True | tested pairs 3, failed 0 | min dE +0.323 | weakest {'17-9': 0.323, '8-9': 0.413, '14-9': 0.414}
+F_A_25M3: obj 0.7686 | M0 fraction 0.761 | surface M0 0.93 | strain -1.62% | feasible True | tested pairs 3, failed 0 | min dE +0.057 | weakest {'24-25': 0.057, '29-25': 0.194, '28-25': 0.222}
+G_A_15M3: obj 0.7662 | M0 fraction 0.761 | surface M0 0.93 | strain -1.74% | feasible True | tested pairs 3, failed 0 | min dE +0.267 | weakest {'22-15': 0.267, '14-15': 0.326, '20-15': 0.479}
+H_A_12M1: obj 2.6569 | M0 fraction 0.761 | surface M0 0.93 | strain -1.36% | feasible False | tested pairs 2, failed 2 | min dE -0.116 | weakest {'17-12': -0.116, '11-12': -0.108}
+I_A_18M1: obj 2.6987 | M0 fraction 0.730 | surface M0 0.93 | strain -1.42% | feasible False | tested pairs 3, failed 3 | min dE -0.120 | weakest {'17-18': -0.120, '24-18': -0.112, '22-18': -0.097}
+J_deepM3_s21_16_M3_1M3_0M0: obj 0.8038 | M0 fraction 0.792 | surface M0 0.94 | strain -1.43% | feasible True | tested pairs 2, failed 0 | min dE +0.561 | weakest {'4-1': 0.561, '0-1': 0.681}
+
+Next: round 3 of 5. Propose 10 designs.

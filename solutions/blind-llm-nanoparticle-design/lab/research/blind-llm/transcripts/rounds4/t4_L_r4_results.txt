@@ -1,0 +1,13 @@
+Round 4 results (40 of 50 evaluations used):
+D_16M4: obj 1.6988 | M0 fraction 0.604 | surface M0 0.94 | strain -1.81% | feasible False | tested pairs 21, failed 1 | min dE -0.020 | weakest {'21-16': -0.020, '4-5': 0.150, '8-5': 0.173}
+D_0M4: obj 0.6209 | M0 fraction 0.613 | surface M0 0.93 | strain -1.61% | feasible True | tested pairs 19, failed 0 | min dE +0.132 | weakest {'21-15': 0.132, '8-5': 0.179, '4-5': 0.232}
+D_0M4_16M4: obj 2.0703 | M0 fraction 0.597 | surface M0 0.93 | strain -1.75% | feasible False | tested pairs 20, failed 1 | min dE -0.057 | weakest {'21-16': -0.057, '8-5': 0.186, '4-5': 0.237}
+K_s0s21M4_12M0_16M0: obj 1.5453 | M0 fraction 0.550 | surface M0 0.93 | strain -1.95% | feasible False | tested pairs 21, failed 4 | min dE -0.005 | weakest {'11-5': -0.005, '17-18': 0.010, '4-1': 0.030}
+K_s0s21M4_12M0: obj 1.7039 | M0 fraction 0.535 | surface M0 0.93 | strain -1.95% | feasible False | tested pairs 21, failed 3 | min dE -0.020 | weakest {'11-5': -0.020, '4-1': 0.016, '17-18': 0.047}
+K_s0s21M4_12M0_18M0: obj 1.2696 | M0 fraction 0.597 | surface M0 0.93 | strain -1.47% | feasible False | tested pairs 18, failed 1 | min dE +0.023 | weakest {'11-5': 0.023, '4-1': 0.099, '8-5': 0.129}
+A_15M0: obj 0.5905 | M0 fraction 0.588 | surface M0 0.94 | strain -1.88% | feasible True | tested pairs 19, failed 0 | min dE +0.096 | weakest {'22-18': 0.096, '4-5': 0.118, '17-18': 0.126}
+A_18M3: obj 2.6440 | M0 fraction 0.557 | surface M0 0.94 | strain -1.76% | feasible False | tested pairs 23, failed 3 | min dE -0.114 | weakest {'24-18': -0.114, '17-18': -0.104, '22-18': -0.064}
+A_18M1: obj 1.9063 | M0 fraction 0.557 | surface M0 0.94 | strain -2.06% | feasible False | tested pairs 23, failed 4 | min dE -0.041 | weakest {'17-18': -0.041, '24-18': -0.015, '22-18': -0.009}
+A_15M0_16M4_0M4: obj 2.3020 | M0 fraction 0.566 | surface M0 0.93 | strain -1.96% | feasible False | tested pairs 19, failed 1 | min dE -0.080 | weakest {'21-16': -0.080, '22-18': 0.108, '8-5': 0.142}
+
+Next: round 5 of 5. Propose 10 designs.

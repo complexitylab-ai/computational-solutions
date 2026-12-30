@@ -1,0 +1,13 @@
+Round 4 results (40 of 50 evaluations used):
+E1_D1_16M1: obj 0.6466 | M0 fraction 0.629 | surface M0 0.93 | strain -1.12% | feasible True | tested pairs 15, failed 0 | min dE +0.181 | weakest {'22-15': 0.181, '17-9': 0.222, '14-15': 0.251}
+E2_D1_16M1_12M1: obj 0.6095 | M0 fraction 0.597 | surface M0 0.93 | strain -1.40% | feasible True | tested pairs 17, failed 0 | min dE +0.094 | weakest {'11-12': 0.094, '17-12': 0.164, '22-15': 0.188}
+E3_D1_16M1_18M1_dback0: obj 0.6613 | M0 fraction 0.660 | surface M0 0.93 | strain -1.95% | feasible True | tested pairs 18, failed 0 | min dE +0.055 | weakest {'17-9': 0.055, '17-18': 0.090, '29-23': 0.100}
+E4_D1_16M1_18M1_dback3: obj 4.0510 | M0 fraction 0.566 | surface M0 0.93 | strain -2.46% | feasible False | tested pairs 18, failed 17 | min dE -0.255 | weakest {'29-25': -0.255, '17-18': -0.248, '24-18': -0.213}
+E5_D1_16M1_d3: obj 1.9193 | M0 fraction 0.629 | surface M0 0.93 | strain -2.53% | feasible False | tested pairs 15, failed 4 | min dE -0.042 | weakest {'24-25': -0.042, '22-23': -0.031, '22-15': -0.003}
+E6_s11_0M1_sub5_12M1_16_18M0_d2: obj 1.8086 | M0 fraction 0.582 | surface M0 0.93 | strain -1.77% | feasible False | tested pairs 20, failed 3 | min dE -0.031 | weakest {'8-5': -0.031, '17-12': -0.012, '4-5': 0.034}
+E7_s11_0M3_sub5_12M1_16_18M0_d2: obj 1.7303 | M0 fraction 0.582 | surface M0 0.93 | strain -1.77% | feasible False | tested pairs 20, failed 3 | min dE -0.023 | weakest {'8-5': -0.023, '17-12': -0.016, '4-5': 0.033}
+E8_D1_16M1_12M1_d3: obj 2.3038 | M0 fraction 0.597 | surface M0 0.93 | strain -2.79% | feasible False | tested pairs 17, failed 8 | min dE -0.080 | weakest {'11-12': -0.080, '24-25': -0.068, '22-23': -0.054}
+E9_D1_16M1_12M1_d6_13M3: obj 2.7856 | M0 fraction 0.597 | surface M0 0.93 | strain -2.06% | feasible False | tested pairs 17, failed 2 | min dE -0.129 | weakest {'11-12': -0.129, '17-12': -0.054, '17-9': 0.090}
+E10_D1_16M1_12M1_18M1_dback3: obj 5.0077 | M0 fraction 0.535 | surface M0 0.93 | strain -2.67% | feasible False | tested pairs 20, failed 19 | min dE -0.351 | weakest {'24-18': -0.351, '22-18': -0.319, '17-18': -0.307}
+
+Next: round 5 of 5. Propose 10 designs.

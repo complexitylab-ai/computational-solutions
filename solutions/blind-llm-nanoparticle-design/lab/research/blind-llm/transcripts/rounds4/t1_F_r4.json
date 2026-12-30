@@ -1,0 +1,40 @@
+Reasoning note (round 4)
+New best: shield (0, 21 M3) + subsurface 15, 16, 23, 25 M3 + whole deep core M1, obj 0.6755, M0 0.667, strain -1.56 %. Its weakest pair is 22-15 at +0.065.
+What controls dE:
+(a) Local crowding. A surface atom with two M3 subsurface neighbours is weaker:
+- 4-1 is >= +0.45 with 1 alone but -0.105 once 5 is also M3.
+- 22-15 drops from +0.25 to -0.02 once 23 is also M3 (with only 19 as M1).
+- Crowding at low-CN atoms (28, 29) is tolerated, but CN8/CN9 atoms (4, 22) are not.
+(b) Global relief. A full deep M1 core lifted every pair compared with deep M3 or 19-only M1: 22-15 went from -0.02 to +0.065, and the 23/25 pairs from +0.02/0.03 to above +0.11. A larger deep metal seems to oppose M3 segregation. M4 is the most expansive deep metal, so it may lift dE further; the subsurface M3 should keep the strain in the window.
+Designs:
+1. Best + 1 (2 atoms). Only 4-1 is added and 4 stays singly crowded, so this is the safe step (0.660).
+2. Best with deep M4 instead of M1. This tests the global-relief hypothesis directly, plus the strain shift.
+3. Best + 12 (11-12 and 17-12, both single-neighbour CN9; 0.636).
+4. Rearrangement {5, 9, 16, 23, 25} with deep M1 (0.635). 15 is dropped, so 22 and 14 become singly crowded. The only double-crowded atoms are 8 (CN8), 28 and 29.
+5. Best + 1 + 9 with deep M4 (0.629).
+6. Best + 1 + 9 with deep M1 (0.629). Designs 5 and 6 are a paired comparison of the deep metal.
+A's contract: subsurface orbits as separate groups so it can learn crowding, M0/M3 only (18 stays M0), deep metal free among M1/M4/M3/M2, pt_frac_max 0.66 so A must beat the current best.
+
+```json
+{"designs": [
+ {"name": "dM1_15_16_23_25_plus1", "orbits": {"0": "M3", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M0", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M1", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "dM4_15_16_23_25", "orbits": {"0": "M3", "1": "M0", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M0", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M4", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "dM1_15_16_23_25_plus12", "orbits": {"0": "M3", "1": "M0", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M0", "10": "M1", "11": "M0", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M1", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "dM1_5_9_16_23_25", "orbits": {"0": "M3", "1": "M0", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M0", "16": "M3", "17": "M0", "18": "M0", "19": "M1", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "dM4_1_9_15_16_23_25", "orbits": {"0": "M3", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M4", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "dM1_1_9_15_16_23_25", "orbits": {"0": "M3", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M1", "20": "M0", "21": "M3", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[2, 3, 6, 7, 10, 13], [19], [15], [16], [23], [25], [1], [5], [9], [12], [18], [0, 21], [4, 8, 11, 14, 17, 20, 22, 24, 26, 27, 28, 29]],
+  "allowed": {
+   "0": ["M3", "M2", "M1"], "21": ["M3", "M2", "M1"],
+   "4": ["M0"], "8": ["M0"], "11": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M3"], "5": ["M0", "M3"], "9": ["M0", "M3"], "12": ["M0", "M3"], "15": ["M0", "M3"], "16": ["M0", "M3"], "23": ["M0", "M3"], "25": ["M0", "M3"],
+   "18": ["M0"],
+   "2": ["M1", "M4", "M3", "M2"], "3": ["M1", "M4", "M3", "M2"], "6": ["M1", "M4", "M3", "M2"], "7": ["M1", "M4", "M3", "M2"], "10": ["M1", "M4", "M3", "M2"], "13": ["M1", "M4", "M3", "M2"], "19": ["M1", "M4", "M3", "M2"]
+  },
+  "pt_frac_max": 0.66,
+  "interactions": [[0, 2], [0, 8], [2, 4], [2, 8], [7, 8], [0, 9], [6, 7]]
+ }
+}
+```

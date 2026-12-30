@@ -1,0 +1,49 @@
+Reasoning note (round 4)
+
+Where we stand:
+- The best design is base_plus18M3_deepM1 (obj 0.590, M0 fraction 0.582, strain -1.60 %, min dE +0.066). It has M4 on surface orbits 0 and 27, M3 on subsurface orbits 1, 9, 15, 18, 23 and 25, and M1 across the whole deep layer.
+- The remaining M0 subsurface orbits are 5 and 12 (10 atoms each) and 16 (5 atoms).
+- The weak pairs are 11-5, 11-12, 4-5, 8-5 and 17-12 (about -0.03 to -0.07), and 21-16.
+
+Lessons:
+(a) A deep M1 layer is the most stabilising; deep M3 hurts (A's regression agrees).
+(b) M3 next to M3 in the subsurface destabilises. Orbit 18 passes when 12 is M0 but fails at -0.031 when 12 is M3, which fits the idea that M3 needs to be diluted.
+(c) A non-M0 surface orbit removes its pairs from the test. The 10-atom surface slot need not be 27: orbit 27's pair with 23 is robust anyway.
+
+So in this round I move the 10-atom surface slot:
+- to orbit 21, which removes the only pair on 16 (21-16), or
+- to orbit 11, which removes 11-5 and 11-12, the two worst pairs.
+
+Designs (all keep deep M1 and surface 0 as M4):
+1. Surface 0 and 21 M4, plus 16 as M3: orbit 16 is then untested. M0 fraction 0.566, predicted strain about -1.75 %.
+2. Surface 0 and 11 M4, plus 12 as M3: only 17-12 is tested for orbit 12. M0 fraction 0.550, predicted strain about -1.9 %.
+3. Surface 0 and 11 M4, plus 5 as M3 (12 stays M0, so 5 has no M3 neighbour in the subsurface): 4-5 and 8-5 are tested. M0 fraction 0.550.
+4. Surface 0 and 11 M4, plus 5 and 12 as M3: the aggressive version. M0 fraction 0.519, predicted strain about -2.2 %.
+5. Surface 0 and 27 M4, plus 16 as M3: tests 21-16 directly with deep M1. M0 fraction 0.566.
+6. Surface 0 and 11 M4, plus 12 and 16 as M3: the combination, with 21-16 tested. M0 fraction 0.535, predicted strain about -2.05 %.
+
+Contract: A gets separate groups for the movable surface slots (0, 11, 21, and 20+27) and for each candidate subsurface orbit (5, 12, 16, 18). pt_frac_max is 0.60 so that A works below the current best. The interactions pair each surface slot with the subsurface orbit it protects, plus the deep-layer terms.
+
+```json
+{"designs": [
+ {"name": "best_s0_21M4_plus16M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M4", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "best_s0_11M4_plus12M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M4", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "best_s0_11M4_plus5M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M4", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "best_s0_11M4_plus5_12M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M4", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "best_s0_27M4_plus16M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "best_s0_11M4_plus12_16M3", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M4", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[0], [20, 27], [11], [21], [4, 8, 14, 17, 22, 24, 26, 28, 29], [5], [12], [16], [18], [1, 9, 15], [23, 25], [2, 3, 6, 7], [10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M4", "M3"], "20": ["M0", "M4"], "27": ["M0", "M4"], "11": ["M0", "M4"], "21": ["M0", "M4"],
+   "4": ["M0"], "8": ["M0"], "14": ["M0"], "17": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M3"], "9": ["M3"], "15": ["M3"], "23": ["M3"], "25": ["M3"], "18": ["M0", "M3"],
+   "5": ["M0", "M3"], "12": ["M0", "M3"], "16": ["M0", "M3"],
+   "2": ["M1", "M3", "M4"], "3": ["M1", "M3", "M4"], "6": ["M1", "M3"], "7": ["M1", "M3", "M4"], "10": ["M1", "M3"], "13": ["M1", "M3"], "19": ["M1", "M3", "M4"]
+  },
+  "pt_frac_max": 0.60,
+  "interactions": [[2, 5], [2, 6], [3, 7], [6, 8], [5, 9], [6, 11], [8, 12], [7, 12], [5, 11]]
+ }
+}
+```

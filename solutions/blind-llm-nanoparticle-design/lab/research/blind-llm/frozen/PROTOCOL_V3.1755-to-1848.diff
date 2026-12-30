@@ -1,0 +1,15 @@
+--- PROTOCOL_V3.fixed-1755UTC.md	2026-12-30 16:41:44.347090562 -0700
++++ PROTOCOL_V3.fixed-1848UTC.md	2026-12-30 16:41:44.348443917 -0700
+@@ -38,3 +38,12 @@
+ ## Secondary (after the runs)
+ CHGNet (strain + the 3 weakest EMT pairs) for the best design of every v3 run and for the best design of the best 3
+ A-surrogate seeds on Dh; pass rate per arm. Descriptive only.
++
++## Addendum (2026-12-30, after the analysis of t1-t5, before any t6-t10 run): replication v3b
++Reason: v3 gave NO-GO on H1 and H2 with a positive but small mean gain (+0.012, 4/5); v3b estimates the effect size.
++- Triples t6..t10, protocol identical to t1..t5 (same briefs, arms, schedule, compact feedback, evaluator).
++- Label permutations (numpy default_rng(20261231)): t6 M1=Pd M2=Cu M3=Au M4=Ni | t7 M1=Ni M2=Au M3=Cu M4=Pd |
++  t8 M1=Ni M2=Pd M3=Au M4=Cu | t9 M1=Au M2=Cu M3=Ni M4=Pd | t10 M1=Au M2=Cu M3=Pd M4=Ni
++- Decision rules: (a) v3b alone, the same rules as above (mean >= 0.02 and >= 4 of 5); (b) pooled t1..t10, fixed now:
++  GO if mean gain >= 0.02 AND gain > 0 in >= 8 of 10 triples (one-sided sign test p = 0.055). Reported in addition:
++  pooled mean, paired bootstrap 90 % interval, Wilcoxon signed-rank p. The v3 verdicts above stand as they are.

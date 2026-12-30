@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+s1d2_12_16_M0: obj 1.6945 | M0 fraction 0.588 | surface M0 1.00 | strain -1.99% | feasible False | tested pairs 24, failed 5 | min dE -0.019 | weakest {'21-15': -0.019, '17-18': -0.017, '11-5': -0.016}
+s1d2_surf11_0_M2: obj 2.4215 | M0 fraction 0.503 | surface M0 0.93 | strain -2.26% | feasible False | tested pairs 24, failed 10 | min dE -0.092 | weakest {'17-12': -0.092, '8-5': -0.091, '4-5': -0.070}
+s1d2_surf21_0_M2_12M0: obj 1.7876 | M0 fraction 0.535 | surface M0 0.93 | strain -2.01% | feasible False | tested pairs 21, failed 4 | min dE -0.029 | weakest {'11-5': -0.029, '17-18': -0.015, '17-9': 0.014}
+s3d2: obj 2.4394 | M0 fraction 0.541 | surface M0 1.00 | strain -1.81% | feasible False | tested pairs 27, failed 17 | min dE -0.094 | weakest {'8-9': -0.094, '8-5': -0.087, '4-5': -0.085}
+s1d0: obj 1.4108 | M0 fraction 0.695 | surface M0 1.00 | strain -2.70% | feasible False | tested pairs 27, failed 6 | min dE +0.009 | weakest {'11-5': 0.009, '17-9': 0.018, '17-18': 0.043}
+s1d4: obj 2.8119 | M0 fraction 0.541 | surface M0 1.00 | strain -2.74% | feasible False | tested pairs 27, failed 16 | min dE -0.131 | weakest {'17-18': -0.131, '11-5': -0.127, '11-12': -0.123}
+s1d2_5_12_M0: obj 1.6612 | M0 fraction 0.604 | surface M0 1.00 | strain -1.81% | feasible False | tested pairs 22, failed 2 | min dE -0.016 | weakest {'21-16': -0.016, '17-18': 0.043, '17-9': 0.080}
+s3d2_12_16_M0: obj 1.9791 | M0 fraction 0.588 | surface M0 1.00 | strain -1.59% | feasible False | tested pairs 24, failed 14 | min dE -0.048 | weakest {'17-18': -0.048, '0-1': -0.047, '11-5': -0.019}
+s1d2_12_16_18_M0_surf21_0_M2: obj 1.4113 | M0 fraction 0.613 | surface M0 0.93 | strain -1.40% | feasible False | tested pairs 18, failed 1 | min dE +0.009 | weakest {'11-5': 0.009, '4-1': 0.065, '4-5': 0.098}
+s1d2_12_16_18_M4: obj 2.8058 | M0 fraction 0.541 | surface M0 1.00 | strain -1.63% | feasible False | tested pairs 27, failed 9 | min dE -0.131 | weakest {'17-18': -0.131, '24-18': -0.113, '17-12': -0.098}
+
+Next: round 3 of 5. Propose 10 designs.

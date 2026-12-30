@@ -1,0 +1,10 @@
+dM2_sM1_v7M1: obj 0.4884 | M0 fraction 0.485 | surface M0 0.93 | strain -1.85% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.234, '8-5': 0.151, '9-5': 0.11, '10-5': 0.184, '10-6': 0.096}
+dM2_sM1_v7M2: obj 0.4900 | M0 fraction 0.485 | surface M0 0.93 | strain -1.77% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.247, '8-5': 0.105, '9-5': 0.106, '10-5': 0.177, '10-6': 0.094}
+dM2_sM1_v7M3: obj 0.4892 | M0 fraction 0.485 | surface M0 0.93 | strain -1.81% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.25, '8-5': 0.169, '9-5': 0.113, '10-5': 0.186, '10-6': 0.098}
+dM2_sM1_v7M4: obj 0.4888 | M0 fraction 0.485 | surface M0 0.93 | strain -1.83% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.231, '8-5': 0.113, '9-5': 0.112, '10-5': 0.184, '10-6': 0.096}
+dM2_sM3_v7M3: obj 0.4949 | M0 fraction 0.485 | surface M0 0.93 | strain -2.47% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.48, '8-5': 0.368, '9-5': 0.314, '10-5': 0.349, '10-6': 0.219}
+dM2_sM3_v7M1: obj 0.4953 | M0 fraction 0.485 | surface M0 0.93 | strain -2.49% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.463, '8-5': 0.356, '9-5': 0.317, '10-5': 0.344, '10-6': 0.22}
+dM2_s4M3_s56M1_v7M3: obj 0.4875 | M0 fraction 0.485 | surface M0 0.93 | strain -1.90% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.485, '8-5': 0.17, '9-5': 0.1, '10-5': 0.174, '10-6': 0.093}
+dM2_s45M1_s6M3_v7M1: obj 0.4858 | M0 fraction 0.485 | surface M0 0.93 | strain -1.98% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.242, '8-5': 0.151, '9-5': 0.103, '10-5': 0.197, '10-6': 0.217}
+c0M1_dM2_sM1_v7M1: obj 0.4867 | M0 fraction 0.485 | surface M0 0.93 | strain -1.94% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.223, '8-5': 0.15, '9-5': 0.109, '10-5': 0.182, '10-6': 0.098}
+o1M4_dM2_sM1_v7M1: obj 0.4889 | M0 fraction 0.485 | surface M0 0.93 | strain -2.17% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.213, '8-5': 0.139, '9-5': 0.096, '10-5': 0.163, '10-6': 0.091}

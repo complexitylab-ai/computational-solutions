@@ -1,0 +1,11 @@
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+CHGNet will run on cpu
+/usr/local/lib/python3.13/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)
+strain CHGNet -0.014544794855643528
+22-18 0.143310546875
+17-18 0.174560546875
+8-5 0.0572509765625
+{"shape": "Dh", "x": [1, 1, 4, 4, 0, 1, 4, 4, 0, 1, 4, 1, 0, 4, 0, 0, 0, 0, 1, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0], "strain_chgnet": -0.014544794855643528, "t_relax": 232.1695041656494, "dE_chgnet": {"22-18": 0.143310546875, "17-18": 0.174560546875, "8-5": 0.0572509765625}, "time_s": 671.5931112766266}

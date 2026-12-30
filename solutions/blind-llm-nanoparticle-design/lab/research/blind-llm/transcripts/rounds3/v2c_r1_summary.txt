@@ -1,0 +1,15 @@
+
+=== Summary from partner algorithm A (all history) ===
+Track 1, best feasible designs:
+  none yet
+Track 2, low-M0 near-misses (infeasible, M0 fraction below 1.010), closest to passing:
+  sub_M3_deep_M2: obj 2.1986, M0 0.541, strain -2.29%, 12 failing, weakest {'11-12': -0.07, '17-12': -0.043, '11-5': -0.04, '17-18': -0.024, '4-5': -0.024} | non-M0 {'1': 'M3', '2': 'M2', '3': 'M2', '5': 'M3', '6': 'M2', '7': 'M2', '9': 'M3', '10': 'M2', '12': 'M3', '13': 'M2', '15': 'M3', '16': 'M3', '18': 'M3', '19': 'M2', '23': 'M3', '25': 'M3'}
+  sub_M1_deep_M2: obj 2.4394, M0 0.541, strain -1.81%, 17 failing, weakest {'8-9': -0.094, '8-5': -0.087, '4-5': -0.085, '11-12': -0.083, '14-9': -0.078} | non-M0 {'1': 'M1', '2': 'M2', '3': 'M2', '5': 'M1', '6': 'M2', '7': 'M2', '9': 'M1', '10': 'M2', '12': 'M1', '13': 'M2', '15': 'M1', '16': 'M1', '18': 'M1', '19': 'M2', '23': 'M1', '25': 'M1'}
+  sub_M3_deep_M4: obj 2.8119, M0 0.541, strain -2.74%, 16 failing, weakest {'17-18': -0.131, '11-5': -0.127, '11-12': -0.123, '17-9': -0.122, '17-12': -0.121} | non-M0 {'1': 'M3', '2': 'M4', '3': 'M4', '5': 'M3', '6': 'M4', '7': 'M4', '9': 'M3', '10': 'M4', '12': 'M3', '13': 'M4', '15': 'M3', '16': 'M3', '18': 'M3', '19': 'M4', '23': 'M3', '25': 'M3'}
+Regression on groups (g0=[0, 4, 8, 11, 14, 17, 20, 21, 22, 24, 26, 27, 28, 29]; g1=[1, 5, 9, 12, 15, 16, 18, 23, 25]; g2=[2, 3, 6, 7, 10, 13, 19]). Coefficient = change if the whole group is that metal instead of M0.
+  strain (%): g1:M2 +1.99, g1:M3 -1.41, g1:M1 -0.96, g2:M2 +0.69, g2:M3 -0.48, g2:M1 -0.43
+  largest strain-model misses (cross-validated): core_M2 actual +1.28% vs predicted +0.89%; core_M4 actual -0.79% vs predicted -1.16%; sub_M4_deep_M3 actual -1.70% vs predicted -1.33%
+  dE 0-1 (tested 10x, median -0.151 eV): g1:M3 +0.086, g1:M2 -0.063, g2:M2 +0.056
+  dE 8-9 (tested 10x, median -0.129 eV): g2:M2 +0.002, g2:M1 -0.002, g2:M3 -0.001
+  dE 14-9 (tested 10x, median -0.127 eV): g2:M2 +0.002, g2:M1 -0.002, g2:M3 -0.001
+  dE 8-5 (tested 10x, median -0.120 eV): g2:M2 +0.002, g2:M3 -0.002, g2:M1 -0.002

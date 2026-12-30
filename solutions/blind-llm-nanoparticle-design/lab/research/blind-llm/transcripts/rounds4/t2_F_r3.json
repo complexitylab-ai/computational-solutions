@@ -1,0 +1,46 @@
+Reasoning note (round 3)
+
+What round 2 showed:
+1. Best feasible so far: obj 0.806 (test-free design, M0 0.792). A only re-tuned the deep metal inside that template, which gains essentially nothing. The real gain has to come from a lower M0 fraction.
+2. Near-miss s1_d2_noHiCNsub (M0 0.651, strain -2.15 %): only 3 of 21 pairs fail, and only just (11-5 -0.043, 4-1 -0.016, 4-5 +0.040). Its subsurface is M1 on orbits 1, 5, 9, 15, 23 and 25; orbits 12, 16 and 18 are M0; deep is M2. That confirms the round-2 hypothesis: subsurface M1 fails under high-CN surface sites, so it is viable on the other subsurface orbits. All three remaining failures sit on subsurface orbits 1 and 5.
+3. Deep M4 stabilises subsurface M1 better than deep M2. With the full M1 subsurface, deep M4 gave min dE -0.070 and 12 failures; deep M2 gave -0.131 and 16 failures. The regression agrees: g5:M4 is +0.08 on 11-12, +0.05 on 0-1 and +0.03 on 8-5.
+4. Blocking surface orbits with M2 did not help; surface M2 seems to destabilise the neighbouring pairs. Surface M1 caused no problem in the test-free designs.
+5. M3 in the subsurface is poor with deep M2. Drop it.
+
+Round-3 plan: turn the near-miss into a feasible design at M0 about 0.60-0.69. Feasible there scores about 0.6-0.7, versus 0.806 now.
+- D1 s1x_d4: near-miss subsurface, deep switched to M4. Predicted strain about -1.7 %. This tests whether deep M4 lifts the three marginal pairs.
+- D2 s1x_no1_5_d2: drop M1 from orbits 1 and 5. That removes every failing pair; the remaining pairs had margin. M0 0.689. Safest candidate.
+- D3 s1x_no1_5_d4: same as D2 with deep M4. Compares the deep metal.
+- D4 s1x_d4_blk0_4: D1 plus surface 0 and 4 as M1, which blocks 0-1, 4-1 and 4-5. M0 0.613.
+- D5 s1x_d4_blk0_11: D1 plus surface 0 and 11 as M1, which blocks 0-1, 11-5 and 11-12. M0 0.613.
+- D6 s1x_d4_s16_blk0_21: D1 plus subsurface 16 as M1. Orbit 16 touches only surface orbit 21, so with 21 and 0 as M1 it is untested. This also removes 21-15 and 21-23. M0 0.597.
+
+Contract for A: stay in this low-M0 region (pt_frac_max 0.70).
+- Groups split the subsurface into the problem orbits [1, 5], the safe orbits [9, 15, 23, 25] and the high-CN orbits [12, 16, 18].
+- Subsurface may be M0 or M1 only; 12 and 18 stay M0.
+- Deep may be M1, M2 or M4.
+- Surface blockers 0, 4, 11 and 21 may be M0 or M1; all other surface orbits stay M0.
+
+```json
+{"designs": [
+ {"name": "s1x_d4", "orbits": {"0":"M0","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "s1x_no1_5_d2", "orbits": {"0":"M0","1":"M0","2":"M2","3":"M2","4":"M0","5":"M0","6":"M2","7":"M2","8":"M0","9":"M1","10":"M2","11":"M0","12":"M0","13":"M2","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M2","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "s1x_no1_5_d4", "orbits": {"0":"M0","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "s1x_d4_blk0_4", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M1","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "s1x_d4_blk0_11", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M1","12":"M0","13":"M4","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "s1x_d4_s16_blk0_21", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M4","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}}
+],
+ "contract": {
+  "groups": [[0, 20, 26, 27, 28], [4, 8, 14, 29], [11, 17, 21, 22, 24], [1, 5], [9, 15, 23, 25], [12, 16, 18], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M1"], "4": ["M0", "M1"], "11": ["M0", "M1"], "21": ["M0", "M1"],
+   "8": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M1"], "5": ["M0", "M1"], "9": ["M0", "M1"], "15": ["M0", "M1"], "23": ["M0", "M1"], "25": ["M0", "M1"], "16": ["M0", "M1"],
+   "12": ["M0"], "18": ["M0"],
+   "2": ["M1", "M2", "M4"], "3": ["M1", "M2", "M4"], "6": ["M1", "M2", "M4"], "7": ["M1", "M2", "M4"], "10": ["M1", "M2", "M4"], "13": ["M1", "M2", "M4"], "19": ["M1", "M2", "M4"]
+  },
+  "pt_frac_max": 0.70,
+  "interactions": [[3, 6], [4, 6], [1, 3], [2, 3]]
+ }
+}
+```

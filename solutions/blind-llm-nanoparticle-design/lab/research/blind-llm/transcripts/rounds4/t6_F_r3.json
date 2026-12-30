@@ -1,0 +1,47 @@
+Reasoning note (round 3)
+
+What round 2 shows:
+- A found the key region: a partial subsurface. Orbits 1, 5, 9, 12 and 15 stay M0; M4 goes on 16, 18 and 25 and M2 on 23; the deep layer is mostly M3; surface 0 is M4 and surface 21 is M2. All 11 tested pairs pass, with min dE between +0.08 and +0.19. Having M0 next to the non-M0 subsurface stabilises it, and the weak top region (pairs 4-5, 8-5, 8-9, 11-12, 17-12) is simply not tested.
+- What limits these designs now is strain. A_r2_4 reaches -1.24 % and the A_r2_2/3 designs reach about -1.0 %. The deep M3 anchor expands the particle.
+- Sub M4 over deep M3 is the strongest full-core combination (12 failures, min -0.07, all in the top region). Sub M2 over deep M1 does not work. M1 in the subsurface never works.
+- The safe design is feasible (0.813). The current best is A_r2_4 at 0.672.
+
+Plan:
+- Deep orbits 2, 3, 6 and 7 touch only the top subsurface orbits (1, 5, 9, 12), which are M0 and therefore untested. So they can carry compressive M4 at no stability cost. Keep the anchors under the active subsurface (deep 10, 13 and 19) as M3.
+- Expected effect per atom: M3 to M4 is about -0.03 %, M0 to M4 about -0.023 %.
+- Then add more subsurface M4/M2 (orbits 15, 12, 9) to lower the M0 fraction toward 0.54-0.60.
+
+Designs:
+1. r3_deepTopM4: A_r2_4 with deep 2, 3, 6, 7 set to M4. Predicted strain about -1.8 %, M0 0.635.
+2. r3_deepTopM4_s15M4: design 1 plus subsurface 15 as M4 (anchored by deep 10 M3). Predicted strain about -2.0 %, M0 0.604.
+3. r3_s15M4_s23M4_d13M3: design 2 with 23 as M4 and deep 13 as M3 (stronger anchor). Tests M2 versus M4 on 23.
+4. r3_s12M2: design 2 plus subsurface 12 as M2, with deep 6 and 13 as M3 anchors (11-12 was about 0 with M2 in round 2). M0 0.572.
+5. r3_s9_12M2: design 4 plus subsurface 9 as M2, with deep 10 as M3 (exploratory). M0 0.541.
+6. r3_hedge: design 2 but deep 2 and 6 stay M3 (only 3 and 7 go to M4). This is a safer strain/stability hedge. M0 0.604, strain about -1.65 %.
+
+Contract for A: precise tuning near these designs. The subsurface top may take M2/M4/M0, and the deep layer M3/M4/M1/M0.
+
+```json
+{"designs": [
+ {"name": "r3_deepTopM4", "orbits": {"0":"M4","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M1","14":"M0","15":"M0","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M2","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "r3_deepTopM4_s15M4", "orbits": {"0":"M4","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M2","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "r3_s15M4_s23M4_d13M3", "orbits": {"0":"M4","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M3","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "r3_s12M2", "orbits": {"0":"M4","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M3","7":"M4","8":"M0","9":"M0","10":"M3","11":"M0","12":"M2","13":"M3","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M2","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "r3_s9_12M2", "orbits": {"0":"M4","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M3","7":"M4","8":"M0","9":"M2","10":"M3","11":"M0","12":"M2","13":"M3","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M2","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "r3_hedge", "orbits": {"0":"M4","1":"M0","2":"M3","3":"M4","4":"M0","5":"M0","6":"M3","7":"M4","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M3","20":"M0","21":"M2","22":"M0","23":"M2","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}}
+],
+ "contract": {
+  "groups": [[1, 5, 9, 12], [15, 16], [18, 23, 25], [2, 3, 6, 7], [10, 13, 19], [0, 4, 8, 11], [14, 17, 20, 21, 22, 24, 26, 27, 28, 29]],
+  "allowed": {
+   "1": ["M0", "M2", "M4"], "5": ["M0", "M2", "M4"], "9": ["M0", "M2", "M4"], "12": ["M0", "M2", "M4"],
+   "15": ["M0", "M2", "M4"], "16": ["M0", "M2", "M4"], "18": ["M0", "M2", "M4"], "23": ["M0", "M2", "M4"], "25": ["M0", "M2", "M4"],
+   "2": ["M3", "M4", "M1", "M0"], "3": ["M3", "M4", "M1", "M0"], "6": ["M3", "M4", "M1", "M0"], "7": ["M3", "M4", "M1", "M0"],
+   "10": ["M3", "M1", "M4", "M0"], "13": ["M3", "M1", "M4", "M0"], "19": ["M3", "M1", "M4", "M0"],
+   "0": ["M4", "M2", "M0"], "21": ["M2", "M4", "M0"],
+   "4": ["M0"], "8": ["M0"], "11": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"]
+  },
+  "pt_frac_max": 0.645,
+  "interactions": [[0, 3], [1, 4], [2, 4], [0, 1], [1, 2]]
+ }
+}
+```

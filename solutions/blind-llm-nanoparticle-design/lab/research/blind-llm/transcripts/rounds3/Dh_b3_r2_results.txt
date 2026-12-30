@@ -1,0 +1,10 @@
+R2_surf11_0_M3: obj 2.1015 | M0 fraction 0.503 | surface M0 0.93 | strain -2.41% | feasible False | tested pairs 24, failed 6 | min dE -0.060 | weakest {'17-12': -0.060, '8-5': -0.055, '21-16': -0.030}
+R2_sub12_M2: obj 2.7322 | M0 fraction 0.541 | surface M0 1.00 | strain -2.01% | feasible False | tested pairs 27, failed 7 | min dE -0.123 | weakest {'17-12': -0.123, '11-12': -0.116, '21-16': -0.012}
+R2_sub12_5_M2: obj 3.5509 | M0 fraction 0.541 | surface M0 1.00 | strain -1.60% | feasible False | tested pairs 27, failed 7 | min dE -0.205 | weakest {'11-12': -0.205, '11-5': -0.121, '8-5': -0.081}
+R2_sub12_18_M2: obj 3.3969 | M0 fraction 0.541 | surface M0 1.00 | strain -1.40% | feasible False | tested pairs 27, failed 7 | min dE -0.190 | weakest {'17-18': -0.190, '24-18': -0.186, '17-12': -0.147}
+R2_sub12_M1: obj 2.8354 | M0 fraction 0.541 | surface M0 1.00 | strain -2.24% | feasible False | tested pairs 27, failed 12 | min dE -0.134 | weakest {'11-12': -0.134, '17-12': -0.119, '11-5': -0.032}
+R2_sub12_M4: obj 2.6229 | M0 fraction 0.541 | surface M0 1.00 | strain -2.13% | feasible False | tested pairs 27, failed 10 | min dE -0.112 | weakest {'17-12': -0.112, '11-12': -0.110, '11-5': -0.024}
+R2_surf11_0_M3_sub12_M2: obj 3.1498 | M0 fraction 0.503 | surface M0 0.93 | strain -2.21% | feasible False | tested pairs 24, failed 2 | min dE -0.165 | weakest {'17-12': -0.165, '21-16': -0.024, '22-18': 0.081}
+R2_surf11_0_M2: obj 2.4215 | M0 fraction 0.503 | surface M0 0.93 | strain -2.26% | feasible False | tested pairs 24, failed 10 | min dE -0.092 | weakest {'17-12': -0.092, '8-5': -0.091, '4-5': -0.070}
+R2_surf11_0_M3_sub12_5_M2: obj 2.7849 | M0 fraction 0.503 | surface M0 0.93 | strain -1.93% | feasible False | tested pairs 24, failed 4 | min dE -0.128 | weakest {'8-5': -0.128, '17-12': -0.094, '4-5': -0.080}
+R2_sub12_5_M0: obj 1.6612 | M0 fraction 0.604 | surface M0 1.00 | strain -1.81% | feasible False | tested pairs 22, failed 2 | min dE -0.016 | weakest {'21-16': -0.016, '17-18': 0.043, '17-9': 0.080}

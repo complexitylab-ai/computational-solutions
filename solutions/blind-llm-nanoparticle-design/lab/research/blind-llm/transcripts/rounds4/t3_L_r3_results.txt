@@ -1,0 +1,13 @@
+Round 3 results (30 of 50 evaluations used):
+A_16M0: obj 1.7056 | M0 fraction 0.557 | surface M0 0.94 | strain -2.17% | feasible False | tested pairs 23, failed 1 | min dE -0.021 | weakest {'21-15': -0.021, '17-18': 0.053, '22-18': 0.092}
+A_16M2: obj 1.7660 | M0 fraction 0.541 | surface M0 0.94 | strain -2.08% | feasible False | tested pairs 24, failed 3 | min dE -0.027 | weakest {'21-16': -0.027, '21-15': -0.015, '17-18': 0.047}
+A_16M0_0M1: obj 1.6884 | M0 fraction 0.550 | surface M0 0.93 | strain -2.13% | feasible False | tested pairs 22, failed 1 | min dE -0.019 | weakest {'21-15': -0.019, '17-18': 0.056, '22-18': 0.097}
+A_16M0_12M1: obj 2.0767 | M0 fraction 0.525 | surface M0 0.94 | strain -2.30% | feasible False | tested pairs 24, failed 6 | min dE -0.058 | weakest {'17-12': -0.058, '8-5': -0.051, '4-5': -0.039}
+A_16M0_11M2: obj 1.7467 | M0 fraction 0.557 | surface M0 0.94 | strain -2.06% | feasible False | tested pairs 23, failed 6 | min dE -0.025 | weakest {'21-15': -0.025, '17-18': -0.020, '4-5': 0.005}
+A_16M0_11M4: obj 1.7259 | M0 fraction 0.557 | surface M0 0.94 | strain -2.12% | feasible False | tested pairs 23, failed 4 | min dE -0.023 | weakest {'21-15': -0.023, '17-18': 0.001, '4-5': 0.042}
+A_16M0_11M3: obj 1.6953 | M0 fraction 0.557 | surface M0 0.94 | strain -2.16% | feasible False | tested pairs 23, failed 2 | min dE -0.020 | weakest {'21-15': -0.020, '17-18': 0.048, '22-18': 0.082}
+A_16M0_12M2: obj 3.0824 | M0 fraction 0.525 | surface M0 0.94 | strain -2.10% | feasible False | tested pairs 24, failed 2 | min dE -0.158 | weakest {'17-12': -0.158, '21-15': -0.004, '22-18': 0.068}
+A_16M2_0M1: obj 1.7713 | M0 fraction 0.535 | surface M0 0.93 | strain -2.05% | feasible False | tested pairs 23, failed 3 | min dE -0.027 | weakest {'21-16': -0.027, '21-15': -0.017, '17-18': 0.048}
+A_16M0_0M1_12M1: obj 2.0668 | M0 fraction 0.519 | surface M0 0.93 | strain -2.27% | feasible False | tested pairs 23, failed 6 | min dE -0.057 | weakest {'17-12': -0.057, '8-5': -0.042, '21-15': -0.005}
+
+Next: round 4 of 5. Propose 10 designs.

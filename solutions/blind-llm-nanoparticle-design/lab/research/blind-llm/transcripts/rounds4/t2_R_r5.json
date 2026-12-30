@@ -1,0 +1,27 @@
+Reasoning note (round 5, final)
+
+1. Three feasible designs so far. The best is best_plus12M0 with obj 0.6165 (M0 0.604, strain -1.36 %). Its weakest pair is 17-18 at +0.097, so it has about 0.05 eV of margin. The recipe is: deep layer all M4; M1 in the subsurface; M0 at subsurface 1, 5, 9 (under the edges) and 12 (under the terraces); M2 on surface orbits 0 and 21, which makes the 21-x and 0-1 pairs untested.
+2. Remaining room to improve: the surface non-M0 budget is used up (12 of about 17 atoms; a further 10-atom orbit does not fit). The only M0 left to remove is the subsurface patches at 1, 5, 9 (22 atoms). Each change to M1 also makes the strain more compressive, which moves it toward the -2 % target and lowers the strain penalty too.
+3. Risk estimates. In the all-M1 subsurface over deep M4 design, the 9-pairs (8-9, 14-9, 17-9) were not among the five weakest, so they were above -0.024 eV. The patches since then raised the weak pairs by about +0.1 eV, so 9 to M1 has a fair chance. Orbit 1 is only 2 atoms; with M2 on surface 0, only 4-1 becomes tested, so this is a small, fairly safe gain. Orbit 5 is the riskiest, because 11-5 and 4-5 were among the weakest before.
+4. Final round: a ladder of designs from the best feasible design, switching 1, 9, 5 and their combinations to M1. The M0 fractions are 0.597, 0.572 (two designs), 0.566, 0.541 and 0.535. A gets a contract around this recipe with pt_frac_max 0.60, so it can only propose improvements.
+
+```json
+{"designs": [
+ {"name": "best12M0_1M1", "orbits": {"0":"M2","1":"M1","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M0","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "best12M0_9M1", "orbits": {"0":"M2","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "best12M0_5M1", "orbits": {"0":"M2","1":"M0","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M0","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "best12M0_1_9M1", "orbits": {"0":"M2","1":"M1","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "best12M0_5_9M1", "orbits": {"0":"M2","1":"M0","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "best12M0_1_5_9M1", "orbits": {"0":"M2","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}}
+],
+ "contract": {
+  "groups": [[0], [21], [1], [5], [9], [12], [18], [16], [15, 23, 25], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {"0":["M0","M2","M4"],"21":["M0","M2","M4"],
+   "4":["M0"],"8":["M0"],"11":["M0"],"14":["M0"],"17":["M0"],"20":["M0"],"22":["M0"],"24":["M0"],"26":["M0"],"27":["M0"],"28":["M0"],"29":["M0"],
+   "1":["M0","M1"],"5":["M0","M1"],"9":["M0","M1"],"12":["M0","M1"],"15":["M0","M1"],"16":["M0","M1"],"18":["M0","M1"],"23":["M0","M1"],"25":["M0","M1"],
+   "2":["M4"],"3":["M4"],"6":["M4"],"7":["M4"],"10":["M4"],"13":["M4"],"19":["M4"]},
+  "pt_frac_max": 0.60,
+  "interactions": [[4, 6], [3, 5], [4, 5], [5, 6]]
+ }
+}
+```

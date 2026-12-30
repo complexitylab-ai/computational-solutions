@@ -1,0 +1,10 @@
+core_M1_full: obj 5.7968 | M0 fraction 0.524 | surface M0 1.00 | strain -4.32% | feasible False | dE per pair (surface-subsurface orbit): {'7-4': -0.139, '8-4': -0.107, '8-5': -0.247, '9-5': -0.264, '10-5': -0.232, '10-6': -0.298}
+core_M2_full: obj 59.4980 | M0 fraction 0.524 | surface M0 1.00 | strain +1.86% | feasible False | dE per pair (surface-subsurface orbit): {'7-4': -0.237, '8-4': -0.289, '8-5': -0.178, '9-5': -3.617, '10-5': -5.514, '10-6': -4.66}
+core_M3_full: obj 7.1255 | M0 fraction 0.524 | surface M0 1.00 | strain -5.15% | feasible False | dE per pair (surface-subsurface orbit): {'7-4': -0.02, '8-4': -0.15, '8-5': -0.241, '9-5': -0.266, '10-5': -0.302, '10-6': -0.347}
+core_M4_full: obj 3.1063 | M0 fraction 0.524 | surface M0 1.00 | strain -1.16% | feasible False | dE per pair (surface-subsurface orbit): {'7-4': -0.161, '8-4': -0.1, '8-5': -0.09, '9-5': -0.112, '10-5': -0.081, '10-6': -0.069}
+deep_M1_subM0: obj 0.8263 | M0 fraction 0.822 | surface M0 1.00 | strain -1.78% | feasible True | dE per pair (surface-subsurface orbit): {}
+deep_M2_subM0: obj 2.8385 | M0 fraction 0.822 | surface M0 1.00 | strain +0.84% | feasible False | dE per pair (surface-subsurface orbit): {}
+deep_M3_subM0: obj 0.8251 | M0 fraction 0.822 | surface M0 1.00 | strain -2.16% | feasible True | dE per pair (surface-subsurface orbit): {}
+deep_M4_subM0: obj 1.5159 | M0 fraction 0.822 | surface M0 1.00 | strain -0.48% | feasible False | dE per pair (surface-subsurface orbit): {}
+core_M2_vertex_M2: obj 61.5599 | M0 fraction 0.485 | surface M0 0.93 | strain +2.34% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.232, '8-5': -0.208, '9-5': -0.262, '10-5': -5.672, '10-6': -5.475}
+core_M4_vertex_M4: obj 2.8009 | M0 fraction 0.485 | surface M0 0.93 | strain -0.90% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.12, '8-5': -0.101, '9-5': -0.109, '10-5': -0.08, '10-6': -0.065}
