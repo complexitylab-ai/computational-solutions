@@ -1,0 +1,31 @@
+Reasoning note (round 5, final):
+- Best feasible design: r4f. Obj 0.5436, M0 0.541, strain -1.86%. Setup: surface 21+0 = M4; subsurface M4 except 1 and 12 = M0; deep all M2. Setting 1 = M0 lifted 11-5 from -0.020 to +0.126 and removed 4-1.
+- Only moves that cut M0 below 0.541 can still win. Changes that add even 2 atoms of M0 cannot pay off, because the strain penalty is already only 0.003. That leaves:
+  (i) r4c (12 = M4, 5 = M0, 1 = M4; M0 0.535) failed only 24-18 at +0.027 (needs +0.023). Making 12 M4 dropped 24-18 by about 0.09 compared with r3f. A_r4_1/A_r4_2 show that compressive (M4) neighbours around 18 hurt, and deep M2 helps. So I try M0-neutral metal swaps that add expansion or change chemistry without creating new tested pairs. 16 is untested because 21 is non-M0, and surface 0/21 are never tested. Designs: r5a = r4c + 16:M2; r5b = r4c + surface 21,0 -> M2; r5d = r4c + surface 21,0 -> M3; r5e = r4c + 16:M2 + surface 21,0 -> M2.
+  (ii) Long shot at 0.509: r5c = r4d + 1:M0 (5 and 12 both M4; the 1:M0 fix that worked for 11-5).
+  (iii) Low-risk polish of the incumbent: r5f = r4f + 16:M1, to move strain from -1.86% toward -2% (gain at most about 0.003).
+- Contract: pt_frac_max 0.540, so A can only propose designs that would beat r4f. Each orbit gets the M0-neutral metal choices around r4c/r4d, including 25 = M2 and deep M3, with the groups separated around 18.
+
+```json
+{"designs": [
+ {"name": "r5a_r4c_16M2", "orbits": {"0": "M4", "1": "M4", "2": "M2", "3": "M2", "4": "M0", "5": "M0", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M4", "13": "M2", "14": "M0", "15": "M4", "16": "M2", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M4", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "r5b_r4c_s21s0M2", "orbits": {"0": "M2", "1": "M4", "2": "M2", "3": "M2", "4": "M0", "5": "M0", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M4", "13": "M2", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M2", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "r5c_r4d_1M0", "orbits": {"0": "M4", "1": "M0", "2": "M2", "3": "M2", "4": "M0", "5": "M4", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M4", "13": "M2", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M4", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "r5d_r4c_s21s0M3", "orbits": {"0": "M3", "1": "M4", "2": "M2", "3": "M2", "4": "M0", "5": "M0", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M4", "13": "M2", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M3", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "r5e_r4c_16M2_s21s0M2", "orbits": {"0": "M2", "1": "M4", "2": "M2", "3": "M2", "4": "M0", "5": "M0", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M4", "13": "M2", "14": "M0", "15": "M4", "16": "M2", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M2", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "r5f_r4f_16M1", "orbits": {"0": "M4", "1": "M0", "2": "M2", "3": "M2", "4": "M0", "5": "M4", "6": "M2", "7": "M2", "8": "M0", "9": "M4", "10": "M2", "11": "M0", "12": "M0", "13": "M2", "14": "M0", "15": "M4", "16": "M1", "17": "M0", "18": "M4", "19": "M2", "20": "M0", "21": "M4", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[0, 21], [4, 8, 11, 14, 17, 20, 22, 24, 26, 27, 28, 29], [5], [12], [1], [16], [18], [9, 15, 23], [25], [6, 13], [2, 3, 7], [10, 19]],
+  "allowed": {
+   "0": ["M4", "M2", "M3", "M1"], "21": ["M4", "M2", "M3", "M1"],
+   "4": ["M0"], "8": ["M0"], "11": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"],
+   "5": ["M0", "M4"], "12": ["M4", "M0"], "1": ["M4", "M0"], "16": ["M4", "M2", "M1", "M3"], "18": ["M4"], "25": ["M4", "M2"],
+   "9": ["M4"], "15": ["M4"], "23": ["M4"],
+   "2": ["M2", "M3", "M4"], "3": ["M2", "M3", "M4"], "6": ["M2"], "7": ["M2", "M3", "M4"], "10": ["M2", "M3"], "13": ["M2"], "19": ["M2", "M3"]
+  },
+  "pt_frac_max": 0.540,
+  "interactions": [[3, 6], [3, 9], [6, 11], [2, 4], [3, 4]]
+ }
+}
+```

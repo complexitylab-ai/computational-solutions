@@ -1,0 +1,13 @@
+Round 5 results (50 of 50 evaluations used):
+A15_0M4: obj 0.5848 | M0 fraction 0.582 | surface M0 0.93 | strain -1.85% | feasible True | tested pairs 18, failed 0 | min dE +0.106 | weakest {'22-18': 0.106, '17-18': 0.136, '8-5': 0.147}
+A15_16M1: obj 2.0801 | M0 fraction 0.572 | surface M0 0.94 | strain -1.96% | feasible False | tested pairs 20, failed 1 | min dE -0.058 | weakest {'21-16': -0.058, '22-18': 0.108, '4-5': 0.117}
+A15_16M3: obj 1.5100 | M0 fraction 0.572 | surface M0 0.94 | strain -1.89% | feasible False | tested pairs 20, failed 1 | min dE -0.001 | weakest {'21-16': -0.001, '22-18': 0.103, '4-5': 0.119}
+A15_0M4_16M1: obj 2.0997 | M0 fraction 0.566 | surface M0 0.93 | strain -1.93% | feasible False | tested pairs 19, failed 1 | min dE -0.060 | weakest {'21-16': -0.060, '22-18': 0.110, '8-5': 0.143}
+A15_0M4_16M3: obj 1.5167 | M0 fraction 0.566 | surface M0 0.93 | strain -1.86% | feasible False | tested pairs 19, failed 1 | min dE -0.002 | weakest {'21-16': -0.002, '22-18': 0.101, '17-18': 0.129}
+L_s0s21M4_15M0_16M4: obj 2.2973 | M0 fraction 0.566 | surface M0 0.93 | strain -1.74% | feasible False | tested pairs 18, failed 6 | min dE -0.080 | weakest {'11-5': -0.080, '17-18': -0.022, '4-1': -0.008}
+A_15M2: obj 5.4271 | M0 fraction 0.557 | surface M0 0.94 | strain -1.78% | feasible False | tested pairs 23, failed 4 | min dE -0.393 | weakest {'20-15': -0.393, '14-15': -0.298, '22-15': -0.214}
+A_15M1: obj 2.1537 | M0 fraction 0.557 | surface M0 0.94 | strain -2.14% | feasible False | tested pairs 23, failed 3 | min dE -0.065 | weakest {'21-15': -0.065, '20-15': -0.028, '14-15': 0.005}
+A_15M2_0M4: obj 5.4461 | M0 fraction 0.550 | surface M0 0.93 | strain -1.74% | feasible False | tested pairs 22, failed 4 | min dE -0.395 | weakest {'20-15': -0.395, '14-15': -0.300, '22-15': -0.215}
+A_15M1_0M4: obj 2.1534 | M0 fraction 0.550 | surface M0 0.93 | strain -2.11% | feasible False | tested pairs 22, failed 3 | min dE -0.065 | weakest {'21-15': -0.065, '20-15': -0.027, '14-15': 0.007}
+
+Budget used. Best objective: 0.5848

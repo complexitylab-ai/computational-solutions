@@ -1,0 +1,13 @@
+Round 3 results (30 of 50 evaluations used):
+A_s11M4_12M0_16M0: obj 1.7056 | M0 fraction 0.557 | surface M0 0.94 | strain -2.17% | feasible False | tested pairs 23, failed 1 | min dE -0.021 | weakest {'21-15': -0.021, '17-18': 0.053, '22-18': 0.092}
+B_A_5M0: obj 1.6409 | M0 fraction 0.588 | surface M0 0.94 | strain -1.95% | feasible False | tested pairs 21, failed 1 | min dE -0.014 | weakest {'21-15': -0.014, '17-18': 0.106, '22-18': 0.120}
+C_B_18M0: obj 0.6623 | M0 fraction 0.651 | surface M0 0.94 | strain -1.43% | feasible True | tested pairs 18, failed 0 | min dE +0.136 | weakest {'21-15': 0.136, '22-15': 0.248, '21-23': 0.310}
+D_A_18M0: obj 0.6259 | M0 fraction 0.619 | surface M0 0.94 | strain -1.68% | feasible True | tested pairs 20, failed 0 | min dE +0.140 | weakest {'21-15': 0.140, '4-5': 0.156, '8-5': 0.190}
+E_B_s11M0: obj 1.5798 | M0 fraction 0.619 | surface M0 1.00 | strain -1.68% | feasible False | tested pairs 21, failed 2 | min dE -0.008 | weakest {'21-15': -0.008, '17-18': 0.026, '17-9': 0.072}
+F_s11M4_12M0_16M2: obj 1.7660 | M0 fraction 0.541 | surface M0 0.94 | strain -2.08% | feasible False | tested pairs 24, failed 3 | min dE -0.027 | weakest {'21-16': -0.027, '21-15': -0.015, '17-18': 0.047}
+G_B_s0M4: obj 1.6426 | M0 fraction 0.582 | surface M0 0.93 | strain -1.91% | feasible False | tested pairs 20, failed 1 | min dE -0.014 | weakest {'21-15': -0.014, '17-18': 0.124, '22-18': 0.136}
+H_sub_15_23_25_M4_only: obj 0.7076 | M0 fraction 0.689 | surface M0 0.94 | strain -1.05% | feasible True | tested pairs 13, failed 0 | min dE +0.166 | weakest {'21-15': 0.166, '22-15': 0.263, '14-15': 0.283}
+I_safety_deepM4_subM0: obj 0.8235 | M0 fraction 0.808 | surface M0 0.93 | strain -1.23% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+J_B_9M0: obj 0.6257 | M0 fraction 0.619 | surface M0 0.94 | strain -1.69% | feasible True | tested pairs 18, failed 0 | min dE +0.091 | weakest {'21-15': 0.091, '21-23': 0.160, '17-18': 0.165}
+
+Next: round 4 of 5. Propose 10 designs.

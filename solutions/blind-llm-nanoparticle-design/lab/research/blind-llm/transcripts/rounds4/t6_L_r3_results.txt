@@ -1,0 +1,13 @@
+Round 3 results (30 of 50 evaluations used):
+B_M4sub_M3deep_top0_16M0: obj 0.6707 | M0 fraction 0.657 | surface M0 1.00 | strain -1.33% | feasible True | tested pairs 16, failed 0 | min dE +0.082 | weakest {'17-18': 0.082, '21-15': 0.092, '21-23': 0.170}
+B_plus1M4: obj 0.6622 | M0 fraction 0.651 | surface M0 1.00 | strain -1.44% | feasible True | tested pairs 18, failed 0 | min dE +0.072 | weakest {'17-18': 0.072, '21-15': 0.079, '21-23': 0.168}
+B_plus9M4: obj 1.6089 | M0 fraction 0.626 | surface M0 1.00 | strain -1.58% | feasible False | tested pairs 19, failed 2 | min dE -0.011 | weakest {'21-15': -0.011, '17-18': 0.037, '17-9': 0.075}
+B_plus5M4: obj 0.6333 | M0 fraction 0.626 | surface M0 1.00 | strain -1.62% | feasible True | tested pairs 19, failed 0 | min dE +0.064 | weakest {'21-15': 0.064, '17-18': 0.065, '4-5': 0.130}
+B_plus12M4: obj 1.1717 | M0 fraction 0.626 | surface M0 1.00 | strain -1.54% | feasible False | tested pairs 18, failed 1 | min dE +0.033 | weakest {'17-18': 0.033, '11-12': 0.055, '17-12': 0.073}
+B_plus1_9M4: obj 1.5798 | M0 fraction 0.619 | surface M0 1.00 | strain -1.68% | feasible False | tested pairs 21, failed 2 | min dE -0.008 | weakest {'21-15': -0.008, '17-18': 0.026, '17-9': 0.072}
+top0_16M4_surf21M1: obj 0.6225 | M0 fraction 0.610 | surface M0 0.94 | strain -1.38% | feasible True | tested pairs 14, failed 0 | min dE +0.097 | weakest {'17-18': 0.097, '29-23': 0.120, '14-15': 0.169}
+top0_16M4_surf21M4: obj 0.6244 | M0 fraction 0.610 | surface M0 0.94 | strain -1.28% | feasible True | tested pairs 14, failed 0 | min dE +0.135 | weakest {'17-18': 0.135, '24-18': 0.239, '14-15': 0.254}
+B_surf0M1_sub1M4: obj 0.6567 | M0 fraction 0.645 | surface M0 0.99 | strain -1.40% | feasible True | tested pairs 17, failed 0 | min dE +0.069 | weakest {'17-18': 0.069, '21-15': 0.075, '21-23': 0.163}
+B_topM1: obj 3.2141 | M0 fraction 0.557 | surface M0 1.00 | strain -1.51% | feasible False | tested pairs 26, failed 11 | min dE -0.171 | weakest {'8-9': -0.171, '0-1': -0.140, '14-9': -0.139}
+
+Next: round 4 of 5. Propose 10 designs.

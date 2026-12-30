@@ -1,0 +1,40 @@
+Reasoning note (round 2)
+
+Counts: surface 172 atoms, subsurface 97, deep 49. A full M0 surface gives an M0 fraction of at least 0.541. Using the 10 % surface allowance (orbits 0 and 27, or 0 and 20, so 12 atoms) brings it down to about 0.503.
+
+Strain: the round-1 data fit a linear mix with a weight of about 0.7 for the subsurface and 0.3 for the deep layer. The pure-metal values are M1 +1.28, M2 -2.84, M3 -3.31 and M4 -0.79. The fit predicts sub-M3/deep-M4 within 0.3 % and the other mixed designs within about 0.05 %.
+
+Stability is the real bottleneck. Every core metal wants to swap onto the surface. The one clear signal is that subsurface M3 changes a lot with its neighbours. With M3 in the deep layer, min dE is -0.44 and 26 of 27 pairs fail. With M4 in the deep layer, min dE is -0.13 and only 16 fail. Subsurface M4 stays near -0.15 whether the deep layer is M4 or M1. My hypothesis is that M3 is stabilised by unlike neighbours, or that M3-M4 bonding is strong. The weak pairs for M3 are on subsurface orbits 5, 12 and 18, under the CN-9 facets 11 and 17. For M4 they are on 23 and 1, under the low-CN surface orbits 26, 27 and 0.
+
+Designs:
+1. Subsurface M4, deep M3: the reversed M3/M4 synergy test. Predicted strain is about -1.55 %. Orbits 0 and 27 are M4, which removes two of M4's weakest pairs (0-1, 27-23).
+2. Subsurface M3 with M4 on 5, 12 and 18, deep M4: M3/M4 mixing inside the subsurface. Predicted strain about -1.8 %.
+3. Deep M3 only, everything else M0, with 0 and 27 as M4: no swap pairs are tested, so this is a strain calibration and a possible feasible baseline (obj about 0.83). Predicted strain about -1.0 %, which is borderline.
+4. Orbits 5, 12 and 18 are M0, the other subsurface orbits M3, deep M4: this removes the weakest M3 pairs. M0 fraction 0.667, predicted strain about -1.6 %.
+5. Complement of design 2: M3 on 5, 12 and 18, M4 on the other subsurface orbits, deep M4. Predicted strain about -1.5 %.
+6. Subsurface M3, deep M1: tests whether M3's stabilisation is specific to M4 or comes from any unlike neighbour. Predicted strain about -1.9 %.
+
+Contract for A: the groups split the surface by CN class and the subsurface into three sets by which facet it sits under. The subsurface gets interaction terms with the deep layer and with neighbouring subsurface groups, because neighbour chemistry looks like what drives dE. A may use M0 in the subsurface to switch off weak pairs, and M3 or M4 on the small surface orbits 0, 20 and 27.
+
+```json
+{"designs": [
+ {"name": "sub_M4_deep_M3_s0_27M4", "orbits": {"0": "M4", "1": "M4", "2": "M3", "3": "M3", "4": "M0", "5": "M4", "6": "M3", "7": "M3", "8": "M0", "9": "M4", "10": "M3", "11": "M0", "12": "M4", "13": "M3", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "sub_M3_M4on5_12_18_deep_M4", "orbits": {"0": "M0", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M4", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M4", "13": "M4", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M4", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "deep_M3_only_s0_27M4", "orbits": {"0": "M4", "1": "M0", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M0", "16": "M0", "17": "M0", "18": "M0", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M0", "24": "M0", "25": "M0", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "sub_M3_M0on5_12_18_deep_M4", "orbits": {"0": "M0", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M0", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "sub_M3on5_12_18_restM4_deep_M4", "orbits": {"0": "M0", "1": "M4", "2": "M4", "3": "M4", "4": "M0", "5": "M3", "6": "M4", "7": "M4", "8": "M0", "9": "M4", "10": "M4", "11": "M0", "12": "M3", "13": "M4", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M3", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "sub_M3_deep_M1", "orbits": {"0": "M0", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M3", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[0, 20, 26, 27, 28], [4, 8, 11, 14, 17, 21, 22, 24, 29], [5, 12, 18], [1, 9, 15, 16], [23, 25], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M3", "M4"], "20": ["M0", "M3", "M4"], "27": ["M0", "M3", "M4"],
+   "4": ["M0"], "8": ["M0"], "11": ["M0"], "14": ["M0"], "17": ["M0"], "21": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M3", "M4"], "5": ["M0", "M3", "M4"], "9": ["M0", "M3", "M4"], "12": ["M0", "M3", "M4"], "15": ["M0", "M3", "M4"], "16": ["M0", "M3", "M4"], "18": ["M0", "M3", "M4"], "23": ["M0", "M3", "M4"], "25": ["M0", "M3", "M4"],
+   "2": ["M1", "M3", "M4"], "3": ["M1", "M3", "M4"], "6": ["M1", "M3", "M4"], "7": ["M1", "M3", "M4"], "10": ["M1", "M3", "M4"], "13": ["M1", "M3", "M4"], "19": ["M1", "M3", "M4"]
+  },
+  "pt_frac_max": 0.75,
+  "interactions": [[2, 5], [3, 5], [4, 5], [2, 3], [3, 4], [0, 4]]
+ }
+}
+```

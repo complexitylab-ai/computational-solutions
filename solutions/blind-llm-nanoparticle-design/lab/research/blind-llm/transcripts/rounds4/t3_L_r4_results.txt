@@ -1,0 +1,13 @@
+Round 4 results (40 of 50 evaluations used):
+B_15M0_16M0: obj 0.5905 | M0 fraction 0.588 | surface M0 0.94 | strain -1.88% | feasible True | tested pairs 19, failed 0 | min dE +0.096 | weakest {'22-18': 0.096, '4-5': 0.118, '17-18': 0.126}
+B_0M1: obj 0.5848 | M0 fraction 0.582 | surface M0 0.93 | strain -1.85% | feasible True | tested pairs 18, failed 0 | min dE +0.106 | weakest {'22-18': 0.106, '17-18': 0.136, '8-5': 0.147}
+A_16M4: obj 1.3819 | M0 fraction 0.541 | surface M0 0.94 | strain -2.17% | feasible False | tested pairs 24, failed 2 | min dE +0.012 | weakest {'21-16': 0.012, '21-15': 0.026, '17-18': 0.054}
+A_16M3: obj 1.6875 | M0 fraction 0.541 | surface M0 0.94 | strain -2.27% | feasible False | tested pairs 24, failed 1 | min dE -0.019 | weakest {'21-16': -0.019, '17-18': 0.066, '24-18': 0.106}
+A_16M4_0M1: obj 1.3776 | M0 fraction 0.535 | surface M0 0.93 | strain -2.14% | feasible False | tested pairs 23, failed 2 | min dE +0.012 | weakest {'21-16': 0.012, '21-15': 0.025, '17-18': 0.056}
+B_18M0_hedge: obj 0.6639 | M0 fraction 0.651 | surface M0 0.94 | strain -1.35% | feasible True | tested pairs 16, failed 0 | min dE +0.157 | weakest {'4-5': 0.157, '8-5': 0.179, '0-1': 0.273}
+B_11M3: obj 0.5907 | M0 fraction 0.588 | surface M0 0.94 | strain -1.87% | feasible True | tested pairs 19, failed 0 | min dE +0.089 | weakest {'22-18': 0.089, '4-5': 0.109, '8-5': 0.119}
+C_16M1_15M0: obj 2.2784 | M0 fraction 0.572 | surface M0 0.94 | strain -2.00% | feasible False | tested pairs 20, failed 1 | min dE -0.078 | weakest {'21-16': -0.078, '22-18': 0.106, '4-5': 0.116}
+B_18M0_23M0_hedge: obj 1.4367 | M0 fraction 0.714 | surface M0 0.94 | strain -0.56% | feasible False | tested pairs 10, failed 0 | min dE +0.193 | weakest {'4-5': 0.193, '8-5': 0.221, '24-25': 0.295}
+A_16M3_0M1: obj 1.6957 | M0 fraction 0.535 | surface M0 0.93 | strain -2.24% | feasible False | tested pairs 23, failed 1 | min dE -0.020 | weakest {'21-16': -0.020, '17-18': 0.069, '24-18': 0.109}
+
+Next: round 5 of 5. Propose 10 designs.

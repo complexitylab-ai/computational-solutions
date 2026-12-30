@@ -1,0 +1,10 @@
+d2_o4M1_o5M1_o6M3_v1: obj 0.4858 | M0 fraction 0.485 | surface M0 0.93 | strain -1.98% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.242, '8-5': 0.151, '9-5': 0.103, '10-5': 0.197, '10-6': 0.217}
+d2_o4M3_o5M1_o6M1_v1: obj 0.4872 | M0 fraction 0.485 | surface M0 0.93 | strain -1.91% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.466, '8-5': 0.158, '9-5': 0.108, '10-5': 0.176, '10-6': 0.097}
+d2_o4M3_o5M1_o6M3_v1: obj 0.4866 | M0 fraction 0.485 | surface M0 0.93 | strain -2.06% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.473, '8-5': 0.159, '9-5': 0.097, '10-5': 0.192, '10-6': 0.216}
+d2_o4M1_o5M1_o6M3_v3: obj 0.4862 | M0 fraction 0.485 | surface M0 0.93 | strain -1.96% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.256, '8-5': 0.166, '9-5': 0.102, '10-5': 0.199, '10-6': 0.219}
+d2_o4M3_o5M1_o6M1_v3: obj 0.4875 | M0 fraction 0.485 | surface M0 0.93 | strain -1.90% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.485, '8-5': 0.17, '9-5': 0.1, '10-5': 0.174, '10-6': 0.093}
+d2_subM1_v3: obj 0.4892 | M0 fraction 0.485 | surface M0 0.93 | strain -1.81% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.25, '8-5': 0.169, '9-5': 0.113, '10-5': 0.186, '10-6': 0.098}
+d2_o4M1_o5M1_o6M3_v2: obj 0.4872 | M0 fraction 0.485 | surface M0 0.93 | strain -1.91% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.248, '8-5': 0.099, '9-5': 0.092, '10-5': 0.184, '10-6': 0.206}
+d2o1M3_subM1_v1: obj 0.4992 | M0 fraction 0.485 | surface M0 0.93 | strain -2.69% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.182, '8-5': 0.108, '9-5': 0.061, '10-5': 0.121, '10-6': 0.075}
+d2o0M3_subM1_v1: obj 0.4859 | M0 fraction 0.485 | surface M0 0.93 | strain -1.97% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.22, '8-5': 0.147, '9-5': 0.107, '10-5': 0.177, '10-6': 0.094}
+d2o1M1_subM1_v1: obj 0.4972 | M0 fraction 0.485 | surface M0 0.93 | strain -2.59% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.187, '8-5': 0.111, '9-5': 0.065, '10-5': 0.128, '10-6': 0.078}

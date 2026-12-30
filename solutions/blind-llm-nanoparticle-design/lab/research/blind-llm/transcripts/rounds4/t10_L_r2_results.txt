@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+deepM4_only: obj 0.8631 | M0 fraction 0.846 | surface M0 1.00 | strain -1.14% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+deepM2_only: obj 1.1482 | M0 fraction 0.846 | surface M0 1.00 | strain -0.85% | feasible False | tested pairs 0, failed 0 | min dE none | weakest {}
+deepM3_only: obj 1.8318 | M0 fraction 0.846 | surface M0 1.00 | strain -0.17% | feasible False | tested pairs 0, failed 0 | min dE none | weakest {}
+sub_M4_deep_M1: obj 2.1986 | M0 fraction 0.541 | surface M0 1.00 | strain -2.29% | feasible False | tested pairs 27, failed 12 | min dE -0.070 | weakest {'11-12': -0.070, '17-12': -0.043, '11-5': -0.040}
+sub_M2_deep_M3: obj 3.1066 | M0 fraction 0.541 | surface M0 1.00 | strain -2.28% | feasible False | tested pairs 27, failed 27 | min dE -0.161 | weakest {'8-9': -0.161, '8-5': -0.158, '14-9': -0.152}
+sub_M2M4_deep_M1: obj 2.6401 | M0 fraction 0.541 | surface M0 1.00 | strain -2.02% | feasible False | tested pairs 27, failed 18 | min dE -0.114 | weakest {'8-9': -0.114, '14-9': -0.095, '0-1': -0.091}
+sub_M2_deep_M1_tipM0: obj 1.7336 | M0 fraction 0.610 | surface M0 1.00 | strain -1.30% | feasible False | tested pairs 19, failed 8 | min dE -0.023 | weakest {'17-18': -0.023, '11-12': 0.005, '21-16': 0.016}
+sub_M2_deep_M4: obj 6.1230 | M0 fraction 0.541 | surface M0 1.00 | strain -2.98% | feasible False | tested pairs 27, failed 27 | min dE -0.462 | weakest {'21-16': -0.462, '17-18': -0.456, '17-12': -0.434}
+deepM2_surf0_20_M2: obj 1.0877 | M0 fraction 0.808 | surface M0 0.93 | strain -0.91% | feasible False | tested pairs 0, failed 0 | min dE none | weakest {}
+deepM4_surf0_27_M4: obj 0.8252 | M0 fraction 0.808 | surface M0 0.93 | strain -1.15% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+
+Next: round 3 of 5. Propose 10 designs.

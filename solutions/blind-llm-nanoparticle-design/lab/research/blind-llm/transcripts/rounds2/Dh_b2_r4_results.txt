@@ -1,0 +1,10 @@
+C1_s0M3_21M1_16M3: obj 0.8057 | M0 fraction 0.792 | surface M0 0.93 | strain -1.34% | feasible True | dE per pair (surface-subsurface orbit): {}
+C2_s0M4_21M1_16M3: obj 0.8057 | M0 fraction 0.792 | surface M0 0.93 | strain -1.34% | feasible True | dE per pair (surface-subsurface orbit): {}
+C3_s0M2_21M1_16M3: obj 0.8066 | M0 fraction 0.792 | surface M0 0.93 | strain -1.29% | feasible True | dE per pair (surface-subsurface orbit): {}
+C4_s0M1_21M3_16M3: obj 0.8066 | M0 fraction 0.792 | surface M0 0.93 | strain -1.29% | feasible True | dE per pair (surface-subsurface orbit): {}
+C5_s0M4_21M3_16M3: obj 0.8066 | M0 fraction 0.792 | surface M0 0.93 | strain -1.29% | feasible True | dE per pair (surface-subsurface orbit): {}
+C6_s0M2_21M3_16M3: obj 0.8069 | M0 fraction 0.792 | surface M0 0.93 | strain -1.28% | feasible True | dE per pair (surface-subsurface orbit): {}
+C7_s0M3_21M4_16M3: obj 0.8065 | M0 fraction 0.792 | surface M0 0.93 | strain -1.30% | feasible True | dE per pair (surface-subsurface orbit): {}
+C8_s0M1_21M4_16M3: obj 0.8065 | M0 fraction 0.792 | surface M0 0.93 | strain -1.30% | feasible True | dE per pair (surface-subsurface orbit): {}
+C9_s0_24_M3_sub25M3_deepM3: obj 0.7857 | M0 fraction 0.777 | surface M0 0.93 | strain -1.55% | feasible True | dE per pair (surface-subsurface orbit): {'28-25': 0.249, '29-25': 0.148}
+C10_s0_24_M1_sub25M3_deepM3: obj 0.7859 | M0 fraction 0.777 | surface M0 0.93 | strain -1.54% | feasible True | dE per pair (surface-subsurface orbit): {'28-25': 0.242, '29-25': 0.133}

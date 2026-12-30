@@ -1,0 +1,13 @@
+# Computational environment of the Complexity Lab cloud runs (Linux x86_64), recorded 2026-12-30.
+# Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+ase==3.30.0
+asap3==3.13.11
+optuna==5.1.0
+matplotlib==3.11.2
+chgnet==0.4.2        # pretrained model v0.3.0, CPU, one thread
+torch==2.16.0
+pymatgen==2026.10.24
+# Language model: Claude Opus 5.5 (claude-opus-5-5), one fresh instance per run; replies are stored in transcripts/.

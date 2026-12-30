@@ -1,0 +1,41 @@
+--- fusion3.fixed-1755UTC.py	2026-12-30 16:41:44.349706911 -0700
++++ fusion3.fixed-1848UTC.py	2026-12-30 16:41:44.351130946 -0700
+@@ -12,13 +12,19 @@
+ import pt3run as R
+ from scipy.stats import norm
+ from sklearn.linear_model import RidgeCV
+-PERM = {1: "Pd Cu Ni Au", 2: "Ni Pd Cu Au", 3: "Ni Au Cu Pd", 4: "Cu Au Pd Ni", 5: "Cu Ni Pd Au"}
++PERM = {1: "Pd Cu Ni Au", 2: "Ni Pd Cu Au", 3: "Ni Au Cu Pd", 4: "Cu Au Pd Ni", 5: "Cu Ni Pd Au",
++        6: "Pd Cu Au Ni", 7: "Ni Au Cu Pd", 8: "Ni Pd Au Cu", 9: "Au Cu Ni Pd", 10: "Au Cu Pd Ni"}
+ ANON = {"M0": "Pt", **{f"M{i+1}": e for i, e in enumerate(PERM[T].split())}}; REV = {v: k for k, v in ANON.items()}
+ LOG = f"results/v3_t{T}_{ARM}.jsonl" if ARM else f"results/v3_t{T}_r1.jsonl"
+ SCHED = {"L": (10, 0), "F": (6, 4), "R": (6, 4)}
+ LAYERNAME = {0: "surface", 1: "subsurface", 2: "deep"}
+ COMPACT = True
+ 
++def parse(fn):
++    txt = open(fn).read(); i = txt.find('{"designs"')
++    if i < 0: i = txt.find("{")
++    return json.JSONDecoder().raw_decode(txt[i:])[0]
++
+ def load(): return [json.loads(l) for l in open(LOG)] if os.path.exists(LOG) else []
+ def save(r):
+     with open(LOG, "a") as f: f.write(json.dumps(r) + "\n")
+@@ -164,7 +170,7 @@
+ 
+ def step(fn):
+     hist = load(); rnd = 1 + max(h["round"] for h in hist); nL, nA = SCHED[ARM]
+-    txt = open(fn).read(); data = json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
++    data = parse(fn)
+     contract = (data.get("contract", {}) or {}) if ARM != "L" else {}
+     if ARM != "L": json.dump(contract, open(f"results/v3_t{T}_{ARM}_contract_r{rnd}.json", "w"))
+     seen = {tuple(h["x"]) for h in hist}; out = [f"Round {rnd} results ({len(hist) + nL + nA} of 50 evaluations used):"]
+@@ -190,7 +196,7 @@
+ 
+ def r1(fn):
+     assert not os.path.exists(LOG), "r1 log exists"
+-    txt = open(fn).read(); data = json.loads(txt[txt.find("{"): txt.rfind("}") + 1]); out = ["Round 1 results (10 of 50 evaluations used):"]
++    data = parse(fn); out = ["Round 1 results (10 of 50 evaluations used):"]
+     for d in data["designs"][:10]:
+         x = to_x(d["orbits"]); r = R.evaluate(x); r.update(who="L", name=d.get("name", "?"), round=1); save(r)
+         out.append(LINE(r["name"], r) + f" | non-M0 {anon_nonPt(x)}")

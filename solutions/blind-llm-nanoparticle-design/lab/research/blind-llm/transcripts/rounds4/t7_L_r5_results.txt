@@ -1,0 +1,13 @@
+Round 5 results (50 of 50 evaluations used):
+F1_E2_18M1_d13_19M0: obj 1.8401 | M0 fraction 0.597 | surface M0 0.93 | strain -2.07% | feasible False | tested pairs 20, failed 4 | min dE -0.034 | weakest {'11-12': -0.034, '17-18': 0.036, '8-9': 0.047}
+F2_E2_18M1_d19M0: obj 1.9123 | M0 fraction 0.566 | surface M0 0.93 | strain -1.99% | feasible False | tested pairs 20, failed 5 | min dE -0.041 | weakest {'11-12': -0.041, '17-18': 0.013, '8-9': 0.025}
+F3_E2_18M1_d13M0: obj 1.7190 | M0 fraction 0.566 | surface M0 0.93 | strain -1.97% | feasible False | tested pairs 20, failed 5 | min dE -0.022 | weakest {'11-12': -0.022, '17-18': 0.007, '24-18': 0.033}
+F4_E2_18M1_d10M0: obj 1.7116 | M0 fraction 0.566 | surface M0 0.93 | strain -1.98% | feasible False | tested pairs 20, failed 5 | min dE -0.021 | weakest {'11-12': -0.021, '17-18': 0.010, '24-18': 0.036}
+F5_E2_5M1: obj 1.6977 | M0 fraction 0.566 | surface M0 0.93 | strain -1.72% | feasible False | tested pairs 20, failed 5 | min dE -0.020 | weakest {'11-5': -0.020, '8-5': -0.012, '4-5': -0.006}
+F6_E2_5M1_d2M0: obj 1.7834 | M0 fraction 0.572 | surface M0 0.93 | strain -1.74% | feasible False | tested pairs 20, failed 5 | min dE -0.028 | weakest {'11-5': -0.028, '4-5': -0.004, '8-5': 0.008}
+F7_E2_surfM1: obj 0.6098 | M0 fraction 0.597 | surface M0 0.93 | strain -1.38% | feasible True | tested pairs 17, failed 0 | min dE +0.205 | weakest {'11-12': 0.205, '22-23': 0.253, '17-12': 0.283}
+F8_E2_5M1_d2M0_18M1_d13_19M0: obj 2.0413 | M0 fraction 0.572 | surface M0 0.93 | strain -2.41% | feasible False | tested pairs 23, failed 10 | min dE -0.054 | weakest {'11-12': -0.054, '17-12': -0.043, '11-5': -0.029}
+F9_E2_surfM3: obj 0.6082 | M0 fraction 0.597 | surface M0 0.93 | strain -1.46% | feasible True | tested pairs 17, failed 0 | min dE +0.151 | weakest {'11-12': 0.151, '17-12': 0.242, '22-15': 0.250}
+F10_E2_5M1_d2M0_18M1_d19M0: obj 2.0832 | M0 fraction 0.541 | surface M0 0.93 | strain -2.31% | feasible False | tested pairs 23, failed 11 | min dE -0.058 | weakest {'11-12': -0.058, '17-12': -0.039, '8-9': -0.021}
+
+Budget used. Best objective: 0.6082

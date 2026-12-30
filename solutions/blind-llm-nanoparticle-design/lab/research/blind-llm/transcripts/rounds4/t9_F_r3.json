@@ -1,0 +1,45 @@
+Reasoning note (round 3)
+
+What round 2 showed:
+- Subsurface M3 is stable on some orbits and not on others. In sub_M3_M0on5_12_18_deep_M4 only pair 21-16 failed (-0.117). The pairs on 9, 15, 23, 25 and 1 all passed, e.g. 22-15 at +0.125 and 21-15 at +0.158. A's designs confirm that orbit 23 as M3 is robust even with a mostly M3 deep layer (dE +0.09 to +0.30).
+- The bad subsurface orbits are 5, 12 and 18, under the CN-9 facets 11 and 17, plus 16, under 21.
+- A deep M1 layer helps M3 more than deep M4 does. sub_M3_deep_M1 has min dE -0.07, and its failing pairs are again only on 5, 12 and 18. Deep M3 under subsurface M4 does not help M4 (still about -0.15).
+- Strain: all-M3 subsurface with deep M1 gave -2.29 %, so M3 compresses more than my linear fit predicted. Re-fitted per atom: subsurface M3 about -0.031 % each, whole deep layer M1 about +0.76, whole deep layer M3 about -0.55.
+
+Plan: lock in a low-M0 feasible base, then try to add 5, 12 and 18 back with deep M1.
+
+Base: orbits 0 and 27 are M4 (surface allowance). Subsurface 1, 9, 15, 23 and 25 are M3, a total of 52 atoms. Orbits 5, 12, 16 and 18 are M0. This gives an M0 fraction of 0.645.
+
+Designs:
+1. Base with deep M4: a direct fix of the round-2 one-failure design (16 is now M0, so pair 21-16 is gone). Predicted strain about -1.8 %, obj about 0.65.
+2. Base with deep M3: tests whether a deep M3 layer keeps 9, 15 and 25 stable. Predicted strain about -2.2 %.
+3. Base plus 18 as M3, deep M1: tests whether deep M1 rescues orbit 18. M0 fraction 0.582, predicted strain about -1.5 %.
+4. Base plus 5 and 12 as M3, deep M1: the same test for 5 and 12. M0 fraction 0.582, predicted strain about -1.5 %.
+5. Every subsurface orbit M3 except 16, deep M1, with 0 and 27 as M4: the most aggressive option. M0 fraction 0.519, predicted strain about -2.1 %.
+6. Base with a mixed deep layer: M1 on 6, 10 and 13, M3 on 2, 3, 7 and 19. Tests how deep composition affects base stability. Predicted strain about -1.4 %.
+
+Contract: A works in the M3-subsurface / M0-gap region, with 5, 12, 18 and 16 split into their own groups so it can learn which can be switched on, and the deep layer split into an inner and an outer part. pt_frac_max is lowered to 0.70 to push below the current best.
+
+```json
+{"designs": [
+ {"name": "base_s0_27M4_subM3_1_9_15_23_25_deepM4", "orbits": {"0": "M4", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M0", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "base_deepM3", "orbits": {"0": "M4", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M3", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M0", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "base_plus18M3_deepM1", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M0", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "base_plus5_12M3_deepM1", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M0", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "subM3_all_but16_deepM1_s0_27M4", "orbits": {"0": "M4", "1": "M3", "2": "M1", "3": "M1", "4": "M0", "5": "M3", "6": "M1", "7": "M1", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M3", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M3", "19": "M1", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}},
+ {"name": "base_deep_M1_6_10_13_M3_2_3_7_19", "orbits": {"0": "M4", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M1", "7": "M3", "8": "M0", "9": "M3", "10": "M1", "11": "M0", "12": "M0", "13": "M1", "14": "M0", "15": "M3", "16": "M0", "17": "M0", "18": "M0", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M4", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[0, 20, 27], [4, 8, 11, 14, 17, 21, 22, 24, 26, 28, 29], [5, 12], [18], [16], [1, 9, 15], [23, 25], [2, 3, 6, 7], [10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M4", "M3"], "20": ["M0", "M4", "M3"], "27": ["M0", "M4", "M3"],
+   "4": ["M0"], "8": ["M0"], "11": ["M0"], "14": ["M0"], "17": ["M0"], "21": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M3"], "9": ["M0", "M3"], "15": ["M0", "M3"], "23": ["M0", "M3"], "25": ["M0", "M3"],
+   "5": ["M0", "M3"], "12": ["M0", "M3"], "18": ["M0", "M3"], "16": ["M0", "M3"],
+   "2": ["M1", "M3", "M4"], "3": ["M1", "M3", "M4"], "6": ["M1", "M3", "M4"], "7": ["M1", "M3", "M4"], "10": ["M1", "M3", "M4"], "13": ["M1", "M3", "M4"], "19": ["M1", "M3", "M4"]
+  },
+  "pt_frac_max": 0.70,
+  "interactions": [[2, 7], [2, 8], [3, 8], [4, 8], [5, 7], [6, 8], [2, 5], [3, 6]]
+ }
+}
+```

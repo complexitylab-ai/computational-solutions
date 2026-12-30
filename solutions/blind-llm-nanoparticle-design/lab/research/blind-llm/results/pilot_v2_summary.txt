@@ -1,0 +1,7 @@
+pilot_Dh_b1 [3.2999, 0.7686, 0.7302, 0.7147, 0.6603] | fusion2_Dh_v2a [3.2999, 0.8056, 0.731, 0.6719, 0.6039] | gain 0.0564
+pilot_Dh_b2 [3.2999, 0.8061, 0.8056, 0.7857, 0.7394] | fusion2_Dh_v2b [3.2999, 0.8061, 0.6098, 0.5726, 0.5713] | gain 0.1681
+pilot_Dh_b3 [2.1986, 1.6612, 0.5734, 0.5734, 0.5436] | fusion2_Dh_v2c [2.1986, 0.6842, 0.5792, 0.5734, 0.5734] | gain -0.0298
+v2a best by L tri_plus5_12_deepM4 round 5 pt 0.604 strain -1.99
+v2b best by A A_r5_6 round 5 pt 0.566 strain -1.74
+v2c best by L R4_1_R31_s0M3 round 4 pt 0.566 strain -1.63
+mean gain 0.0649 no loss>0.005: False wins: 2

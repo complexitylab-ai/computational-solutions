@@ -1,0 +1,50 @@
+Reasoning note (round 5, final)
+
+The best feasible design is still s1x_d4_blk0_11: obj 0.621, M0 0.613. The objective is now almost entirely the M0 fraction; strain sits around -1.5 % to -2.3 %, inside the window.
+
+What the pairs say:
+1. Subsurface 16 is blocked by the 21-16 pair, which fails every time (-0.05 to -0.07). M1 on 16 is only possible when surface 21 is blocked.
+2. M1 on subsurface 12 makes 17-12 fail (about -0.01 to -0.06) and also drags 8-5 negative. Avoid 12.
+3. Subsurface 18 is viable: B_s18 (M0 0.550) fails only 21-15, at -0.019. 17-18 passes narrowly at +0.056.
+4. In B_s16_s18, 21-15 was not even among the three weakest pairs (so it was above +0.108); only 21-16 failed. Blocking 21 makes both 21-15 and 21-16 untested.
+5. 11-5 is weak (+0.016 to +0.023) whenever 11 is M0 and 4 is M0. Blocking 4 raised it to +0.16 (s1x_d4_blk0_4). With 21 blocked, 4-1 was +0.04 in A's designs, which fails.
+
+The surface budget allows orbit 0 plus one 10-atom blocker, so the choice is 11, 21 or 4. Final candidates (deep all M4; subsurface M1 unless noted):
+- F1 blk0_21_s18_no5: block 0 and 21; M1 on 1, 9, 15, 16, 18, 23, 25; orbits 5 and 12 are M0. This removes the 11-5, 4-5 and 8-5 tests and lets 16 be M1. M0 0.566. Risk: 4-1.
+- F2 blk0_21_s18_no1_5: F1 with 1 also M0, a hedge against 4-1. M0 0.572.
+- F3 blk0_11_s18_no15: B_s18 with 15 set to M0, which removes the failing 21-15 test. M0 0.582. Risk: 17-18 (+0.056).
+- F4 blk0_4_s18_no15: same subsurface as F3 but blocking 4. That stabilises 11-5 and removes 4-1 and 4-5. M0 0.582. This hedges F3 on a different blocker.
+- F5 blk0_21_s18_full5: F1 plus 5 as M1. M0 0.535. Gamble on 11-5, 4-5 and 8-5.
+- F6 blk0_4_s18_all15: F4 with 15 as M1. M0 0.550. Gamble on 21-15.
+
+Expected best if feasible: about 0.567-0.583, versus 0.621 now.
+
+Contract for A:
+- Fine per-orbit groups on the decision orbits (blockers 0, 4, 11, 21; subsurface 1, 5, 15, 16, 18).
+- Deep fixed to M4; 12 fixed to M0; 9, 23 and 25 fixed to M1.
+- pt_frac_max 0.60, so every A design tries to beat the current best.
+- Interactions between each blocker and the subsurface orbits under it.
+
+```json
+{"designs": [
+ {"name": "F1_blk0_21_s18_no5", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "F2_blk0_21_s18_no1_5", "orbits": {"0":"M1","1":"M0","2":"M4","3":"M4","4":"M0","5":"M0","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "F3_blk0_11_s18_no15", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M1","12":"M0","13":"M4","14":"M0","15":"M0","16":"M0","17":"M0","18":"M1","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "F4_blk0_4_s18_no15", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M1","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M0","16":"M0","17":"M0","18":"M1","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "F5_blk0_21_s18_full5", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M0","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M4","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "F6_blk0_4_s18_all15", "orbits": {"0":"M1","1":"M1","2":"M4","3":"M4","4":"M1","5":"M1","6":"M4","7":"M4","8":"M0","9":"M1","10":"M4","11":"M0","12":"M0","13":"M4","14":"M0","15":"M1","16":"M0","17":"M0","18":"M1","19":"M4","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}}
+],
+ "contract": {
+  "groups": [[0], [4], [11], [21], [8, 14, 17, 20, 22, 24, 26, 27, 28, 29], [1], [5], [15], [16], [18], [9, 23, 25], [12], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M1"], "4": ["M0", "M1"], "11": ["M0", "M1"], "21": ["M0", "M1"],
+   "8": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "24": ["M0"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M1"], "5": ["M0", "M1"], "15": ["M0", "M1"], "16": ["M0", "M1"], "18": ["M0", "M1"],
+   "9": ["M1"], "23": ["M1"], "25": ["M1"], "12": ["M0"],
+   "2": ["M4"], "3": ["M4"], "6": ["M4"], "7": ["M4"], "10": ["M4"], "13": ["M4"], "19": ["M4"]
+  },
+  "pt_frac_max": 0.60,
+  "interactions": [[1, 5], [1, 6], [2, 6], [3, 7], [3, 8], [7, 9], [0, 5]]
+ }
+}
+```

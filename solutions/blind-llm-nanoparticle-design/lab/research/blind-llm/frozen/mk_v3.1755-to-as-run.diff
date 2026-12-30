@@ -1,0 +1,17 @@
+--- mk_v3.fixed-1755UTC.py	2026-12-30 16:41:44.352636815 -0700
++++ mk_v3.as-run.py	2026-12-30 16:41:44.353922686 -0700
+@@ -29,9 +29,12 @@
+       "- interactions: optional pairs of group indices whose joint effect A should model.\n"
+       "Use A as you see fit: give it a region where precise combinatorial tuning pays off, and keep your own designs for hypotheses and structural jumps.")
+ if sys.argv[1] == "r1":
+-    for t in range(1, 6): open(f"prompts/v3_t{t}_r1.txt", "w").write(INTRO + CORE + R1)
++    for t in range(1, 11): open(f"prompts/v3_t{t}_r1.txt", "w").write(INTRO + CORE + R1)
+ else:
+     t = int(sys.argv[2]); res = open(f"rounds4/t{t}_r1_results.txt").read()
++    INTRO_B = INTRO.replace("Do NOT use any tools (no code, no search, no files): reason only from the specification and the feedback you receive.",
++        "Use no tools except: Read, only on the files the orchestrator names, and Write, only to save your reply to the file it names. "
++        "No code, no search, no other files. Reason only from the specification and the feedback you receive.")
+     for arm, body, ask in (("L", L, "Now propose round 2 (10 designs)."), ("F", FR, "Now round 2: propose 6 designs and a contract."), ("R", FR, "Now round 2: propose 6 designs and a contract.")):
+-        open(f"prompts/v3_t{t}_{arm}.txt", "w").write(INTRO + CORE + body + "\n\nROUND 1 (done), your designs and their results:\n" + res + "\n\n" + ask)
++        open(f"prompts/v3_t{t}_{arm}.txt", "w").write(INTRO_B + CORE + body + "\n\nROUND 1 (done), your designs and their results:\n" + res + "\n\n" + ask)
+     print("written", t)

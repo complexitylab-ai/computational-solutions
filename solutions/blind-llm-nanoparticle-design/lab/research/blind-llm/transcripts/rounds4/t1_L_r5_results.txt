@@ -1,0 +1,13 @@
+Round 5 results (50 of 50 evaluations used):
+F1_dM1_1_12_23_25: obj 0.6663 | M0 fraction 0.660 | surface M0 0.93 | strain -1.70% | feasible True | tested pairs 11, failed 0 | min dE +0.175 | weakest {'22-23': 0.175, '17-12': 0.188, '11-12': 0.203}
+F2_dM1_1_12_15_23: obj 0.6697 | M0 fraction 0.660 | surface M0 0.93 | strain -1.53% | feasible True | tested pairs 11, failed 0 | min dE +0.057 | weakest {'22-15': 0.057, '22-23': 0.076, '14-15': 0.079}
+F3_dM1_1_12_15_23_25: obj 0.6304 | M0 fraction 0.629 | surface M0 0.93 | strain -1.93% | feasible True | tested pairs 14, failed 0 | min dE +0.079 | weakest {'22-15': 0.079, '22-23': 0.095, '14-15': 0.112}
+F4_dM1_1_9_23_25: obj 0.6656 | M0 fraction 0.660 | surface M0 0.93 | strain -1.74% | feasible True | tested pairs 12, failed 0 | min dE +0.178 | weakest {'22-23': 0.178, '17-9': 0.218, '24-25': 0.244}
+F5_dM1_1_9_12_15_25: obj 0.6657 | M0 fraction 0.660 | surface M0 0.93 | strain -1.73% | feasible True | tested pairs 12, failed 0 | min dE +0.124 | weakest {'11-12': 0.124, '17-9': 0.155, '8-9': 0.172}
+F6_dM1_5_18_23: obj 0.6370 | M0 fraction 0.635 | surface M0 0.93 | strain -1.91% | feasible True | tested pairs 11, failed 0 | min dE +0.152 | weakest {'22-23': 0.152, '17-18': 0.154, '11-5': 0.162}
+F7_dM1_1_5_18_23: obj 1.2592 | M0 fraction 0.629 | surface M0 0.93 | strain -2.00% | feasible False | tested pairs 12, failed 2 | min dE +0.024 | weakest {'11-5': 0.024, '4-1': 0.028, '8-5': 0.057}
+F8_dM1_5_15_23_25: obj 0.6371 | M0 fraction 0.635 | surface M0 0.93 | strain -1.90% | feasible True | tested pairs 14, failed 0 | min dE +0.071 | weakest {'22-15': 0.071, '14-15': 0.107, '22-23': 0.110}
+F9_dM1_1_9_12_15_23_25: obj 0.6020 | M0 fraction 0.597 | surface M0 0.93 | strain -2.23% | feasible True | tested pairs 17, failed 0 | min dE +0.061 | weakest {'22-15': 0.061, '11-12': 0.084, '22-23': 0.103}
+F10_dM1_1_9_12_23_25: obj 0.6291 | M0 fraction 0.629 | surface M0 0.93 | strain -1.99% | feasible True | tested pairs 14, failed 0 | min dE +0.078 | weakest {'11-12': 0.078, '17-12': 0.139, '22-23': 0.160}
+
+Budget used. Best objective: 0.6020

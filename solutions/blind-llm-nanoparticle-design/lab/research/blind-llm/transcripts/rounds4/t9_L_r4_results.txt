@@ -1,0 +1,13 @@
+Round 4 results (40 of 50 evaluations used):
+P_5M3_1M0: obj 1.9949 | M0 fraction 0.572 | surface M0 0.93 | strain -2.28% | feasible False | tested pairs 19, failed 6 | min dE -0.049 | weakest {'17-12': -0.049, '11-5': -0.034, '11-12': -0.017}
+P_5M3_1M0_surfM4: obj 2.1109 | M0 fraction 0.572 | surface M0 0.93 | strain -2.27% | feasible False | tested pairs 19, failed 6 | min dE -0.061 | weakest {'17-12': -0.061, '4-5': -0.040, '11-12': -0.031}
+P_5M2: obj 3.6543 | M0 fraction 0.566 | surface M0 0.93 | strain -2.33% | feasible False | tested pairs 20, failed 7 | min dE -0.215 | weakest {'8-5': -0.215, '11-5': -0.206, '4-5': -0.136}
+P_18M2: obj 3.4872 | M0 fraction 0.535 | surface M0 0.93 | strain -2.43% | feasible False | tested pairs 20, failed 10 | min dE -0.199 | weakest {'17-18': -0.199, '24-18': -0.180, '22-18': -0.157}
+P_5M1: obj 3.3711 | M0 fraction 0.566 | surface M0 0.93 | strain -1.96% | feasible False | tested pairs 20, failed 3 | min dE -0.187 | weakest {'8-5': -0.187, '11-5': -0.159, '4-5': -0.139}
+P_18M1: obj 4.0019 | M0 fraction 0.535 | surface M0 0.93 | strain -1.95% | feasible False | tested pairs 20, failed 4 | min dE -0.250 | weakest {'24-18': -0.250, '17-18': -0.178, '22-18': -0.171}
+P_18M3_9M0: obj 2.3423 | M0 fraction 0.566 | surface M0 0.93 | strain -2.27% | feasible False | tested pairs 17, failed 5 | min dE -0.084 | weakest {'17-18': -0.084, '24-18': -0.015, '22-18': 0.010}
+S11_surf0_11M3_5M3_1_16_18M0: obj 2.3276 | M0 fraction 0.588 | surface M0 0.93 | strain -2.35% | feasible False | tested pairs 19, failed 3 | min dE -0.083 | weakest {'17-12': -0.083, '8-5': -0.023, '4-5': 0.015}
+S11_surfM4: obj 2.4609 | M0 fraction 0.588 | surface M0 0.93 | strain -2.27% | feasible False | tested pairs 19, failed 4 | min dE -0.096 | weakest {'17-12': -0.096, '4-5': -0.071, '8-5': -0.045}
+P_5M3_1M0_18M2: obj 3.5330 | M0 fraction 0.509 | surface M0 0.93 | strain -2.65% | feasible False | tested pairs 22, failed 13 | min dE -0.203 | weakest {'17-18': -0.203, '24-18': -0.183, '22-18': -0.159}
+
+Next: round 5 of 5. Propose 10 designs.

@@ -1,0 +1,20 @@
+--- fusion3.fixed-1848UTC.py	2026-12-30 16:41:44.351130946 -0700
++++ ../src/fusion3.py	2026-12-30 16:28:03.024911798 -0700
+@@ -191,7 +191,7 @@
+         out.append(f"\nNext: round {rnd+1} of 5. " + (f"You propose {nL} designs and a contract; A then proposes {nA}." if nA else f"Propose {nL} designs."))
+     else:
+         b = min(h["obj"] for h in hist); out.append(f"\nBudget used. Best objective: {b:.4f}")
+-    open(f"rounds4/t{T}_{ARM}_r{rnd}_results.txt", "w").write("\n".join(out))
++    open(f"transcripts/rounds4/t{T}_{ARM}_r{rnd}_results.txt", "w").write("\n".join(out))
+     print("\n".join(out))
+ 
+ def r1(fn):
+@@ -200,7 +200,7 @@
+     for d in data["designs"][:10]:
+         x = to_x(d["orbits"]); r = R.evaluate(x); r.update(who="L", name=d.get("name", "?"), round=1); save(r)
+         out.append(LINE(r["name"], r) + f" | non-M0 {anon_nonPt(x)}")
+-    open(f"rounds4/t{T}_r1_results.txt", "w").write("\n".join(out)); print("\n".join(out))
++    open(f"transcripts/rounds4/t{T}_r1_results.txt", "w").write("\n".join(out)); print("\n".join(out))
+ 
+ if __name__ == "__main__":
+     if cmd == "r1": r1(FN)

@@ -1,0 +1,12 @@
+L designs:
+polish_c0M4_M3core_o7M3: obj 0.7838 | M0 fraction 0.783 | surface M0 0.93 | strain -1.97% | feasible True | dE per pair (surface-subsurface orbit): {}
+polish_c0M2_M3core_o7M3: obj 0.7842 | M0 fraction 0.783 | surface M0 0.93 | strain -1.95% | feasible True | dE per pair (surface-subsurface orbit): {}
+polish_c0M4_M3core_o7M4: obj 0.7834 | M0 fraction 0.783 | surface M0 0.93 | strain -1.99% | feasible True | dE per pair (surface-subsurface orbit): {}
+polish_c0M2_M3core_o7M4: obj 0.7840 | M0 fraction 0.783 | surface M0 0.93 | strain -1.96% | feasible True | dE per pair (surface-subsurface orbit): {}
+longshot_o4M4_o2M2_o7M2_softcore: obj 2.0561 | M0 fraction 0.744 | surface M0 0.93 | strain -0.97% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.053}
+Partner-algorithm (A) designs, chosen after seeing all results above:
+A_r5_1: obj 0.7833 | M0 fraction 0.783 | surface M0 0.93 | strain -1.99% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M4", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r5_2: obj 0.7837 | M0 fraction 0.783 | surface M0 0.93 | strain -1.97% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M2", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r5_3: obj 0.7853 | M0 fraction 0.783 | surface M0 0.93 | strain -1.90% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M2", "1": "M1", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r5_4: obj 0.7848 | M0 fraction 0.783 | surface M0 0.93 | strain -1.92% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M4", "1": "M1", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r5_5: obj 0.7851 | M0 fraction 0.783 | surface M0 0.93 | strain -1.91% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M4", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M2", "8": "M0", "9": "M0", "10": "M0"}

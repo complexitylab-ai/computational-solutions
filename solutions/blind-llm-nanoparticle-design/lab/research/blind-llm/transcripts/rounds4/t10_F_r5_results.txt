@@ -1,0 +1,32 @@
+Round 5 results (50 of 50 evaluations used):
+Your designs:
+p0_8_sub5M4_16M0: obj 1.1156 | M0 fraction 0.582 | surface M0 0.93 | strain -1.81% | feasible False | tested pairs 19, failed 1 | min dE +0.038 | weakest {'11-5': 0.038, '21-15': 0.058, '17-18': 0.064}
+p0_8_sub5M4_16M0_25M2: obj 1.0948 | M0 fraction 0.582 | surface M0 0.93 | strain -1.74% | feasible False | tested pairs 19, failed 1 | min dE +0.041 | weakest {'11-5': 0.041, '21-15': 0.054, '4-1': 0.071}
+r41_sub5M4: obj 1.2965 | M0 fraction 0.566 | surface M0 0.93 | strain -1.69% | feasible False | tested pairs 18, failed 2 | min dE +0.020 | weakest {'11-5': 0.020, '8-5': 0.041, '17-18': 0.052}
+r41_sub5M4_25M2: obj 1.3985 | M0 fraction 0.566 | surface M0 0.93 | strain -1.64% | feasible False | tested pairs 18, failed 3 | min dE +0.010 | weakest {'11-5': 0.010, '4-1': 0.025, '8-5': 0.036}
+r41_sub9M4_25M2: obj 1.0690 | M0 fraction 0.566 | surface M0 0.93 | strain -1.60% | feasible False | tested pairs 18, failed 1 | min dE +0.043 | weakest {'17-18': 0.043, '17-9': 0.072, '8-9': 0.091}
+r41_deep3_7_M4: obj 1.2509 | M0 fraction 0.597 | surface M0 0.93 | strain -1.63% | feasible False | tested pairs 15, failed 1 | min dE +0.025 | weakest {'17-18': 0.025, '14-15': 0.062, '22-15': 0.135}
+Partner-algorithm (A) designs inside your contract:
+A_r5_1: obj 1.3653 | M0 fraction 0.582 | surface M0 0.93 | strain -1.54% | feasible False | tested pairs 18, failed 1 | min dE +0.013 | weakest {'17-18': 0.013, '17-9': 0.060, '8-9': 0.084} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '9': 'M4', '10': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M4'}
+A_r5_2: obj 1.5684 | M0 fraction 0.582 | surface M0 0.93 | strain -1.69% | feasible False | tested pairs 19, failed 2 | min dE -0.007 | weakest {'8-5': -0.007, '21-15': 0.046, '4-5': 0.051} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '5': 'M4', '6': 'M1', '7': 'M1', '10': 'M1', '11': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '23': 'M4', '25': 'M2'}
+A_r5_3: obj 1.2398 | M0 fraction 0.582 | surface M0 0.93 | strain -1.48% | feasible False | tested pairs 18, failed 1 | min dE +0.026 | weakest {'17-18': 0.026, '17-9': 0.069, '8-9': 0.088} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '9': 'M4', '10': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M2'}
+A_r5_4: obj 1.2432 | M0 fraction 0.582 | surface M0 0.93 | strain -1.51% | feasible False | tested pairs 18, failed 3 | min dE +0.026 | weakest {'11-5': 0.026, '8-5': 0.045, '4-1': 0.050} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '5': 'M4', '6': 'M1', '7': 'M1', '10': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M2'}
+
+=== Summary from partner algorithm A (all history) ===
+Track 1, best feasible designs:
+  A_r4_1: obj 0.6104, M0 0.597, strain -1.35% | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '10': 'M1', '13': 'M1', '15': 'M4', '16': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M4'}
+  A_r4_2: obj 0.6114, M0 0.597, strain -1.30% | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '10': 'M1', '13': 'M1', '15': 'M4', '16': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M2'}
+  r32_sub1_M4: obj 0.6215, M0 0.613, strain -1.59% | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '10': 'M1', '11': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '23': 'M4', '25': 'M4'}
+Track 2, low-M0 near-misses (infeasible, M0 fraction below 0.597), closest to passing:
+  r41_sub9M4_25M2: obj 1.0690, M0 0.566, strain -1.60%, 1 failing, weakest {'17-18': 0.043} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '9': 'M4', '10': 'M1', '13': 'M1', '15': 'M4', '16': 'M4', '18': 'M4', '19': 'M1', '21': 'M1', '23': 'M4', '25': 'M2'}
+  p0_8_sub5M4_16M0_25M2: obj 1.0948, M0 0.582, strain -1.74%, 1 failing, weakest {'11-5': 0.041} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '5': 'M4', '6': 'M1', '7': 'M1', '8': 'M1', '10': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '23': 'M4', '25': 'M2'}
+  p0_8_sub5M4_16M0: obj 1.1156, M0 0.582, strain -1.81%, 1 failing, weakest {'11-5': 0.038} | non-M0 {'0': 'M1', '1': 'M4', '2': 'M1', '3': 'M1', '5': 'M4', '6': 'M1', '7': 'M1', '8': 'M1', '10': 'M1', '13': 'M1', '15': 'M4', '18': 'M4', '19': 'M1', '23': 'M4', '25': 'M4'}
+Regression on groups (g0=[0]; g1=[4]; g2=[8]; g3=[11]; g4=[21]; g5=[14, 29]; g6=[17, 22, 24]; g7=[20, 26, 27, 28]; g8=[1]; g9=[5]; g10=[9]; g11=[12]; g12=[15]; g13=[16]; g14=[18]; g15=[23]; g16=[25]; g17=[2, 6, 10, 13, 19]; g18=[3, 7]). Coefficient = change if the whole group is that metal instead of M0.
+  strain (%): g17:M1 +0.55, g15:M4 -0.54, g14:M4 -0.51, g16:M4 -0.50, g16:M2 -0.45, g14:M2 -0.45
+  largest strain-model misses (cross-validated): sub_M0_deep_M1 actual +0.49% vs predicted -0.69%; sub_M3_deep_M4 actual -1.70% vs predicted -1.33%; core_M4 actual -3.31% vs predicted -3.66%
+  dE 11-12 (tested 15x, median -0.110 eV): g17:M1 +0.033, g18:M1 +0.033, g17:M4 -0.030
+  dE 0-1 (tested 16x, median -0.104 eV): g10xg16 -0.079, g10xg14 -0.079, g8:M4 +0.051
+  dE 17-12 (tested 17x, median -0.094 eV): g17:M1 +0.038, g18:M1 +0.038, g17:M4 -0.034
+  dE 8-5 (tested 21x, median -0.080 eV): g17:M1 +0.023, g18:M1 +0.023, g11:M4 -0.016
+
+Budget used. Best objective: 0.6104

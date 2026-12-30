@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+b_s11M4: obj 2.1491 | M0 fraction 0.509 | surface M0 0.94 | strain -2.44% | feasible False | tested pairs 25, failed 6 | min dE -0.065 | weakest {'8-5': -0.065, '17-12': -0.062, '4-5': -0.056}
+b_s11M2: obj 2.4688 | M0 fraction 0.509 | surface M0 0.94 | strain -2.29% | feasible False | tested pairs 25, failed 10 | min dE -0.097 | weakest {'4-5': -0.097, '17-12': -0.094, '8-5': -0.093}
+b_s0s11M2: obj 2.4215 | M0 fraction 0.503 | surface M0 0.93 | strain -2.26% | feasible False | tested pairs 24, failed 10 | min dE -0.092 | weakest {'17-12': -0.092, '8-5': -0.091, '4-5': -0.070}
+b_12M0: obj 1.7929 | M0 fraction 0.572 | surface M0 1.00 | strain -2.11% | feasible False | tested pairs 25, failed 6 | min dE -0.029 | weakest {'21-16': -0.029, '11-5': -0.028, '17-18': -0.008}
+b_12M2: obj 2.7322 | M0 fraction 0.541 | surface M0 1.00 | strain -2.01% | feasible False | tested pairs 27, failed 7 | min dE -0.123 | weakest {'17-12': -0.123, '11-12': -0.116, '21-16': -0.012}
+b_s11M2_12M0: obj 1.7412 | M0 fraction 0.541 | surface M0 0.94 | strain -2.20% | feasible False | tested pairs 24, failed 5 | min dE -0.024 | weakest {'21-16': -0.024, '17-18': -0.006, '4-5': -0.006}
+b_5_12M2: obj 3.5509 | M0 fraction 0.541 | surface M0 1.00 | strain -1.60% | feasible False | tested pairs 27, failed 7 | min dE -0.205 | weakest {'11-12': -0.205, '11-5': -0.121, '8-5': -0.081}
+sub_M1_deep_M2: obj 2.4394 | M0 fraction 0.541 | surface M0 1.00 | strain -1.81% | feasible False | tested pairs 27, failed 17 | min dE -0.094 | weakest {'8-9': -0.094, '8-5': -0.087, '4-5': -0.085}
+sub_M4_deep_M3: obj 2.8119 | M0 fraction 0.541 | surface M0 1.00 | strain -2.74% | feasible False | tested pairs 27, failed 16 | min dE -0.131 | weakest {'17-18': -0.131, '11-5': -0.127, '11-12': -0.123}
+b_12M1: obj 2.8354 | M0 fraction 0.541 | surface M0 1.00 | strain -2.24% | feasible False | tested pairs 27, failed 12 | min dE -0.134 | weakest {'11-12': -0.134, '17-12': -0.119, '11-5': -0.032}
+
+Next: round 3 of 5. Propose 10 designs.

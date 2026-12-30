@@ -1,0 +1,10 @@
+R5_Fp_s21_0M3_u5M0: obj 1.2344 | M0 fraction 0.535 | surface M0 0.93 | strain -1.87% | feasible False | tested pairs 20, failed 1 | min dE +0.027 | weakest {'24-18': 0.027, '11-12': 0.064, '22-18': 0.068}
+R5_Fp_u1M0: obj 1.5717 | M0 fraction 0.541 | surface M0 0.93 | strain -1.80% | feasible False | tested pairs 19, failed 3 | min dE -0.007 | weakest {'11-12': -0.007, '17-18': 0.017, '24-18': 0.032}
+R5_Fp_u16M0: obj 1.8081 | M0 fraction 0.550 | surface M0 0.93 | strain -1.85% | feasible False | tested pairs 20, failed 5 | min dE -0.031 | weakest {'11-12': -0.031, '17-18': 0.001, '8-9': 0.023}
+R5_A_u15M4: obj 4.1250 | M0 fraction 0.550 | surface M0 0.93 | strain -1.92% | feasible False | tested pairs 22, failed 4 | min dE -0.262 | weakest {'20-15': -0.262, '14-15': -0.194, '22-15': -0.105}
+R5_A_u15M1: obj 2.1534 | M0 fraction 0.550 | surface M0 0.93 | strain -2.11% | feasible False | tested pairs 22, failed 3 | min dE -0.065 | weakest {'21-15': -0.065, '20-15': -0.027, '14-15': 0.007}
+R5_D_u15M4: obj 4.1338 | M0 fraction 0.535 | surface M0 0.93 | strain -1.92% | feasible False | tested pairs 23, failed 5 | min dE -0.263 | weakest {'20-15': -0.263, '14-15': -0.198, '22-15': -0.108}
+R5_P1_u1M0: obj 0.5436 | M0 fraction 0.541 | surface M0 0.93 | strain -1.86% | feasible True | tested pairs 20, failed 0 | min dE +0.065 | weakest {'17-18': 0.065, '8-9': 0.116, '11-5': 0.126}
+R5_F_d3M3: obj 0.5717 | M0 fraction 0.566 | surface M0 0.93 | strain -1.72% | feasible True | tested pairs 18, failed 0 | min dE +0.075 | weakest {'17-18': 0.075, '17-9': 0.082, '8-9': 0.097}
+R5_F_d23M3: obj 1.4741 | M0 fraction 0.566 | surface M0 0.93 | strain -1.85% | feasible False | tested pairs 18, failed 3 | min dE +0.003 | weakest {'17-18': 0.003, '17-9': 0.012, '8-9': 0.021}
+R5_I_u16M4: obj 1.3824 | M0 fraction 0.566 | surface M0 0.93 | strain -1.86% | feasible False | tested pairs 20, failed 1 | min dE +0.012 | weakest {'21-16': 0.012, '8-5': 0.100, '21-15': 0.114}

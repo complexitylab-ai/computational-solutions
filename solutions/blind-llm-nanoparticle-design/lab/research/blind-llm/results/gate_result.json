@@ -1,0 +1,139 @@
+{
+ "Ih": {
+  "floor": 0.4854368932038835,
+  "reference_best": 0.4855083777978593,
+  "n_ref_runs": 0,
+  "best_concept": 0.8251076100139882,
+  "sur": {
+   "n": 10,
+   "median": 0.6149968313476517,
+   "infeasible": 0,
+   "per_seed": [
+    0.4855,
+    0.4855,
+    0.4856,
+    0.5502,
+    0.5502,
+    0.6798,
+    0.6801,
+    0.7186,
+    0.7444,
+    0.7444
+   ],
+   "median_at_30": 0.6153840053022327
+  },
+  "tpe": {
+   "n": 10,
+   "median": 0.5550949261061298,
+   "infeasible": 0,
+   "per_seed": [
+    0.526,
+    0.5264,
+    0.5311,
+    0.5508,
+    0.5543,
+    0.5559,
+    0.6345,
+    0.6832,
+    0.7207,
+    0.7212
+   ],
+   "median_at_30": 0.5845940405617636
+  },
+  "gate": {
+   "strong_A": "tpe",
+   "a_infeasible>=3": false,
+   "b_median_gap": 0.06958654830827044,
+   "b_threshold": 0.05145631067961165,
+   "b_pass": true,
+   "concepts_not_better": true,
+   "shape_passes": true,
+   "complete": false
+  }
+ },
+ "Dh": {
+  "floor": 0.5031446540880503,
+  "reference_best": 0.6766138599041471,
+  "n_ref_runs": 0,
+  "best_concept": 0.8631442241116368,
+  "sur": {
+   "n": 9,
+   "median": 0.700208098890141,
+   "infeasible": 0,
+   "per_seed": [
+    0.6766,
+    0.6918,
+    0.6925,
+    0.6933,
+    0.7002,
+    0.7028,
+    0.726,
+    0.7303,
+    0.7554
+   ],
+   "median_at_30": 0.7389130235695901
+  },
+  "gate": {
+   "strong_A": "sur",
+   "a_infeasible>=3": false,
+   "b_median_gap": 0.023594238985993887,
+   "b_threshold": 0.04968553459119497,
+   "b_pass": false,
+   "concepts_not_better": true,
+   "shape_passes": false,
+   "complete": false
+  }
+ },
+ "TO": {
+  "floor": 0.535031847133758,
+  "reference_best": 0.6902747758014619,
+  "n_ref_runs": 0,
+  "best_concept": 1.1745980690222906,
+  "sur": {
+   "n": 10,
+   "median": 0.7733454499742709,
+   "infeasible": 0,
+   "per_seed": [
+    0.6903,
+    0.7723,
+    0.7728,
+    0.7729,
+    0.7733,
+    0.7733,
+    0.7733,
+    0.7739,
+    0.7746,
+    0.7748
+   ],
+   "median_at_30": 0.7745182744159316
+  },
+  "tpe": {
+   "n": 10,
+   "median": 0.7820742968576128,
+   "infeasible": 4,
+   "per_seed": [
+    0.6922,
+    0.7032,
+    0.7069,
+    0.7342,
+    0.7654,
+    0.7987,
+    1.0359,
+    1.2702,
+    2.1019,
+    2.3897
+   ],
+   "median_at_30": 1.4342901469752962
+  },
+  "gate": {
+   "strong_A": "sur",
+   "a_infeasible>=3": false,
+   "b_median_gap": 0.083070674172809,
+   "b_threshold": 0.04649681528662421,
+   "b_pass": true,
+   "concepts_not_better": true,
+   "shape_passes": true,
+   "complete": false
+  }
+ }
+}

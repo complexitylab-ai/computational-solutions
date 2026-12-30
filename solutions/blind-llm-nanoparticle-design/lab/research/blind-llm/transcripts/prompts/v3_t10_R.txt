@@ -1,0 +1,66 @@
+You are a materials-design player in a blind optimization experiment. Use no tools except: Read, only on the files the orchestrator names, and Write, only to save your reply to the file it names. No code, no search, no other files. Reason only from the specification and the feedback you receive. Metal identities are hidden on purpose; do not guess them by name, infer their behaviour from the data. Each round, reply with a short reasoning note and the JSON block exactly as the specification requires.
+
+SPECIFICATION
+Nanoparticle with 318 atoms on a fixed ideal lattice (it relaxes during each evaluation). Its sites are grouped into 30 symmetry orbits; every orbit gets one metal from M0, M1, M2, M3, M4. M0 is the catalytically active metal that should cover the surface; M1-M4 are other metals whose properties you are not told.
+Orbits (layer 0 = surface, 1 = subsurface, 2 = deeper; CN = coordination number; neighbours = orbits whose atoms touch this orbit):
+  orbit 0: layer 0, CN 6, 2 atoms, neighbours [1, 4]
+  orbit 1: layer 1, CN 12, 2 atoms, neighbours [0, 2, 4, 5]
+  orbit 2: layer 2, CN 12, 2 atoms, neighbours [1, 3, 5, 6]
+  orbit 3: layer 2, CN 12, 2 atoms, neighbours [2, 3, 6, 7]
+  orbit 4: layer 0, CN 8, 10 atoms, neighbours [0, 1, 4, 5, 8, 11]
+  orbit 5: layer 1, CN 12, 10 atoms, neighbours [1, 2, 4, 5, 6, 8, 9, 11, 12]
+  orbit 6: layer 2, CN 12, 10 atoms, neighbours [2, 3, 5, 6, 7, 9, 10, 12, 13]
+  orbit 7: layer 2, CN 12, 5 atoms, neighbours [3, 6, 7, 10, 13]
+  orbit 8: layer 0, CN 8, 10 atoms, neighbours [4, 5, 9, 11, 14, 17]
+  orbit 9: layer 1, CN 12, 10 atoms, neighbours [5, 6, 8, 10, 12, 14, 15, 17, 18]
+  orbit 10: layer 2, CN 12, 10 atoms, neighbours [6, 7, 9, 10, 13, 15, 16, 18, 19]
+  orbit 11: layer 0, CN 9, 10 atoms, neighbours [4, 5, 8, 12, 17]
+  orbit 12: layer 1, CN 12, 10 atoms, neighbours [5, 6, 9, 11, 13, 17, 18]
+  orbit 13: layer 2, CN 12, 10 atoms, neighbours [6, 7, 10, 12, 13, 18, 19]
+  orbit 14: layer 0, CN 8, 10 atoms, neighbours [8, 9, 15, 17, 20, 22]
+  orbit 15: layer 1, CN 12, 10 atoms, neighbours [9, 10, 14, 16, 18, 20, 21, 22, 23]
+  orbit 16: layer 1, CN 12, 5 atoms, neighbours [10, 15, 19, 21, 23]
+  orbit 17: layer 0, CN 9, 20 atoms, neighbours [8, 9, 11, 12, 14, 17, 18, 22, 24]
+  orbit 18: layer 1, CN 12, 20 atoms, neighbours [9, 10, 12, 13, 15, 17, 18, 19, 22, 23, 24, 25]
+  orbit 19: layer 2, CN 12, 10 atoms, neighbours [10, 13, 16, 18, 19, 23, 25]
+  orbit 20: layer 0, CN 7, 10 atoms, neighbours [14, 15, 21, 22, 26]
+  orbit 21: layer 0, CN 10, 10 atoms, neighbours [15, 16, 20, 21, 23, 26, 27]
+  orbit 22: layer 0, CN 9, 20 atoms, neighbours [14, 15, 17, 18, 20, 23, 24, 26, 28]
+  orbit 23: layer 1, CN 12, 20 atoms, neighbours [15, 16, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29]
+  orbit 24: layer 0, CN 9, 10 atoms, neighbours [17, 18, 22, 25, 28]
+  orbit 25: layer 1, CN 12, 10 atoms, neighbours [18, 19, 23, 24, 25, 28, 29]
+  orbit 26: layer 0, CN 6, 20 atoms, neighbours [20, 21, 22, 23, 27, 28]
+  orbit 27: layer 0, CN 7, 10 atoms, neighbours [21, 23, 26, 29]
+  orbit 28: layer 0, CN 7, 20 atoms, neighbours [22, 23, 24, 25, 26, 28, 29]
+  orbit 29: layer 0, CN 8, 10 atoms, neighbours [23, 25, 27, 28, 29]
+Swap-test pairs (surface orbit, subsurface orbit): [(0, 1), (4, 1), (4, 5), (8, 5), (8, 9), (11, 5), (11, 12), (14, 9), (14, 15), (17, 9), (17, 12), (17, 18), (20, 15), (21, 15), (21, 16), (21, 23), (22, 15), (22, 18), (22, 23), (24, 18), (24, 25), (26, 23), (27, 23), (28, 23), (28, 25), (29, 23), (29, 25)]
+Requirements for a design to be feasible:
+ 1. At least 90 % of the surface atoms are M0. (A design that violates this is repaired automatically before evaluation: the largest non-M0 surface orbits are turned into M0 until it holds.)
+ 2. Surface strain between -3 % and -1 %: the mean distance between neighbouring surface M0 atoms after relaxation, relative to a particle made only of M0, minus 1.
+ 3. Stability: for every swap-test pair whose surface orbit is M0 and whose subsurface orbit is not M0, one representative surface atom is exchanged with its subsurface neighbour and the particle is relaxed again; the energy change dE must exceed +0.05 eV (the exchange must cost energy). Pairs with M0 on both sides, or with a non-M0 surface orbit, are not tested.
+Objective (lower is better): for a feasible design, (fraction of all atoms that are M0) + 2 x |strain - (-0.02)|; an infeasible design scores 1 + its constraint violation.
+Budget: 50 evaluations in 5 rounds. Round 1 (your 10 designs) is already done; its results are below. In each of rounds 2, 3, 4, 5 you propose 6 designs; after yours, a partner algorithm A proposes 4 designs. A is a statistical surrogate (bootstrap ridge regression for strain and for every swap-pair dE, using features per orbit group and metal that you define) refitted on ALL results, which searches only inside the contract you give it. After each round you receive, for every design of that round (A's designs with their non-M0 orbits): objective, M0 fraction, surface M0 share, strain, feasibility, the number of tested and failed swap pairs, the minimum dE and the 3 weakest pairs with their dE; plus A's summary: best feasible designs, best low-M0 near-misses (infeasible designs with less M0 than the best feasible one), regression coefficients, and the largest strain-model misses.
+Reply format for each round: a short reasoning note, then ONE JSON block:
+{"designs": [{"name": "...", "orbits": {"0": "M0", "1": "M3", ...}}, ...],
+ "contract": {"groups": [[orbit ids], ...], "allowed": {"<orbit id>": ["M0", "M3"], ...}, "pt_frac_max": 0.75, "interactions": [[group index, group index], ...]}}
+- designs: exactly 6; every orbit 0..29 listed (unlisted orbits count as M0); repeated designs waste budget.
+- groups: sets of orbits you believe behave alike; A's model uses, for each group, the fraction of its atoms of each metal (plus layer totals).
+- allowed: metals A may place on each orbit (orbits not listed: any metal). Surface orbits may always fall back to M0.
+- pt_frac_max: A may not propose designs whose M0 fraction exceeds this.
+- interactions: optional pairs of group indices whose joint effect A should model.
+Use A as you see fit: give it a region where precise combinatorial tuning pays off, and keep your own designs for hypotheses and structural jumps.
+
+ROUND 1 (done), your designs and their results:
+Round 1 results (10 of 50 evaluations used):
+core_M1: obj 6.4973 | M0 fraction 0.541 | surface M0 1.00 | strain +1.28% | feasible False | tested pairs 27, failed 27 | min dE -0.271 | weakest {'29-23': -0.271, '29-25': -0.251, '28-23': -0.220} | non-M0 {'1': 'M1', '2': 'M1', '3': 'M1', '5': 'M1', '6': 'M1', '7': 'M1', '9': 'M1', '10': 'M1', '12': 'M1', '13': 'M1', '15': 'M1', '16': 'M1', '18': 'M1', '19': 'M1', '23': 'M1', '25': 'M1'}
+core_M2: obj 5.4139 | M0 fraction 0.541 | surface M0 1.00 | strain -2.84% | feasible False | tested pairs 27, failed 27 | min dE -0.391 | weakest {'17-18': -0.391, '17-12': -0.382, '11-12': -0.379} | non-M0 {'1': 'M2', '2': 'M2', '3': 'M2', '5': 'M2', '6': 'M2', '7': 'M2', '9': 'M2', '10': 'M2', '12': 'M2', '13': 'M2', '15': 'M2', '16': 'M2', '18': 'M2', '19': 'M2', '23': 'M2', '25': 'M2'}
+core_M3: obj 3.2999 | M0 fraction 0.541 | surface M0 1.00 | strain -0.79% | feasible False | tested pairs 27, failed 27 | min dE -0.159 | weakest {'26-23': -0.159, '0-1': -0.145, '27-23': -0.132} | non-M0 {'1': 'M3', '2': 'M3', '3': 'M3', '5': 'M3', '6': 'M3', '7': 'M3', '9': 'M3', '10': 'M3', '12': 'M3', '13': 'M3', '15': 'M3', '16': 'M3', '18': 'M3', '19': 'M3', '23': 'M3', '25': 'M3'}
+core_M4: obj 6.2390 | M0 fraction 0.541 | surface M0 1.00 | strain -3.31% | feasible False | tested pairs 27, failed 26 | min dE -0.443 | weakest {'17-18': -0.443, '17-12': -0.421, '21-16': -0.419} | non-M0 {'1': 'M4', '2': 'M4', '3': 'M4', '5': 'M4', '6': 'M4', '7': 'M4', '9': 'M4', '10': 'M4', '12': 'M4', '13': 'M4', '15': 'M4', '16': 'M4', '18': 'M4', '19': 'M4', '23': 'M4', '25': 'M4'}
+sub_M1_deep_M2: obj 4.8443 | M0 fraction 0.541 | surface M0 1.00 | strain -0.00% | feasible False | tested pairs 27, failed 27 | min dE -0.235 | weakest {'0-1': -0.235, '29-23': -0.221, '29-25': -0.219} | non-M0 {'1': 'M1', '2': 'M2', '3': 'M2', '5': 'M1', '6': 'M2', '7': 'M2', '9': 'M1', '10': 'M2', '12': 'M1', '13': 'M2', '15': 'M1', '16': 'M1', '18': 'M1', '19': 'M2', '23': 'M1', '25': 'M1'}
+sub_M2_deep_M1: obj 2.4394 | M0 fraction 0.541 | surface M0 1.00 | strain -1.81% | feasible False | tested pairs 27, failed 17 | min dE -0.094 | weakest {'8-9': -0.094, '8-5': -0.087, '4-5': -0.085} | non-M0 {'1': 'M2', '2': 'M1', '3': 'M1', '5': 'M2', '6': 'M1', '7': 'M1', '9': 'M2', '10': 'M1', '12': 'M2', '13': 'M1', '15': 'M2', '16': 'M2', '18': 'M2', '19': 'M1', '23': 'M2', '25': 'M2'}
+sub_M3_deep_M4: obj 3.1531 | M0 fraction 0.541 | surface M0 1.00 | strain -1.70% | feasible False | tested pairs 27, failed 27 | min dE -0.165 | weakest {'26-23': -0.165, '0-1': -0.158, '28-25': -0.155} | non-M0 {'1': 'M3', '2': 'M4', '3': 'M4', '5': 'M3', '6': 'M4', '7': 'M4', '9': 'M3', '10': 'M4', '12': 'M3', '13': 'M4', '15': 'M3', '16': 'M3', '18': 'M3', '19': 'M4', '23': 'M3', '25': 'M3'}
+sub_M4_deep_M3: obj 2.8119 | M0 fraction 0.541 | surface M0 1.00 | strain -2.74% | feasible False | tested pairs 27, failed 16 | min dE -0.131 | weakest {'17-18': -0.131, '11-5': -0.127, '11-12': -0.123} | non-M0 {'1': 'M4', '2': 'M3', '3': 'M3', '5': 'M4', '6': 'M3', '7': 'M3', '9': 'M4', '10': 'M3', '12': 'M4', '13': 'M3', '15': 'M4', '16': 'M4', '18': 'M4', '19': 'M3', '23': 'M4', '25': 'M4'}
+sub_M0_deep_M1: obj 2.4933 | M0 fraction 0.846 | surface M0 1.00 | strain +0.49% | feasible False | tested pairs 0, failed 0 | min dE none | weakest {} | non-M0 {'2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '10': 'M1', '13': 'M1', '19': 'M1'}
+core_M1_patch0_27: obj 6.1913 | M0 fraction 0.503 | surface M0 0.93 | strain +1.16% | feasible False | tested pairs 25, failed 25 | min dE -0.253 | weakest {'29-25': -0.253, '29-23': -0.233, '28-25': -0.191} | non-M0 {'0': 'M1', '1': 'M1', '2': 'M1', '3': 'M1', '5': 'M1', '6': 'M1', '7': 'M1', '9': 'M1', '10': 'M1', '12': 'M1', '13': 'M1', '15': 'M1', '16': 'M1', '18': 'M1', '19': 'M1', '23': 'M1', '25': 'M1', '27': 'M1'}
+
+Now round 2: propose 6 designs and a contract.

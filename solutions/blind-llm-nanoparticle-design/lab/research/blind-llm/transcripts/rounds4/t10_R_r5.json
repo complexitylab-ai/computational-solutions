@@ -1,0 +1,37 @@
+Reasoning note (round 5, final)
+
+What round 4 shows:
+- The new best is surf21_0M4_5M0_12M4_16M4: 0.6098 (M0 fraction 0.597, strain -1.38 %) with a robust min dE of +0.205. Its only M0 subsurface orbits are 5 (10 atoms) and 18 (20 atoms).
+- In the 11-branch, adding 18=M4 failed only one pair, 21-15 (-0.019). The 18 pairs themselves passed: 17-18 at 0.056 and 22-18 at 0.097.
+- M2 and M3 on 12, 16 or 18 fail. M4 on 12 next to an M4 on 5 fails (8-5, 17-12). The consistent rule is that subsurface M4 is stable when it is diluted by M0 neighbours and sits under deep M1.
+
+Final round: try converting orbit 18 to M4, the last large M0 subsurface block, in both branches, with dilution hedges.
+1. B21_18M4: M0 fraction 0.535, expected strain about -1.9 %. The 21-15 pair is not tested here because 21 is non-M0. The aggressive try.
+2. B21_18M4_12M0: M0 fraction 0.566. Dilutes 18 on the 12 side, as in A_r3_3.
+3. B21_18M4_9M0: M0 fraction 0.566. Dilutes 18 on the 9 side.
+4. B11_18M4_15M0: M0 fraction 0.582. Fixes the only failure (21-15) of best_0M4_18M4.
+5. B21_18M4_25M0: M0 fraction 0.566. Dilutes 18 on the 25 side (helps 24-18).
+6. B21_deep19M4: M0 fraction 0.597. Moves strain from -1.38 % toward -2 %, a small safe gain if stability holds (current margin 0.2 eV).
+
+Contract: A does final tuning below the current best (pt_frac_max 0.60). Subsurface is M0/M4 only, deep is M1/M0/M4, and surface orbits 0, 11 and 21 may be M4.
+
+```json
+{"designs": [
+ {"name": "B21_18M4", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M0","6":"M1","7":"M1","8":"M0","9":"M4","10":"M1","11":"M0","12":"M4","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M1","20":"M0","21":"M4","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "B21_18M4_12M0", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M0","6":"M1","7":"M1","8":"M0","9":"M4","10":"M1","11":"M0","12":"M0","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M1","20":"M0","21":"M4","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "B21_18M4_9M0", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M0","6":"M1","7":"M1","8":"M0","9":"M0","10":"M1","11":"M0","12":"M4","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M1","20":"M0","21":"M4","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "B11_18M4_15M0", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M4","6":"M1","7":"M1","8":"M0","9":"M4","10":"M1","11":"M4","12":"M0","13":"M1","14":"M0","15":"M0","16":"M0","17":"M0","18":"M4","19":"M1","20":"M0","21":"M0","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "B21_18M4_25M0", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M0","6":"M1","7":"M1","8":"M0","9":"M4","10":"M1","11":"M0","12":"M4","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M4","19":"M1","20":"M0","21":"M4","22":"M0","23":"M4","24":"M0","25":"M0","26":"M0","27":"M0","28":"M0","29":"M0"}},
+ {"name": "B21_deep19M4", "orbits": {"0":"M4","1":"M4","2":"M1","3":"M1","4":"M0","5":"M0","6":"M1","7":"M1","8":"M0","9":"M4","10":"M1","11":"M0","12":"M4","13":"M1","14":"M0","15":"M4","16":"M4","17":"M0","18":"M0","19":"M4","20":"M0","21":"M4","22":"M0","23":"M4","24":"M0","25":"M4","26":"M0","27":"M0","28":"M0","29":"M0"}}
+ ],
+ "contract": {
+  "groups": [[2, 3, 6, 7, 10, 13, 19], [1], [5], [9], [12], [18], [15], [16], [23, 25], [0], [11], [21], [4, 8, 14, 17, 20, 22, 24, 26, 27, 28, 29]],
+  "allowed": {"4":["M0"],"8":["M0"],"14":["M0"],"17":["M0"],"20":["M0"],"22":["M0"],"24":["M0"],"26":["M0"],"27":["M0"],"28":["M0"],"29":["M0"],
+   "0":["M0","M4"],"11":["M0","M4"],"21":["M0","M4"],
+   "1":["M0","M4"],"5":["M0","M4"],"9":["M0","M4"],"12":["M0","M4"],"15":["M0","M4"],"16":["M0","M4"],"18":["M0","M4"],"23":["M0","M4"],"25":["M0","M4"],
+   "2":["M1","M0"],"3":["M1","M0"],"6":["M1","M0"],"7":["M1","M0"],"10":["M1","M0"],"13":["M1","M0"],"19":["M1","M0","M4"]},
+  "pt_frac_max": 0.60,
+  "interactions": [[2, 4], [3, 5], [4, 5], [5, 8], [5, 6], [6, 11], [2, 10]]
+ }
+}
+```

@@ -1,0 +1,13 @@
+Round 2 results (20 of 50 evaluations used):
+s4_d3: obj 3.1531 | M0 fraction 0.541 | surface M0 1.00 | strain -1.70% | feasible False | tested pairs 27, failed 27 | min dE -0.165 | weakest {'26-23': -0.165, '0-1': -0.158, '28-25': -0.155}
+s4_d2: obj 3.1418 | M0 fraction 0.541 | surface M0 1.00 | strain -1.46% | feasible False | tested pairs 27, failed 27 | min dE -0.164 | weakest {'26-23': -0.164, '0-1': -0.157, '28-25': -0.142}
+s4_d3_surf0_4_M3: obj 3.1576 | M0 fraction 0.503 | surface M0 0.93 | strain -1.70% | feasible False | tested pairs 24, failed 24 | min dE -0.166 | weakest {'26-23': -0.166, '28-25': -0.155, '17-12': -0.139}
+s4_d3_surf0_21_M3: obj 3.4331 | M0 fraction 0.503 | surface M0 0.93 | strain -1.72% | feasible False | tested pairs 23, failed 23 | min dE -0.193 | weakest {'29-23': -0.193, '29-25': -0.179, '28-23': -0.175}
+mixA_d4: obj 3.7240 | M0 fraction 0.541 | surface M0 1.00 | strain -1.83% | feasible False | tested pairs 27, failed 15 | min dE -0.222 | weakest {'20-15': -0.222, '8-5': -0.178, '14-15': -0.159}
+mixB_d4: obj 4.8071 | M0 fraction 0.541 | surface M0 1.00 | strain -1.85% | feasible False | tested pairs 27, failed 16 | min dE -0.331 | weakest {'0-1': -0.331, '26-23': -0.252, '4-1': -0.219}
+mixA_d3: obj 5.5836 | M0 fraction 0.541 | surface M0 1.00 | strain -2.67% | feasible False | tested pairs 27, failed 21 | min dE -0.408 | weakest {'21-16': -0.408, '8-5': -0.282, '24-18': -0.273}
+s3_M4at5_12_18_d4: obj 3.1020 | M0 fraction 0.541 | surface M0 1.00 | strain -2.04% | feasible False | tested pairs 27, failed 9 | min dE -0.160 | weakest {'17-18': -0.160, '24-18': -0.156, '21-16': -0.127}
+deepM3_16M3_surf0_21_M3: obj 0.8061 | M0 fraction 0.792 | surface M0 0.93 | strain -1.32% | feasible True | tested pairs 0, failed 0 | min dE none | weakest {}
+s2_d4: obj 3.1066 | M0 fraction 0.541 | surface M0 1.00 | strain -2.28% | feasible False | tested pairs 27, failed 27 | min dE -0.161 | weakest {'8-9': -0.161, '8-5': -0.158, '14-9': -0.152}
+
+Next: round 3 of 5. Propose 10 designs.

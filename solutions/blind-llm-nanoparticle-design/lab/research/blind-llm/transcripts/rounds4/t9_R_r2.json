@@ -1,0 +1,37 @@
+Reasoning note (round 2)
+
+What round 1 shows:
+- Every metal moves to the surface: every core design fails almost every swap pair. The only partial success was sub M3 / deep M4 (16 of 27 fail, min dE -0.131). Compare core M3 (26 fail, min -0.443). So deep M4 neighbours stabilise subsurface M3 by about 0.3 eV. My reading is that M3 and M4 attract each other, and the swap breaks M3-M4 bonds.
+- The weak pairs depend on the metal. Subsurface M3 fails mostly under high-CN surface sites (CN 9/10: 17-18, 11-5, 11-12). Subsurface M4 fails mostly under low-CN sites (CN 6/7: 26-23, 0-1, 27-23).
+- A rough additive strain model from the 8 core designs: subsurface contributions are M1 about +0.5, M4 about -0.8, M3 about -2.2, M2 about -2.4 (%). Deep contributions are M1 +0.6, M4 0, M2 -0.4, M3 -0.6. The M3/M4 combinations come out about 0.5 % more compressive than this model predicts. So M3/M4 mixtures in the subsurface should land inside the -3..-1 % window, near -2 %.
+- M0 fraction dominates the objective: the strain term is small once strain is near -2 %. The aim is a stable core with no M0, built from M3 + M4.
+
+Hypotheses tested this round:
+1. sub M4 / deep M3: does M3 below also stabilise M4 in the subsurface?
+2. Site-matched subsurface: M4 under the high-CN surface sites (orbits 12, 16, 18), M3 under the rest, deep M4. This gives more M3-M4 contacts and puts each metal where its own weak pairs are absent.
+3. The inverse assignment, as a contrast for the regression.
+4. Design 2 plus M3 on surface orbits 0 and 11. This removes the weak 0-1, 11-5 and 11-12 tests; the surface stays 93 % M0.
+5. Design 2 with deep 13 and 19 set to M3, so the M4 subsurface orbits also get M3 below them.
+6. A conservative feasibility anchor: mostly M0 subsurface, deep M3, M3 only on subsurface 1 and 25, with surface orbits 0 and 24 set to M3. Its strain is near the edge (about -1 %).
+
+The contract confines A to the M3/M4 core, with M0 allowed back into the subsurface. The groups follow surface CN class and subsurface role, and the interactions cover subsurface x deep and the two subsurface groups with each other.
+
+```json
+{"designs": [
+ {"name": "sub_M4_deep_M3", "orbits": {"0": "M0", "1": "M4", "2": "M3", "3": "M3", "4": "M0", "5": "M4", "6": "M3", "7": "M3", "8": "M0", "9": "M4", "10": "M3", "11": "M0", "12": "M4", "13": "M3", "14": "M0", "15": "M4", "16": "M4", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "mixA_hiCNsub_M4_rest_M3_deep_M4", "orbits": {"0": "M0", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M3", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M4", "13": "M4", "14": "M0", "15": "M3", "16": "M4", "17": "M0", "18": "M4", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "mixB_hiCNsub_M3_rest_M4_deep_M4", "orbits": {"0": "M0", "1": "M4", "2": "M4", "3": "M4", "4": "M0", "5": "M4", "6": "M4", "7": "M4", "8": "M0", "9": "M4", "10": "M4", "11": "M0", "12": "M3", "13": "M4", "14": "M0", "15": "M4", "16": "M3", "17": "M0", "18": "M3", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M4", "24": "M0", "25": "M4", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "mixA_surf0_11_M3", "orbits": {"0": "M3", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M3", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M3", "12": "M4", "13": "M4", "14": "M0", "15": "M3", "16": "M4", "17": "M0", "18": "M4", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "mixA_deep13_19_M3", "orbits": {"0": "M0", "1": "M3", "2": "M4", "3": "M4", "4": "M0", "5": "M3", "6": "M4", "7": "M4", "8": "M0", "9": "M3", "10": "M4", "11": "M0", "12": "M4", "13": "M3", "14": "M0", "15": "M3", "16": "M4", "17": "M0", "18": "M4", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M3", "24": "M0", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "anchor_deep_M3_sub1_25_M3_surf0_24_M3", "orbits": {"0": "M3", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M3", "7": "M3", "8": "M0", "9": "M0", "10": "M3", "11": "M0", "12": "M0", "13": "M3", "14": "M0", "15": "M0", "16": "M0", "17": "M0", "18": "M0", "19": "M3", "20": "M0", "21": "M0", "22": "M0", "23": "M0", "24": "M3", "25": "M3", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[0, 20, 26, 27, 28], [4, 8, 14, 29], [11, 17, 21, 22, 24], [12, 16, 18], [1, 5, 9, 15, 23, 25], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {"0": ["M0", "M3"], "4": ["M0"], "8": ["M0"], "11": ["M0", "M3"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "21": ["M0"], "22": ["M0"], "24": ["M0", "M3"], "26": ["M0"], "27": ["M0"], "28": ["M0"], "29": ["M0"],
+              "1": ["M0", "M3", "M4"], "5": ["M0", "M3", "M4"], "9": ["M0", "M3", "M4"], "12": ["M0", "M3", "M4"], "15": ["M0", "M3", "M4"], "16": ["M0", "M3", "M4"], "18": ["M0", "M3", "M4"], "23": ["M0", "M3", "M4"], "25": ["M0", "M3", "M4"],
+              "2": ["M3", "M4"], "3": ["M3", "M4"], "6": ["M3", "M4"], "7": ["M3", "M4"], "10": ["M3", "M4"], "13": ["M3", "M4"], "19": ["M3", "M4"]},
+  "pt_frac_max": 0.75,
+  "interactions": [[3, 5], [4, 5], [3, 4]]
+ }
+}
+```

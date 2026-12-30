@@ -1,0 +1,31 @@
+Round 2: L designs:
+deep3_s0_21_16_M3: obj 0.8061 | M0 fraction 0.792 | surface M0 0.93 | strain -1.32% | feasible True | dE per pair (surface-subsurface orbit): {}
+deep1_s0_21_16_M1: obj 0.8121 | M0 fraction 0.792 | surface M0 0.93 | strain -1.02% | feasible True | dE per pair (surface-subsurface orbit): {}
+deep3_16M3_s0_21_M4: obj 0.8066 | M0 fraction 0.792 | surface M0 0.93 | strain -1.29% | feasible True | dE per pair (surface-subsurface orbit): {}
+deep3_s0_21_16_M3_plus23M3: obj 1.2854 | M0 fraction 0.730 | surface M0 0.93 | strain -2.04% | feasible False | dE per pair (surface-subsurface orbit): {'22-23': 0.021, '26-23': 0.292, '27-23': 0.357, '28-23': 0.197, '29-23': 0.176}
+deep3_s0_21_16_M3_plus18M4: obj 2.6987 | M0 fraction 0.730 | surface M0 0.93 | strain -1.42% | feasible False | dE per pair (surface-subsurface orbit): {'17-18': -0.12, '22-18': -0.097, '24-18': -0.112}
+deep3_s0_21_16_M3_plus12M4: obj 2.6569 | M0 fraction 0.761 | surface M0 0.93 | strain -1.36% | feasible False | dE per pair (surface-subsurface orbit): {'11-12': -0.108, '17-12': -0.116}
+Partner-algorithm (A) designs, chosen inside your contract after seeing all results above:
+A_r2_1: obj 0.8071 | M0 fraction 0.792 | surface M0 0.93 | strain -1.27% | feasible True | dE per pair (surface-subsurface orbit): {} | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M1', '19': 'M3', '21': 'M3'}
+A_r2_2: obj 0.8122 | M0 fraction 0.792 | surface M0 0.93 | strain -1.01% | feasible True | dE per pair (surface-subsurface orbit): {} | non-M0 {'0': 'M3', '2': 'M1', '3': 'M1', '6': 'M1', '7': 'M1', '10': 'M1', '13': 'M1', '16': 'M3', '19': 'M1', '21': 'M3'}
+A_r2_3: obj 0.8056 | M0 fraction 0.792 | surface M0 0.93 | strain -1.34% | feasible True | dE per pair (surface-subsurface orbit): {} | non-M0 {'0': 'M1', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M1'}
+A_r2_4: obj 0.8057 | M0 fraction 0.792 | surface M0 0.93 | strain -1.34% | feasible True | dE per pair (surface-subsurface orbit): {} | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M1'}
+
+=== Summary from partner algorithm A (all history) ===
+Track 1, best feasible designs:
+  A_r2_3: obj 0.8056, M0 0.792, strain -1.34% | non-M0 {'0': 'M1', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M1'}
+  A_r2_4: obj 0.8057, M0 0.792, strain -1.34% | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M1'}
+  deep3_s0_21_16_M3: obj 0.8061, M0 0.792, strain -1.32% | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M3'}
+Track 2, low-M0 near-misses (infeasible, M0 fraction below 0.792), closest to passing:
+  deep3_s0_21_16_M3_plus23M3: obj 1.2854, M0 0.730, strain -2.04%, 1 failing, weakest {'22-23': 0.021} | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M3', '23': 'M3'}
+  deep3_s0_21_16_M3_plus12M4: obj 2.6569, M0 0.761, strain -1.36%, 2 failing, weakest {'17-12': -0.116, '11-12': -0.108} | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '12': 'M4', '13': 'M3', '16': 'M3', '19': 'M3', '21': 'M3'}
+  deep3_s0_21_16_M3_plus18M4: obj 2.6987, M0 0.730, strain -1.42%, 3 failing, weakest {'17-18': -0.12, '24-18': -0.112, '22-18': -0.097} | non-M0 {'0': 'M3', '2': 'M3', '3': 'M3', '6': 'M3', '7': 'M3', '10': 'M3', '13': 'M3', '16': 'M3', '18': 'M4', '19': 'M3', '21': 'M3'}
+Regression on groups (g0=[0, 21]; g1=[16]; g2=[2, 3, 7]; g3=[6, 10, 13, 19]; g4=[1, 5, 9, 12, 15, 18, 23, 25]; g5=[4, 8, 11, 14, 17, 20, 22, 24, 26, 27, 28, 29]). Coefficient = change if the whole group is that metal instead of M0.
+  strain (%): g4:M3 -2.38, g4:M1 -2.11, g1:M2 +0.52, g4:M2 +0.52, g0:M2 +0.43, g2:M2 +0.32
+  largest strain-model misses (cross-validated): A_r2_1 actual -1.27% vs predicted -2.33%; deep1_s0_21_16_M1 actual -1.02% vs predicted -2.06%; deep3_16M3_s0_21_M4 actual -1.29% vs predicted -0.69%
+  dE 8-5 (tested 10x, median -0.236 eV): g1:M4 +0.044, g4:M4 +0.044, g2:M3 -0.035
+  dE 8-9 (tested 10x, median -0.229 eV): g1:M4 +0.041, g4:M4 +0.041, g1:M1 -0.034
+  dE 11-5 (tested 10x, median -0.228 eV): g1:M4 +0.055, g4:M4 +0.055, g1:M3 -0.043
+  dE 17-9 (tested 10x, median -0.226 eV): g1:M4 +0.049, g4:M4 +0.049, g2:M3 -0.039
+
+Next: round 3 of 5. You propose 6 designs and a contract; A then proposes 4.

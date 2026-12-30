@@ -1,0 +1,12 @@
+L designs:
+o4o6M3_M2deep: obj 0.6858 | M0 fraction 0.680 | surface M0 0.93 | strain -2.31% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.588, '10-6': 0.177}
+o4o6M1_M2deep: obj 0.6807 | M0 fraction 0.680 | surface M0 0.93 | strain -2.06% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.337, '10-6': 0.056}
+o5M3_M2core: obj 0.6049 | M0 fraction 0.589 | surface M0 0.93 | strain -1.21% | feasible True | dE per pair (surface-subsurface orbit): {'8-5': 0.383, '9-5': 0.42, '10-5': 0.377}
+o5M1_M2core: obj 1.1503 | M0 fraction 0.589 | surface M0 0.93 | strain -0.85% | feasible False | dE per pair (surface-subsurface orbit): {'8-5': 0.181, '9-5': 0.193, '10-5': 0.205}
+subM3_M2core: obj 0.4949 | M0 fraction 0.485 | surface M0 0.93 | strain -2.47% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.48, '8-5': 0.368, '9-5': 0.314, '10-5': 0.349, '10-6': 0.219}
+Partner-algorithm (A) designs, chosen after seeing all results above:
+A_r3_1: obj 0.7527 | M0 fraction 0.744 | surface M0 0.93 | strain -1.58% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.311} | orbits {"0": "M3", "1": "M3", "2": "M3", "3": "M4", "4": "M1", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_2: obj 0.7453 | M0 fraction 0.744 | surface M0 0.93 | strain -1.95% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.605} | orbits {"0": "M3", "1": "M4", "2": "M3", "3": "M1", "4": "M3", "5": "M0", "6": "M0", "7": "M3", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_3: obj 0.7467 | M0 fraction 0.744 | surface M0 0.93 | strain -2.12% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.556} | orbits {"0": "M4", "1": "M4", "2": "M3", "3": "M3", "4": "M3", "5": "M0", "6": "M0", "7": "M2", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_4: obj 0.7463 | M0 fraction 0.744 | surface M0 0.93 | strain -1.90% | feasible True | dE per pair (surface-subsurface orbit): {'8-4': 0.612} | orbits {"0": "M1", "1": "M3", "2": "M2", "3": "M3", "4": "M3", "5": "M0", "6": "M0", "7": "M3", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_5: obj 1.0992 | M0 fraction 0.744 | surface M0 0.93 | strain -0.90% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': 0.522} | orbits {"0": "M3", "1": "M1", "2": "M3", "3": "M2", "4": "M3", "5": "M0", "6": "M0", "7": "M2", "8": "M0", "9": "M0", "10": "M0"}

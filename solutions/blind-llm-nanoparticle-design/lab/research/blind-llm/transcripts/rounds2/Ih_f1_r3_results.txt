@@ -1,0 +1,12 @@
+L designs:
+o4M4_o7M2: obj 2.1761 | M0 fraction 0.744 | surface M0 0.93 | strain -2.07% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.068}
+o4M4_o7M3: obj 2.3601 | M0 fraction 0.744 | surface M0 0.93 | strain -2.13% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.086}
+o4M4_o7M4: obj 2.3118 | M0 fraction 0.744 | surface M0 0.93 | strain -2.15% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.081}
+o4M4_o2M2_o7M1: obj 2.1755 | M0 fraction 0.744 | surface M0 0.93 | strain -1.54% | feasible False | dE per pair (surface-subsurface orbit): {'8-4': -0.068}
+o6M4_o3M4: obj 1.8556 | M0 fraction 0.718 | surface M0 0.93 | strain -1.34% | feasible False | dE per pair (surface-subsurface orbit): {'10-6': -0.036}
+Partner-algorithm (A) designs, chosen after seeing all results above:
+A_r3_1: obj 0.7833 | M0 fraction 0.783 | surface M0 0.93 | strain -2.01% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M3", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M3", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_2: obj 0.7838 | M0 fraction 0.783 | surface M0 0.93 | strain -2.03% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M3", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_3: obj 0.7835 | M0 fraction 0.783 | surface M0 0.93 | strain -2.01% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M1", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M4", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_4: obj 0.7833 | M0 fraction 0.783 | surface M0 0.93 | strain -2.01% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M1", "1": "M3", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M3", "8": "M0", "9": "M0", "10": "M0"}
+A_r3_5: obj 0.7838 | M0 fraction 0.783 | surface M0 0.93 | strain -1.97% | feasible True | dE per pair (surface-subsurface orbit): {} | orbits {"0": "M1", "1": "M1", "2": "M3", "3": "M3", "4": "M0", "5": "M0", "6": "M0", "7": "M1", "8": "M0", "9": "M0", "10": "M0"}

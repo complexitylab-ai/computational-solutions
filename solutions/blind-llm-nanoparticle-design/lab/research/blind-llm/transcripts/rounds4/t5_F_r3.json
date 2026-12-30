@@ -1,0 +1,41 @@
+Reasoning note (round 3)
+
+What round 2 showed:
+- The M2-subsurface / M4-deep family is right. Every design that was set up to be close came within 0-3 failing pairs, with strain inside the window. The deep M4 stabilises dE on all pairs (g5:M4 is positive in every dE model), so deep stays M4.
+- Setting sub 5 and sub 12 to M0 removes the facet pairs 11-x, 4-5, 8-5 and 17-12 for +0.063 M0 fraction. Moving 5 to M0 also lifted 17-18 from -0.008 to +0.043.
+- 17-18 depends on the surface metals beside orbit 17. A small M2 next to it helps: 11=M2 gave 17-18 = +0.072, and 24=M2 (A_r2_2) put 17-18 above +0.16, its only failure being 21-15. A large M4 at 24 hurts: 17-18 = -0.040 in A_r2_1. So surface 24 = M2 is the 17-18 fix, and it also takes 24-18 and 24-25 out of testing.
+- The other residual is the 21-x pairs. With 16 = M2, pair 21-16 fails slightly (-0.016 to -0.051, a bit better at less compressive strain) while 21-15 stays fine. With 16 = M0, 21-16 disappears but 21-15 sometimes fails (-0.054, -0.035), though not when surface 27 was M4 (+0.071). Setting 21 itself non-M0 kills all 21 pairs but uses up the surface budget, so 24 cannot also be M2.
+
+Round-3 plan: settle 21-16 versus 21-15 in the "surface 24 = M2 + 0 = M2" frame and find the cheapest feasible design.
+ D1 s24M2_s0M2_5_12M0: sub M2 everywhere except 5 and 12 (16 = M2). M0 0.566, strain about -1.9. Only 21-16 is at risk.
+ D2: D1 with 16 = M0. M0 0.582. 21-15 is at risk.
+ D3: D2 with 15 = M0 as well. M0 0.613. The safe fallback: of the 21 pairs only 21-23 is still tested.
+ D4 s11M2_s0M2_12_16M0: the round-2 design with only 21-16 failing, now with 16 = M0. M0 0.551, the cheapest if 21-15 holds.
+ D5: D1 with 16 = M3, to see whether another metal at the 5-atom orbit fixes 21-16 cheaply.
+ D6 s21M4_s0M2_5_12_18M0: kills the 21 pairs by putting M4 on surface 21 (as in A_r2_4) and removes 17-18 by setting 18 = M0. M0 0.629, a second safe fallback.
+
+Contract: fix deep to M4. Let A tune which sub orbits are M0 or M2 (16 may also be M3) and which surface orbits are non-M0 among 0, 11, 21, 24, 27. The groups are re-cut around the two local mechanisms: the surface near 17 and the surface near 21, each interacting with its own subsurface group.
+
+```json
+{"designs": [
+ {"name": "s24M2_s0M2_5_12M0", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M2", "16": "M2", "17": "M0", "18": "M2", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M2", "24": "M2", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "s24M2_s0M2_5_12_16M0", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M2", "16": "M0", "17": "M0", "18": "M2", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M2", "24": "M2", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "s24M2_s0M2_5_12_15_16M0", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M0", "16": "M0", "17": "M0", "18": "M2", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M2", "24": "M2", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "s11M2_s0M2_12_16M0", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M2", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M2", "12": "M0", "13": "M4", "14": "M0", "15": "M2", "16": "M0", "17": "M0", "18": "M2", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M2", "24": "M0", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "s24M2_s0M2_5_12M0_16M3", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M2", "16": "M3", "17": "M0", "18": "M2", "19": "M4", "20": "M0", "21": "M0", "22": "M0", "23": "M2", "24": "M2", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}},
+ {"name": "s21M4_s0M2_5_12_18M0", "orbits": {"0": "M2", "1": "M2", "2": "M4", "3": "M4", "4": "M0", "5": "M0", "6": "M4", "7": "M4", "8": "M0", "9": "M2", "10": "M4", "11": "M0", "12": "M0", "13": "M4", "14": "M0", "15": "M2", "16": "M2", "17": "M0", "18": "M0", "19": "M4", "20": "M0", "21": "M4", "22": "M0", "23": "M2", "24": "M0", "25": "M2", "26": "M0", "27": "M0", "28": "M0", "29": "M0"}}
+],
+ "contract": {
+  "groups": [[11, 24], [20, 21, 27], [0, 4, 8, 14, 17, 22, 26, 28, 29], [5, 12], [9, 18], [15, 16], [1, 23, 25], [2, 3, 6, 7, 10, 13, 19]],
+  "allowed": {
+   "0": ["M0", "M2", "M4"], "11": ["M0", "M2"], "24": ["M0", "M2"], "21": ["M0", "M2", "M4"], "27": ["M0", "M2", "M4"],
+   "4": ["M0"], "8": ["M0"], "14": ["M0"], "17": ["M0"], "20": ["M0"], "22": ["M0"], "26": ["M0"], "28": ["M0"], "29": ["M0"],
+   "1": ["M0", "M2"], "5": ["M0", "M2"], "9": ["M0", "M2"], "12": ["M0", "M2"], "15": ["M0", "M2"], "16": ["M0", "M2", "M3"],
+   "18": ["M0", "M2"], "23": ["M0", "M2"], "25": ["M0", "M2"],
+   "2": ["M4"], "3": ["M4"], "6": ["M4"], "7": ["M4"], "10": ["M4"], "13": ["M4"], "19": ["M4"]
+  },
+  "pt_frac_max": 0.62,
+  "interactions": [[0, 4], [1, 5], [0, 3]]
+ }
+}
+```

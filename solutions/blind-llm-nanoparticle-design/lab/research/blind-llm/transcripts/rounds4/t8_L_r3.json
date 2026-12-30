@@ -1,0 +1,29 @@
+Reasoning note (round 3)
+Best design so far is subOuter_M1_deepM2_surf0_21_M1, objective 0.6675 and feasible. It has surface orbits 0 and 21 as M1, outer subsurface orbits 1, 15, 16, 23, 25 as M1, and a deep M2 core.
+- In it, the only failing pair from the earlier outer design (21-16) is gone, because surface 21 is no longer M0.
+- Its weakest pair, 22-15 at +0.063, sits close to the +0.05 limit.
+- Strain is -1.64%, so the strain penalty is only about 0.007.
+The remaining room for gain is in the inner subsurface orbits 5, 9, 12 and 18 (50 atoms, worth about 0.16 in objective).
+- With a deep M3 core, M1 in those orbits did much better than with deep M2 (min -0.07 against -0.13). Its weakest pairs were 11-12, 17-12 and 11-5.
+- M4 over deep M3 failed in a different place, at 8-9, 8-5 and 4-5. So M4 might hold on orbits 12 and 18 and M1 on orbit 9, which would be complementary.
+Plan for this round:
+(1) Rerun the best design with a deep M3 core, to see if the outer pairs still hold.
+(2) Add a single inner orbit to the best design, to read off the dE of its own pairs: 9 as M1 (deep M2 and deep M3), 18 as M1, and 12 and 18 as M4 (deep M3).
+(3) Try moving the surface budget from 21 to 11. Orbit 16 then goes back to M0, and 5 and 12 become M1.
+(4) Try 21 as M2, to see if that widens the 22-15 margin.
+(5) A combined bet: M1 on 9 and M4 on 12 and 18, over deep M3.
+
+```json
+{"designs": [
+{"name": "best_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus9M1_deepM2", "orbits": {"0":"M1","1":"M1","2":"M2","3":"M2","4":"M0","5":"M0","6":"M2","7":"M2","8":"M0","9":"M1","10":"M2","11":"M0","12":"M0","13":"M2","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M2","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus9M1_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M1","10":"M3","11":"M0","12":"M0","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus18M1_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M1","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus12_18M4_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M0","12":"M4","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M4","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus18M4_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M0","12":"M0","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M4","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_plus12M4_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M0","12":"M4","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "surf0_11M1_sub1_5_12_15_23_25M1_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M1","6":"M3","7":"M3","8":"M0","9":"M0","10":"M3","11":"M1","12":"M1","13":"M3","14":"M0","15":"M1","16":"M0","17":"M0","18":"M0","19":"M3","20":"M0","21":"M0","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "best_surf21M2", "orbits": {"0":"M1","1":"M1","2":"M2","3":"M2","4":"M0","5":"M0","6":"M2","7":"M2","8":"M0","9":"M0","10":"M2","11":"M0","12":"M0","13":"M2","14":"M0","15":"M1","16":"M1","17":"M0","18":"M0","19":"M2","20":"M0","21":"M2","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}},
+{"name": "combo_9M1_12_18M4_deepM3", "orbits": {"0":"M1","1":"M1","2":"M3","3":"M3","4":"M0","5":"M0","6":"M3","7":"M3","8":"M0","9":"M1","10":"M3","11":"M0","12":"M4","13":"M3","14":"M0","15":"M1","16":"M1","17":"M0","18":"M4","19":"M3","20":"M0","21":"M1","22":"M0","23":"M1","24":"M0","25":"M1","26":"M0","27":"M0","28":"M0","29":"M0"}}
+]}
+```

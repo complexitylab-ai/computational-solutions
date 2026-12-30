@@ -1,0 +1,13 @@
+Round 3 results (30 of 50 evaluations used):
+D1_sub5_12_16_18M0_d2_s21_0M2: obj 0.6642 | M0 fraction 0.645 | surface M0 0.93 | strain -1.02% | feasible True | tested pairs 15, failed 0 | min dE +0.179 | weakest {'22-15': 0.179, '17-9': 0.216, '14-15': 0.247}
+D2_sub5_12_16_18M0_d0_s21_0M2: obj 0.8072 | M0 fraction 0.799 | surface M0 0.93 | strain -1.58% | feasible True | tested pairs 15, failed 0 | min dE +0.186 | weakest {'22-15': 0.186, '17-9': 0.248, '14-15': 0.251}
+D3_sub5_12_16_18M0_dfront0_dback2_s21_0M2: obj 0.7198 | M0 fraction 0.704 | surface M0 0.93 | strain -1.23% | feasible True | tested pairs 15, failed 0 | min dE +0.165 | weakest {'22-15': 0.165, '14-15': 0.218, '17-9': 0.223}
+D4_sub5_12_16_18M0_dfront2_dback0_s21_0M2: obj 0.7518 | M0 fraction 0.739 | surface M0 0.93 | strain -1.36% | feasible True | tested pairs 15, failed 0 | min dE +0.210 | weakest {'22-15': 0.210, '17-9': 0.238, '8-9': 0.303}
+D5_sub5_12_16M0_d2_s21_0M2: obj 1.3653 | M0 fraction 0.582 | surface M0 0.93 | strain -1.54% | feasible False | tested pairs 18, failed 1 | min dE +0.013 | weakest {'17-18': 0.013, '17-9': 0.060, '8-9': 0.084}
+D6_sub5_12_16_18M0_d2_surfM0: obj 0.6979 | M0 fraction 0.682 | surface M0 1.00 | strain -1.22% | feasible True | tested pairs 18, failed 0 | min dE +0.109 | weakest {'21-15': 0.109, '17-9': 0.212, '22-15': 0.221}
+D7_sub5_12_16_18M0_d0_surfM0: obj 0.8421 | M0 fraction 0.836 | surface M0 1.00 | strain -1.72% | feasible True | tested pairs 18, failed 0 | min dE +0.176 | weakest {'21-15': 0.176, '22-15': 0.250, '17-9': 0.268}
+D8_sub5_12_16M0_dfront2_dback0_surfM0: obj 1.0175 | M0 fraction 0.714 | surface M0 1.00 | strain -1.97% | feasible False | tested pairs 21, failed 1 | min dE +0.048 | weakest {'21-15': 0.048, '17-9': 0.058, '17-18': 0.080}
+D9_sub5_12_16M0_dfront2_dback0_s21_0M2: obj 0.6793 | M0 fraction 0.676 | surface M0 0.93 | strain -1.84% | feasible True | tested pairs 18, failed 0 | min dE +0.052 | weakest {'17-9': 0.052, '17-18': 0.075, '8-9': 0.103}
+D10_sub5_12_16M0_d0_s21_0M2: obj 1.1267 | M0 fraction 0.736 | surface M0 0.93 | strain -2.05% | feasible False | tested pairs 18, failed 2 | min dE +0.037 | weakest {'17-18': 0.037, '17-9': 0.049, '14-15': 0.103}
+
+Next: round 4 of 5. Propose 10 designs.
