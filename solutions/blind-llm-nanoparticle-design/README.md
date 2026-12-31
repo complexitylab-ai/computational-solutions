@@ -16,7 +16,10 @@ Objective: Pt fraction + 2·|strain + 2 %| for feasible designs (lower is better
 | Icosahedron (11) | **0.4858** (2 of 2 runs, exploratory; one stopped at 20 evaluations at the floor) | 0.615 (0.4855) | 0.555 (0.526) | TPE, 300: 0.499 and 0.486 |
 | Decahedron (30) | **0.585**, median of 10 runs (0.544–0.616), confirmatory series | 0.702 (0.677) | 9 of 10 infeasible | surrogate, 300: 0.730; TPE, 500: 0.658 and 0.606 |
 
-![Decahedron: final results of 10 language-model runs and of the algorithms](docs/decahedron_results.png)
+<p align="center">
+  <img src="docs/decahedron_results.png" width="700"
+       alt="Decahedron: final results of 10 language-model runs and of the algorithms">
+</p>
 
 *On the decahedron, all 10 language-model runs beat every surrogate seed at 50 evaluations. No algorithm run reached the language model's median even with 6–10 times the budget; the better TPE run at 500 evaluations beat 2 of the 10 language-model runs. On the truncated octahedron and the icosahedron the evidence is two runs each; on the icosahedron, 3 of 10 surrogate seeds reached the same level as the language model.*
 
@@ -34,7 +37,10 @@ We tested whether the language model works better together with the surrogate mo
 
 The combination did not show an advantage by the pre-set criterion: the mean gain was positive, but small, and its interval includes zero. The surrogate supplied reliable designs (77 of its 160 designs were feasible, against 9 of 160 random ones), but in this setting, with few evaluations and discrete choices, that did not translate into better final designs.
 
-![Ten triples: language model alone, with the surrogate, with random designs](docs/coupling_series.png)
+<p align="center">
+  <img src="docs/coupling_series.png" width="700"
+       alt="Ten triples: language model alone, with the surrogate, with random designs">
+</p>
 
 ## Do the designs hold up in a second model?
 
@@ -47,7 +53,10 @@ We re-checked the best design of every decahedron run with CHGNet, a machine-lea
 | Language model with random designs, 10 runs | 4 of 10 |
 | The 3 best surrogate seeds | 0 of 3 |
 
-![Transfer from EMT to CHGNet](docs/chgnet_transfer.png)
+<p align="center">
+  <img src="docs/chgnet_transfer.png" width="700"
+       alt="Transfer from EMT to CHGNet">
+</p>
 
 *Passing is concentrated among the best-scoring designs: 6 of the 7 distinct designs below 0.575 passed, 3 of 12 above. Every design found by three or more runs passed. A pass here covers three swap pairs; the two best decahedron designs of the preceding three-run pilot (0.544 and 0.571) passed a full check of all their 20 and 18 active pairs.*
 
